@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WriterInbox — Premium Writing Jobs Sent Daily to Your Inbox</title>
+<meta name="description" content="WriterInbox searches the web for freelance writing jobs and sends you three or more hand-picked leads every weekday. Try it 30 days for only $1.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c6ba0'/%3E%3Crect x='12' y='18' width='40' height='28' rx='4' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M14 21l18 14 18-14' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#272727; --grey:#e6e6e6; --blue:#1c6ba0; --accent:#09a1c9; --muted:#8e8e8e;
+  --light:'Questrial', 'Century Gothic', 'Avant Garde', Arial, sans-serif;
+  --bold:'Jost', 'Century Gothic', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:var(--light);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.wrap{max-width:1086px;margin:0 auto;padding:0 24px;box-sizing:content-box}
+.t-up{text-transform:uppercase}
+.accent{color:var(--accent)}
+.it{font-style:italic}
+.h-sec{font-family:var(--light);font-weight:400;font-size:48px;line-height:1.1;text-transform:uppercase;text-align:center;letter-spacing:.3px}
+
+/* demo notice */
+.demo-bar{background:#151515;color:#cfcfcf;font:12px/1.5 Arial, sans-serif;padding:7px 16px;text-align:center}
+.demo-bar a{color:#fff;margin-left:10px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);white-space:nowrap}
+.demo-bar a:hover{border-color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--bold);font-weight:500;text-transform:uppercase;color:#fff;background:var(--blue);text-decoration:none;border:0;cursor:pointer;
+  transition:background .2s, transform .15s, box-shadow .2s;letter-spacing:.2px}
+.btn:hover{background:#2580bf;box-shadow:0 8px 20px rgba(28,107,160,.28)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.nav a:focus-visible,.lead input:focus-visible+span,.paypal:focus-visible,.mail:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-start{font-size:18px;width:195px;height:35px}
+
+/* hero */
+.hero{position:relative;height:637px;background:#3a3430 url(img/hero.jpg) center/cover no-repeat;color:#fff;overflow:hidden}
+.hero-top{position:absolute;left:0;right:0;top:0}
+.hero-top .bar{max-width:1225px;margin:0 auto;padding:0 70px;box-sizing:content-box;display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-family:var(--bold);font-size:29px;line-height:1;letter-spacing:-.2px;text-decoration:none;margin-top:39px;display:inline-block}
+.logo b{font-weight:500}
+.logo span{font-weight:300}
+.trial-btn{margin-top:38px;background:#272727;color:#fff;font:500 18px/35px var(--bold);text-transform:uppercase;padding:0 15px;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
+.trial-btn:hover{background:#fff;color:#272727}
+.hero-title{position:absolute;left:50%;top:94px;transform:translateX(-50%);width:740px;margin-left:-25px}
+.hero-title .l1{display:block;text-align:right;font:500 31px/1.1 var(--bold);padding-right:10px;letter-spacing:.1px}
+.hero-title .l2{display:block;text-align:center;font:400 128px/.9 var(--light);letter-spacing:-1.5px;margin:4px 0 0 30px;white-space:nowrap}
+.hero-title .l3{display:block;text-align:left;font:500 31px/1.1 var(--bold);margin-top:4px;letter-spacing:.1px}
+.tagline{position:absolute;left:50%;top:338px;transform:translateX(-50%);width:1060px;max-width:calc(100% - 40px);text-align:center;font:italic 400 25.5px/28px var(--light)}
+.hero .signup{position:absolute;left:50%;top:507px;margin-left:-226px;width:450px;height:60px;font-size:30px;font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:#272727}
+.nav ul{list-style:none;margin:0 auto;padding:0 24px;max-width:1086px;display:flex;justify-content:space-between;box-sizing:content-box}
+.nav a{display:block;font:500 17.5px/55px var(--bold);text-transform:uppercase;color:#bdbdbd;text-decoration:none;white-space:nowrap;transition:color .2s;position:relative}
+.nav a:hover,.nav a.active{color:#fff}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}
+.nav a.active::after{transform:scaleX(1)}
+
+/* trial */
+.trial{padding:62px 0 68px;text-align:center}
+.trial h2{font:400 63px/1 var(--light);text-transform:uppercase;letter-spacing:.5px}
+.trial .price{font:600 23px/1 var(--bold);text-transform:uppercase;margin-top:21px}
+.dots{display:flex;flex-direction:column;align-items:center;gap:13px;margin:22px auto 20px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#e4e4e4;display:block}
+.guarantee{font:italic 400 18px/1.3 var(--light);margin-top:25px}
+
+/* questions + new way */
+.grey{background:var(--grey);position:relative}
+.qs{padding:76px 0 70px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);max-width:1030px;margin:0 auto;text-align:center}
+.cols3 .ico{height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.cols3 svg{display:block}
+.q-text{font:italic 400 30px/36px var(--light)}
+.qs .cols3{margin-top:46px}
+.pointer-down{position:absolute;bottom:-36px;width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-top:36px solid var(--grey);transform:translateX(-50%);z-index:2}
+.notch{position:absolute;top:0;left:50%;width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-top:37px solid #fff;transform:translateX(-50%)}
+.stop{padding:56px 0 66px;text-align:center}
+.stop h2{font:400 62px/1 var(--light);text-transform:uppercase}
+.stop p{font:400 23.5px/1.2 var(--light);text-transform:uppercase;margin-top:14px}
+.newway{padding:68px 0 68px}
+.newway .cols3{margin-top:48px}
+.newway .cols3 .ico{height:100px;margin-bottom:30px}
+.dollar{font:700 118px/1 var(--bold);color:var(--blue);letter-spacing:-8px;margin-left:-8px}
+
+/* emails */
+.emails{padding:52px 0 70px}
+.emails .wrap{display:grid;grid-template-columns:390px 1fr;align-items:center;gap:20px}
+.emails h2{font:400 48px/58px var(--light);text-transform:uppercase;text-align:center}
+.emails .btn{margin:34px auto 0;display:flex}
+.emails .shot{width:100%;max-width:636px;justify-self:end;margin-right:-24px}
+
+/* how it works */
+.how{background:#2b6490 url(img/how-bg.jpg) center/cover no-repeat;color:#fff;padding:70px 0 70px}
+.how .cols3 .ico{height:110px;margin:46px 0 18px}
+.how .cols3 p{font:400 26px/29px var(--light);max-width:270px;margin:0 auto}
+
+/* money + join */
+.money{padding:72px 0 0;text-align:center}
+.money h2{font:400 63px/1 var(--light);color:var(--blue);text-transform:uppercase}
+.money .sub{font:400 32px/1.1 var(--light);text-transform:uppercase;margin-top:22px}
+.money .dots{margin:44px auto 36px;gap:11px}
+.money .dots i{background:#e2e2e2}
+.join{background:var(--grey);max-width:946px;margin:0 auto;padding:30px 40px 34px;text-align:center}
+.join h2{font:600 49px/1.1 var(--bold);color:var(--ink);text-transform:uppercase;letter-spacing:.3px}
+.join .for{font:600 37px/1.1 var(--bold);color:var(--accent);text-transform:uppercase;margin-top:2px}
+.join .intro{font:italic 400 24px/30px var(--light);margin-top:62px}
+.join h3{font:500 18.5px/1 var(--bold);text-transform:uppercase;margin-top:54px}
+.leads{display:grid;grid-template-columns:1fr 1fr;max-width:570px;margin:16px auto 0;border:0;padding:0}
+.leads legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead{position:relative;cursor:pointer;display:block}
+.lead:nth-child(n+4)::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(150,150,150,0),#b9b9b9 20%,#b9b9b9 80%,rgba(150,150,150,0))}
+.lead input{position:absolute;opacity:0;pointer-events:none}
+.lead span{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font:500 18.5px/1 var(--bold);text-transform:uppercase;color:#8e8e8e;transition:color .2s}
+.lead span::before{content:"";width:0;height:14px;border-radius:50%;transition:width .2s;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.lead:hover span{color:#555}
+.lead input:checked+span{color:var(--blue)}
+.lead input:checked+span::before{width:14px}
+.lead-count{font:500 14px/1 var(--bold);color:#777;margin-top:16px;min-height:14px;text-transform:uppercase;letter-spacing:.5px}
+.paypal{display:block;width:287px;margin:44px auto 0;border:0;padding:0;background:none;cursor:pointer;border-radius:9px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06);transition:transform .15s, box-shadow .2s}
+.paypal:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(240,128,0,.3)}
+.paypal .top{display:block;height:37px;background:linear-gradient(#f7b600,#f19400 60%,#ee8300);color:#fff;font:700 25.5px/38px var(--bold);text-transform:uppercase;letter-spacing:.2px;text-shadow:0 1px 0 rgba(150,70,0,.25)}
+.paypal .bot{display:flex;align-items:center;justify-content:center;height:53px;background:linear-gradient(#f9be92,#f5a06e 55%,#f18a56)}
+.pp{font:italic 700 28px/1 Verdana, 'DejaVu Sans', Arial, sans-serif;letter-spacing:-1px}
+.pp b{color:#253b80}.pp i{font-style:italic;color:#179bd7}
+.pp sup{font:400 8px/1 Arial, sans-serif;color:#253b80;vertical-align:14px;margin-left:1px}
+.join .confident{font:italic 400 19.5px/22px var(--light);margin:44px auto 0;max-width:850px}
+.join .terms{font:italic 400 19.5px/30px var(--light);color:var(--blue);margin-top:36px}
+.demo-msg{display:none;margin:22px auto 0;max-width:600px;background:#fff;border-left:4px solid var(--accent);padding:14px 18px;text-align:left;font:400 16px/1.45 var(--bold);color:#333}
+.demo-msg.show{display:block;animation:pop .3s ease}
+.demo-msg.warn{border-color:#f19400}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* contact + footer */
+.contact{background:var(--grey);margin-top:45px;padding:66px 0 70px;text-align:center}
+.contact h2{font:400 42px/1.1 var(--light);text-transform:uppercase}
+.mail{display:inline-block;margin-top:24px;font:600 25px/1 var(--bold);color:var(--blue);text-transform:uppercase;background:none;border:0;cursor:pointer;padding:4px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
+.mail:hover{border-color:var(--blue)}
+.mail-note{display:block;font:500 12px/1 var(--bold);letter-spacing:1px;color:#888;text-transform:uppercase;margin-top:10px;min-height:12px}
+.foot{padding:36px 16px 14px;text-align:center;font:500 17.5px/1 var(--bold);text-transform:uppercase;color:#a6a6a6}
+.foot a{text-decoration:none;color:#a6a6a6;transition:color .2s}
+.foot a:hover{color:var(--blue)}
+.foot i{font-style:normal;padding:0 8px}
+.credit{text-align:center;font:12px/1.4 Arial, sans-serif;color:#999;padding:14px 16px 24px}
+.credit a{color:#777}
+
+/* dialog */
+.legal{border:0;padding:0;max-width:min(520px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.legal::backdrop{background:rgba(20,20,20,.55)}
+.legal div{padding:28px 28px 24px;font:400 16px/1.5 var(--bold);color:#333}
+.legal h3{font:600 22px/1.2 var(--bold);text-transform:uppercase;margin-bottom:10px}
+.legal button{margin-top:18px;font-size:15px;height:38px;padding:0 22px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1180px){
+  .hero-top .bar{padding:0 30px}
+  .nav a{font-size:15.5px}
+}
+@media (max-width:980px){
+  .hero{height:auto;padding:0 0 60px}
+  .hero-top{position:relative}
+  .hero-title,.tagline,.hero .signup{position:relative;left:auto;top:auto;transform:none;margin:0 auto}
+  .hero-title{width:auto;max-width:640px;padding:60px 20px 0}
+  .hero-title .l1,.hero-title .l3{text-align:center;padding:0;font-size:26px}
+  .hero-title .l2{font-size:96px;margin:8px 0 6px;letter-spacing:-1px}
+  .tagline{margin-top:34px;font-size:22px;line-height:27px;max-width:700px;padding:0 20px;width:auto}
+  .hero .signup{display:flex;margin-top:46px;width:min(450px, calc(100% - 40px))}
+  .nav ul{overflow-x:auto;gap:28px;scrollbar-width:none;padding:0 20px}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav a{font-size:15px;line-height:50px}
+  .emails .wrap{grid-template-columns:minmax(0,1fr)}
+  .ptr-left{left:50%!important}
+  .emails .shot{justify-self:center;margin:30px 0 0}
+  .h-sec,.emails h2{font-size:40px;line-height:1.15}
+  .q-text{font-size:25px;line-height:31px}
+  .how .cols3 p{font-size:22px;line-height:26px}
+  .join h2{font-size:40px}
+}
+@media (max-width:700px){
+  html{scroll-padding-top:56px}
+  .hero-top .bar{padding:0 18px}
+  .logo{font-size:24px;margin-top:22px}
+  .trial-btn{margin-top:20px;font-size:13px;line-height:30px;padding:0 10px}
+  .hero-title{padding-top:46px}
+  .hero-title .l1,.hero-title .l3{font-size:21px}
+  .hero-title .l2{font-size:clamp(52px, 17vw, 90px);white-space:normal}
+  .tagline{font-size:18.5px;line-height:24px}
+  .hero .signup{height:54px;font-size:24px}
+  .trial{padding:46px 0 52px}
+  .trial h2,.stop h2,.money h2{font-size:44px}
+  .trial .price{font-size:20px}
+  .h-sec,.emails h2{font-size:31px}
+  .cols3{grid-template-columns:1fr;row-gap:40px}
+  .qs,.newway{padding:52px 0 56px}
+  .qs .cols3,.newway .cols3{margin-top:36px}
+  .cols3 .ico{height:96px;margin-bottom:16px}
+  .cols3 .ico svg{transform:scale(.85)}
+  .q-text{font-size:23px;line-height:29px}
+  .stop{padding:50px 0 54px}
+  .stop p,.money .sub{font-size:19px}
+  .how{padding:54px 0 56px}
+  .how .cols3{row-gap:6px}
+  .how .cols3 .ico{margin:28px 0 12px}
+  .money{padding-top:56px}
+  .join{padding:28px 18px 30px;margin:0 -24px}
+  .join h2{font-size:31px}
+  .join .for{font-size:28px}
+  .join .intro{font-size:19px;line-height:25px;margin-top:30px}
+  .join h3{font-size:16px;line-height:1.3;margin-top:36px}
+  .leads{grid-template-columns:1fr 1fr}
+  .lead span{font-size:14px;height:50px;gap:6px}
+  .join .confident,.join .terms{font-size:17px;line-height:23px}
+  .contact h2{font-size:26px}
+  .mail{font-size:19px}
+  .foot{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo de porfolio · Recreación del diseño realizado por Himmel. No es el sitio oficial de WriterInbox. <a href="../../">← Volver a Himmel</a></div>
+
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div class="bar">
+      <a class="logo" href="#top" aria-label="WriterInbox home"><span>writer</span><b>inbox</b></a>
+      <a class="trial-btn" href="#join">Start a trial now</a>
+    </div>
+  </div>
+  <h1 class="hero-title">
+    <span class="l1">Premium and personalized</span>
+    <span class="l2">Writing Jobs</span>
+    <span class="l3">Sent daily to your inbox</span>
+  </h1>
+  <p class="tagline">WriterInbox. More than Survival. It’s Thrival. We do the grunt work of searching the web for jobs so you can save time and focus on getting the hire and writing.</p>
+  <a class="btn signup" href="#join">Sign up</a>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#trial" class="active">Trial offer</a></li>
+    <li><a href="#why">Why use WriterInbox</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#join">Join today</a></li>
+    <li><a href="#contact">Questions? Contact us!</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- TRIAL OFFER -->
+  <section class="trial" id="trial">
+    <h2 class="reveal">Trial offer</h2>
+    <p class="price reveal"><span class="accent">30 days</span> for only <span class="accent">$1</span></p>
+    <div class="dots" aria-hidden="true"><i></i><i></i></div>
+    <a class="btn btn-start" href="#join">Start now</a>
+    <p class="guarantee">100% Money Back Guarantee - No Questions Asked!</p>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="grey qs" id="why">
+    <div class="wrap">
+      <h2 class="h-sec reveal">A few questions for you</h2>
+      <div class="cols3">
+        <div class="reveal">
+          <div class="ico"><svg width="122" height="100" viewBox="0 0 122 100" aria-hidden="true"><path d="M61 91 17 50A23 23 0 1 1 55 22l6 7 6-7a23 23 0 1 1 38 28z" fill="none" stroke="#1c6ba0" stroke-width="13" stroke-linejoin="round"/></svg></div>
+          <p class="q-text">Do you love<br>searching for<br>writing jobs?</p>
+        </div>
+        <div class="reveal">
+          <div class="ico"><svg width="118" height="88" viewBox="0 0 118 88" aria-hidden="true"><rect x="6" y="6" width="106" height="76" rx="12" fill="none" stroke="#1c6ba0" stroke-width="11"/><rect x="22" y="31" width="34" height="9" rx="4.5" fill="#1c6ba0"/><rect x="22" y="49" width="34" height="9" rx="4.5" fill="#1c6ba0"/><circle cx="80" cy="35" r="9" fill="#1c6ba0"/><path d="M66 59c0-8 6-12 14-12s14 4 14 12z" fill="#1c6ba0"/></svg></div>
+          <p class="q-text">Do you want 75+<br>job leads for<br>just $1?</p>
+        </div>
+        <div class="reveal">
+          <div class="ico"><svg width="100" height="104" viewBox="0 0 100 104" aria-hidden="true"><circle cx="46" cy="57" r="38" fill="#1c6ba0"/><circle cx="46" cy="57" r="27" fill="none" stroke="#e6e6e6" stroke-width="6"/><path d="M46 42v17h12" fill="none" stroke="#1c6ba0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="4" width="16" height="12" rx="3" fill="#1c6ba0"/><rect x="31" y="2" width="30" height="6" rx="3" fill="#1c6ba0"/><rect x="42" y="12" width="8" height="10" fill="#1c6ba0"/><rect x="77" y="18" width="9" height="16" rx="3" transform="rotate(40 81 26)" fill="#1c6ba0"/></svg></div>
+          <p class="q-text">Do you wish you<br>had more free<br>time to write?</p>
+        </div>
+      </div>
+    </div>
+    <span class="pointer-down" style="left:50%" aria-hidden="true"></span>
+  </section>
+
+  <!-- THEN STOP -->
+  <section class="stop">
+    <h2 class="reveal">Then stop</h2>
+    <p class="reveal">Scouring the web and <span class="accent">spending time</span> finding job leads!</p>
+  </section>
+
+  <!-- NEW WAY -->
+  <section class="grey newway">
+    <span class="notch" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2 class="h-sec reveal">The new way to find writing jobs</h2>
+      <div class="cols3">
+        <div class="reveal">
+          <div class="ico"><svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="18" width="88" height="76" rx="14" fill="none" stroke="#1c6ba0" stroke-width="11"/><path d="M8 40h84" stroke="#1c6ba0" stroke-width="9"/><rect x="21" y="3" width="19" height="34" rx="9.5" fill="#e6e6e6" stroke="#1c6ba0" stroke-width="8"/><rect x="60" y="3" width="19" height="34" rx="9.5" fill="#e6e6e6" stroke="#1c6ba0" stroke-width="8"/></svg></div>
+          <p class="q-text">Check your inbox<br>each day for<br>an email with<br>3+ leads.</p>
+        </div>
+        <div class="reveal">
+          <div class="ico"><span class="dollar" aria-hidden="true">$$</span></div>
+          <p class="q-text">Each lead is for<br>a project of $100<br>or more.</p>
+        </div>
+        <div class="reveal">
+          <div class="ico"><svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(45 50 50)"><rect x="35" y="-8" width="30" height="20" rx="7" fill="#1c6ba0"/><path d="M35 18h30v58L50 104 35 76z" fill="none" stroke="#1c6ba0" stroke-width="9" stroke-linejoin="round"/><path d="M50 22v52" stroke="#1c6ba0" stroke-width="7"/><path d="M41 88l9 16 9-16z" fill="#1c6ba0"/></g></svg></div>
+          <p class="q-text">Spend more<br>time writing!</p>
+        </div>
+      </div>
+    </div>
+    <span class="pointer-down ptr-left" style="left:calc(50% - 344px)" aria-hidden="true"></span>
+  </section>
+
+  <!-- EMAILS -->
+  <section class="emails">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>This is what<br>our emails<br>look like</h2>
+        <a class="btn btn-start" href="#join">Start now</a>
+      </div>
+      <img class="shot reveal" src="img/emails-laptop.jpg" width="636" height="372" alt="Laptop showing a WriterInbox email with three writing job leads: Executive Summaries for Fortune 500 companies ($500), Need PIT Copywriter for Ongoing Writing ($30/h) and Screenwriter ($1,000)">
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2 class="h-sec reveal">How it works</h2>
+      <div class="cols3">
+        <div class="reveal">
+          <div class="ico"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="60" cy="44" r="31" fill="none" stroke="#fff" stroke-width="15"/><circle cx="60" cy="44" r="15" fill="none" stroke="#fff" stroke-width="5"/><path d="M33 70 13 90" stroke="#fff" stroke-width="22" stroke-linecap="round"/></svg></div>
+          <p>Our professional team scours the web daily in search of the best freelance writing jobs, filtering out all the time-consuming junk. That’s our specialty. We love it!</p>
+        </div>
+        <div class="reveal">
+          <div class="ico"><svg width="116" height="104" viewBox="0 0 116 104" aria-hidden="true"><path d="M38 24V14a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v10" fill="none" stroke="#fff" stroke-width="10"/><rect x="6" y="26" width="104" height="72" rx="14" fill="none" stroke="#fff" stroke-width="12"/><path d="M8 52h100" stroke="#fff" stroke-width="10"/><rect x="45" y="46" width="26" height="14" rx="7" fill="#3d75a0" stroke="#fff" stroke-width="5"/></svg></div>
+          <p>WriterInbox is a capped community, it’s not about sending to the masses. We cater to an elite group in order to increase hiring potential.</p>
+        </div>
+        <div class="reveal">
+          <div class="ico"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><rect x="6" y="6" width="108" height="78" rx="10" fill="none" stroke="#fff" stroke-width="11"/><path d="M12 14l48 38 48-38M12 78l36-32M108 78 72 46" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg></div>
+          <p>Each weekday by 10am (EST), we send three or more leads to your inbox from clients with at least a $100 budget that allow remote work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUR TIME IS MONEY + JOIN -->
+  <section class="money">
+    <div class="wrap">
+      <h2 class="reveal">Your time is money</h2>
+      <p class="sub reveal">No more countless hours job searching! Sign up below</p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <form class="join" id="join" novalidate>
+        <h2>Join WriterInbox today</h2>
+        <p class="for">For just $1</p>
+        <p class="intro">Three leads each weekday for 30 days. That’s 75+ leads each month. Just one hire in the first month earns you a 100x return on investment!</p>
+        <h3 id="leads-title">Choose from the following types of leads:</h3>
+        <fieldset class="leads" aria-labelledby="leads-title">
+          <legend>Types of leads</legend>
+          <label class="lead"><input type="checkbox" name="lead" value="Fiction"><span>Fiction</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Non-fiction"><span>Non-fiction</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Ghostwriting"><span>Ghostwriting</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Technical writing"><span>Technical writing</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Copywriting"><span>Copywriting</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Web content"><span>Web content</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Creative writing"><span>Creative writing</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Social media"><span>Social media</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Articles"><span>Articles</span></label>
+          <label class="lead"><input type="checkbox" name="lead" value="Ebooks"><span>Ebooks</span></label>
+        </fieldset>
+        <p class="lead-count" id="lead-count" aria-live="polite">Tap to pick the leads you want</p>
+        <button class="paypal" type="submit" aria-label="Subscribe now with PayPal">
+          <span class="top">Subscribe now</span>
+          <span class="bot"><span class="pp"><b>Pay</b><i>Pal</i><sup>™</sup></span></span>
+        </button>
+        <div class="demo-msg" id="demo-msg" role="status"></div>
+        <p class="confident">We are so confident you will absolutely love our services that we stand behind it 100%. Within the first 60-days, if you aren’t completely happy, we will gladly give you a full refund.</p>
+        <p class="terms">$1.00 thirty-day trial offer. $12.00 monthly charge applies after 30 days.<br>100% Satisfaction Guaranteed, Cancel Anytime.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="reveal">Questions? Contact us!</h2>
+    <button class="mail" type="button" id="mail" data-mail="support@writerinbox.com">support@writerinbox.com</button>
+    <span class="mail-note" id="mail-note" aria-live="polite">Click to copy the address</span>
+  </section>
+</main>
+
+<footer>
+  <div class="foot"><a href="#" data-legal="privacy">Privacy policy</a><i>|</i><a href="#" data-legal="terms">Terms and conditions</a></div>
+  <div class="credit">Diseño: <a href="../../">Himmel</a></div>
+</footer>
+
+<dialog class="legal" id="legal">
+  <div>
+    <h3 id="legal-title">Privacy policy</h3>
+    <p>This page is a portfolio recreation of a landing page designed by Himmel. The legal texts of the real service are not reproduced here, and this demo does not collect, store or send any data.</p>
+    <form method="dialog"><button class="btn" type="submit">Close</button></form>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  // scroll-spy for the sticky nav
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var y = window.scrollY + 120, idx = 0;
+    targets.forEach(function(t, i){ if (t && t.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = links.length - 1;
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+
+  // lead type chips
+  var form = document.getElementById('join'), count = document.getElementById('lead-count'), msg = document.getElementById('demo-msg');
+  function picked(){ return Array.prototype.slice.call(form.querySelectorAll('input[name=lead]:checked')).map(function(i){ return i.value; }); }
+  form.addEventListener('change', function(){
+    var n = picked().length;
+    count.textContent = n ? n + (n === 1 ? ' type of lead selected' : ' types of leads selected') : 'Tap to pick the leads you want';
+    msg.classList.remove('show');
+  });
+  // demo subscribe: never sends data, no payment
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var p = picked();
+    msg.classList.remove('show', 'warn'); void msg.offsetWidth;
+    if (!p.length) {
+      msg.textContent = 'Please choose at least one type of lead so we know which jobs to send you.';
+      msg.classList.add('warn');
+    } else {
+      msg.textContent = 'Great choice! Your trial would include: ' + p.join(', ') + '. This is a portfolio demo, so nothing is sent and you are not taken to PayPal.';
+    }
+    msg.classList.add('show');
+  });
+
+  // copy support email
+  var mail = document.getElementById('mail'), note = document.getElementById('mail-note');
+  mail.addEventListener('click', function(){
+    var addr = mail.getAttribute('data-mail');
+    function ok(){ note.textContent = 'Copied ✓ ' + addr; }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(ok, ok); else ok();
+  });
+
+  // legal dialog
+  var dlg = document.getElementById('legal');
+  document.querySelectorAll('[data-legal]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('legal-title').textContent = a.textContent;
+      if (dlg.showModal) dlg.showModal(); else alert(dlg.innerText);
+    });
+  });
+
+  // reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else els.forEach(function(el){ el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>

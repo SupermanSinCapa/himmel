@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shipment NO. 324258963 — Delivered | Dicom Tracking</title>
+<meta name="description" content="Track your Dicom shipment: status, shipment history and shipment information.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23094c9c'/%3E%3Cpath d='M12 8h5.5a8 8 0 0 1 0 16H12z' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3Crect x='3.5' y='8' width='5' height='5' fill='%23f7931e'/%3E%3Crect x='3.5' y='14.5' width='5' height='5' fill='%23f7931e'/%3E%3Crect x='3.5' y='21' width='5' height='3' fill='%23f7931e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Demo de porfolio · Recreación del diseño realizado por Himmel. No es el sitio oficial de Dicom. <a href="../../">← Volver a Himmel</a></div>
+
+<div class="page">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Dicom tracking home"><img src="img/logo-dicom.jpg" width="154" height="34" alt="Dicom"></a>
+    <form class="track" id="track-form" role="search" novalidate>
+      <label for="track-input" class="sr-only">Tracking number</label>
+      <input id="track-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Tracking number" value="324258963">
+      <button type="submit">Track</button>
+    </form>
+    <nav class="tools" aria-label="Shipment tools">
+      <button type="button" class="tool" data-tip="Print" data-tip-pos="bottom" data-action="print" aria-label="Print">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8 10V4h12v6M8 20H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 16h12v8H8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M21 13.5h1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <a class="tool" id="mail-link" data-tip="Email" data-tip-pos="bottom" aria-label="Email this tracking page" href="mailto:?subject=Dicom%20shipment%20324258963">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2.5" y="6.5" width="23" height="15" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7.5l11 8 11-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="tool" data-tip="Report" data-tip-pos="bottom" data-action="report" aria-label="Report a problem">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3.5L25.5 24h-23z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 10.5v7" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="20.5" r="1.2" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="tool" data-tip="Help" data-tip-pos="bottom" data-action="help" aria-label="Help">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.6 11a3.5 3.5 0 1 1 5.2 3c-1.2.7-1.8 1.4-1.8 2.8v.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="14" cy="20.6" r="1.2" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="loading" id="loading" hidden><span class="spinner" aria-hidden="true"></span><p>Loading shipment…</p></div>
+
+  <section class="not-found" id="not-found" hidden aria-live="polite">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="18" width="40" height="32" rx="2" fill="none" stroke="#bbb" stroke-width="3"/><path d="M8 26h40M22 18v8M34 18v8" stroke="#bbb" stroke-width="3"/><circle cx="46" cy="44" r="10" fill="#fff" stroke="#ff6633" stroke-width="3"/><path d="M53 51l6 6" stroke="#ff6633" stroke-width="4" stroke-linecap="round"/></svg>
+    <h1>Shipment not found in this demo</h1>
+    <p>We couldn't find shipment <strong id="nf-number"></strong>. This portfolio demo only contains one shipment: <strong>NO. 324258963</strong>.</p>
+    <button type="button" class="btn btn-blue" id="load-demo">Track shipment 324258963</button>
+  </section>
+
+  <main class="shipment" id="shipment">
+    <div class="title-row">
+      <h1 class="ship-no">NO. <span id="ship-number">324258963</span></h1>
+      <p class="updated">Updated: 01/11/2015 10:25</p>
+    </div>
+
+    <div class="status-bar" role="status">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15.5l8 8L27 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Delivered</span>
+    </div>
+    <ol class="segments" aria-label="Shipment progress: 9 of 9 steps completed">
+      <li tabindex="0" data-tip="Shipment Created&#10;Montreal&#10;01/10/15 8:00" data-tip-pos="bottom"><span class="sr-only">Shipment Created, Montreal, 01/10/15 8:00</span></li>
+      <li tabindex="0" data-tip="Picked Up&#10;Montreal&#10;01/10/15 9:00" data-tip-pos="bottom"><span class="sr-only">Picked Up, Montreal, 01/10/15 9:00</span></li>
+      <li tabindex="0" data-tip="In Pickup Terminal&#10;Montreal&#10;01/10/15 17:00" data-tip-pos="bottom"><span class="sr-only">In Pickup Terminal, Montreal, 01/10/15 17:00</span></li>
+      <li tabindex="0" data-tip="Sorted to Mississauga&#10;Montreal&#10;01/10/15 17:35" data-tip-pos="bottom"><span class="sr-only">Sorted to Mississauga, Montreal, 01/10/15 17:35</span></li>
+      <li tabindex="0" data-tip="Sorted to Destination&#10;Kingston&#10;01/10/15 21:32" data-tip-pos="bottom"><span class="sr-only">Sorted to Destination, Kingston, 01/10/15 21:32</span></li>
+      <li tabindex="0" data-tip="Arrived at Terminal (Delayed)&#10;Mississauga&#10;01/10/15 23:59" data-tip-pos="bottom"><span class="sr-only">Arrived at Terminal, delayed, Mississauga, 01/10/15 23:59</span></li>
+      <li tabindex="0" data-tip="Sorted to Delivery Vehicle&#10;Mississauga&#10;01/11/15 8:00" data-tip-pos="bottom"><span class="sr-only">Sorted to Delivery Vehicle, Mississauga, 01/11/15 8:00</span></li>
+      <li tabindex="0" data-tip="Out for Delivery&#10;Mississauga&#10;01/11/15 9:22" data-tip-pos="bottom"><span class="sr-only">Out for Delivery, Mississauga, 01/11/15 9:22</span></li>
+      <li tabindex="0" class="is-current" data-tip="Delivered&#10;Brampton&#10;01/11/15 10:24" data-tip-pos="bottom" aria-current="step"><span class="sr-only">Delivered, Brampton, 01/11/15 10:24</span></li>
+    </ol>
+
+    <div class="ends">
+      <div class="end end-from">
+        <h2>Picked up on:</h2>
+        <p class="city">MONTREAL</p>
+        <p>Saturday Jan. 10/15 8:00</p>
+      </div>
+      <div class="end end-to">
+        <h2>Delivered at:</h2>
+        <p class="city">BRAMPTON</p>
+        <p>Sunday Jan. 11/15 10:24</p>
+      </div>
+    </div>
+
+    <section class="box" id="history">
+      <h2 class="box-head"><button type="button" aria-expanded="true" aria-controls="history-body">Shipment History<span class="chev" data-tip="Hide" data-tip-pos="bottom-end"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+      <div class="box-body" id="history-body">
+        <div class="table-scroll" tabindex="0" aria-label="Shipment history table">
+          <table class="history">
+            <thead>
+              <tr>
+                <th class="col-stage" scope="col"><span class="stage-head" tabindex="0" data-tip="Stage" data-tip-pos="right"><span class="sr-only">Stage</span></span></th>
+                <th scope="col">Date / Time</th>
+                <th scope="col">Location</th>
+                <th scope="col">Activity</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="stage s-pick start" data-tip="Pick Up" data-tip-pos="right"><i></i></td><td>01/10/15 8:00</td><td>Montreal</td><td>Shipment Created</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-pick mid" data-tip="Pick Up" data-tip-pos="right"><i></i></td><td>01/10/15 9:00</td><td>Montreal</td><td>Driver picked up shipment</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-pick end" data-tip="Pick Up" data-tip-pos="right"><i></i></td><td>01/10/15 17:00</td><td>Montreal</td><td>Shipment in pickup terminal</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-transit start" data-tip="in-Transit" data-tip-pos="right"><i></i></td><td>01/10/15 17:35</td><td>Montreal</td><td>Shipment sorted to Mississauga</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-transit mid" data-tip="in-Transit" data-tip-pos="right"><i></i></td><td>01/10/15 21:32</td><td>Kingston</td><td>Shipment in-transit to destination</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-transit end" data-tip="in-Transit" data-tip-pos="right"><i></i></td><td>01/10/15 23:59</td><td>Mississauga</td><td>Shipment arrived at destination terminal</td><td class="late">Delayed</td></tr>
+              <tr><td class="stage s-deliv start" data-tip="Delivery" data-tip-pos="right"><i></i></td><td>01/11/15 8:00</td><td>Mississauga</td><td>Shipment sorted to delivery vehicle</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-deliv mid" data-tip="Delivery" data-tip-pos="right"><i></i></td><td>01/11/15 9:22</td><td>Mississauga</td><td>Shipment on route for delivery</td><td class="ok">On time</td></tr>
+              <tr><td class="stage s-deliv end" data-tip="Delivery" data-tip-pos="right"><i></i></td><td>01/11/15 10:24</td><td>Brampton</td><td>Shipment Delivered</td><td class="ok">On time</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="info">
+      <h2 class="box-head"><button type="button" aria-expanded="true" aria-controls="info-body">Shipment Information<span class="chev" data-tip="Hide" data-tip-pos="bottom-end"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+      <div class="box-body" id="info-body">
+        <dl class="info-grid">
+          <div class="g"><dt>Tracking Number:</dt><dd>324258963</dd></div>
+          <div class="g"><dt>Service:</dt><dd>DICOM Express</dd></div>
+          <div><dt>Type:</dt><dd>Package</dd></div>
+          <div><dt>Packaging:</dt><dd>DICOM</dd></div>
+          <div class="g"><dt>Total Pieces:</dt><dd>2 pcs</dd></div>
+          <div class="g"><dt>Delivered to:</dt><dd>Residence</dd></div>
+          <div><dt>Weight:</dt><dd>3 lbs (1.2 lbs / 1.8 lbs)</dd></div>
+          <div><dt>Signed for:</dt><dd>ALTON GAUNA</dd></div>
+          <div class="g wide"><dt>Additional Information:</dt><dd>Deliver only to receiver in person</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <div class="actions" role="tablist" aria-label="More shipment details">
+      <button type="button" class="act act-orange" role="tab" aria-selected="false" aria-controls="p-service" id="t-service">Service History</button>
+      <button type="button" class="act act-orange" role="tab" aria-selected="false" aria-controls="p-updates" id="t-updates">Status Updates</button>
+      <button type="button" class="act act-blue" role="tab" aria-selected="false" aria-controls="p-advanced" id="t-advanced">View Advanced Information</button>
+    </div>
+
+    <section class="xpanel" id="p-service" role="tabpanel" aria-labelledby="t-service" hidden>
+      <h3>Service History</h3>
+      <div class="table-scroll" tabindex="0" aria-label="Service history">
+        <table class="simple">
+          <thead><tr><th scope="col">Date / Time</th><th scope="col">Service</th><th scope="col">Detail</th><th scope="col">By</th></tr></thead>
+          <tbody>
+            <tr><td>01/09/15 15:12</td><td>Pickup requested</td><td>Online booking, 2 pieces, DICOM Express</td><td>Shipper</td></tr>
+            <tr><td>01/09/15 15:14</td><td>Pickup confirmed</td><td>Window 01/10/15 8:00 – 12:00</td><td>Dicom Montreal</td></tr>
+            <tr><td>01/10/15 9:00</td><td>Pickup completed</td><td>2 pieces scanned, 3 lbs</td><td>Driver #4471</td></tr>
+            <tr><td>01/10/15 23:59</td><td>Delay notice</td><td>Late linehaul arrival at Mississauga terminal</td><td>Dicom Mississauga</td></tr>
+            <tr><td>01/11/15 10:24</td><td>Proof of delivery</td><td>Signed for by ALTON GAUNA at residence</td><td>Driver #2218</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="xpanel" id="p-updates" role="tabpanel" aria-labelledby="t-updates" hidden>
+      <h3>Status Updates</h3>
+      <p class="xp-intro">Get a message every time this shipment changes status.</p>
+      <form class="updates-form" id="updates-form" novalidate>
+        <div class="uf-row">
+          <label for="uf-email">Email</label>
+          <input id="uf-email" type="email" placeholder="name@example.com" autocomplete="email">
+        </div>
+        <fieldset class="uf-events">
+          <legend>Notify me about</legend>
+          <label><input type="checkbox" checked> Delays</label>
+          <label><input type="checkbox" checked> Out for delivery</label>
+          <label><input type="checkbox" checked> Delivered</label>
+        </fieldset>
+        <p class="uf-error" hidden>Please enter a valid email address.</p>
+        <button type="submit" class="btn btn-orange">Subscribe</button>
+        <p class="uf-ok" hidden role="status"></p>
+      </form>
+    </section>
+
+    <section class="xpanel" id="p-advanced" role="tabpanel" aria-labelledby="t-advanced" hidden>
+      <h3>Advanced Information</h3>
+      <dl class="info-grid adv">
+        <div class="g"><dt>Bill of Lading:</dt><dd>BL-0115-324258963</dd></div>
+        <div class="g"><dt>Reference:</dt><dd>PO 77821</dd></div>
+        <div><dt>Origin Terminal:</dt><dd>Montreal (YUL)</dd></div>
+        <div><dt>Destination Terminal:</dt><dd>Mississauga (YYZ)</dd></div>
+        <div class="g"><dt>Piece 1:</dt><dd>12 × 9 × 6 in, 1.2 lbs</dd></div>
+        <div class="g"><dt>Piece 2:</dt><dd>14 × 10 × 8 in, 1.8 lbs</dd></div>
+        <div><dt>Route:</dt><dd>Montreal → Kingston → Mississauga → Brampton</dd></div>
+        <div><dt>Transit Time:</dt><dd>1 day, 2 h 24 min</dd></div>
+        <div class="g wide"><dt>Proof of Delivery:</dt><dd>Signature captured on 01/11/15 at 10:24 — ALTON GAUNA</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <p class="himmel-credit">Diseño: <a href="../../">Himmel</a></p>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<dialog class="modal" id="report-modal" aria-labelledby="report-title">
+  <div class="modal-head"><h2 id="report-title">Report a problem</h2><button type="button" class="modal-close" data-close aria-label="Close">×</button></div>
+  <form class="modal-body" id="report-form" novalidate>
+    <p>Shipment <strong>NO. 324258963</strong></p>
+    <label for="rp-type">What happened?</label>
+    <select id="rp-type">
+      <option>Package damaged</option>
+      <option>Missing pieces</option>
+      <option>Delivery delay</option>
+      <option>Not received</option>
+      <option>Other</option>
+    </select>
+    <label for="rp-text">Details</label>
+    <textarea id="rp-text" rows="4" placeholder="Tell us what went wrong"></textarea>
+    <p class="rp-error" hidden>Please add a few details.</p>
+    <div class="modal-actions"><button type="button" class="btn btn-grey" data-close>Cancel</button><button type="submit" class="btn btn-orange">Send report</button></div>
+    <p class="rp-ok" hidden role="status">Thanks, your report was registered. (Portfolio demo: nothing was sent.)</p>
+  </form>
+</dialog>
+
+<dialog class="modal" id="help-modal" aria-labelledby="help-title">
+  <div class="modal-head"><h2 id="help-title">Help</h2><button type="button" class="modal-close" data-close aria-label="Close">×</button></div>
+  <div class="modal-body">
+    <p>The bar under the status shows every step of the shipment. Hover or tap a step to see where and when it happened.</p>
+    <ul class="legend">
+      <li><i class="s-pick"></i><strong>Pick Up</strong> — the shipment is created and collected from the sender.</li>
+      <li><i class="s-transit"></i><strong>in-Transit</strong> — the shipment travels between Dicom terminals.</li>
+      <li><i class="s-deliv"></i><strong>Delivery</strong> — the shipment is out for delivery and delivered.</li>
+    </ul>
+    <p><span class="ok">On time</span> steps happened as planned; <span class="late">Delayed</span> steps took longer than the service standard.</p>
+    <p>Something wrong with this shipment? Use the <strong>Report</strong> icon at the top of the page and our customer service team will contact you.</p>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

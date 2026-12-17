@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órbita Kids — Robótica y ciencia para peques</title>
+<meta name="description" content="Órbita Kids: talleres de robótica, programación y ciencia para niños y niñas de 4 a 12 años en Valencia. Grupos reducidos, campamentos de verano y clase de prueba gratuita.">
+<meta name="theme-color" content="#1B1F5E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231B1F5E'/%3E%3Cellipse cx='32' cy='33' rx='26' ry='9' fill='none' stroke='%23FFD23F' stroke-width='4' transform='rotate(-20 32 33)'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23FF6B6B'/%3E%3Ccircle cx='27' cy='28' r='3.5' fill='%23ffffff' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B1F5E;--navy-2:#252a75;--navy-3:#323894;--yellow:#FFD23F;--coral:#FF6B6B;--teal:#2EC4B6;
+  --cream:#FFF8EC;--cream-2:#FFEFD3;--ink:#1B1F5E;--ink-2:#4a4f86;--white:#fff;
+  --display:'Fredoka','Trebuchet MS',system-ui,sans-serif;--body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,5vw,64px);--max:1240px;--bounce:cubic-bezier(.34,1.56,.64,1);--r:28px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--yellow);color:var(--navy);padding:10px 16px;z-index:300;font-weight:800;border-radius:12px;text-decoration:none}
+.skip:focus{top:12px}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.8vw,3.8rem);text-wrap:balance}
+section[id]{scroll-margin-top:70px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--white);color:var(--navy);padding:8px 16px 8px 10px;border-radius:999px;box-shadow:0 3px 0 rgba(27,31,94,.12);margin-bottom:20px}
+.kicker i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-style:normal;font-size:.8rem}
+.sec{padding-block:clamp(80px,11vw,140px);position:relative}
+.sec-head{text-align:center;max-width:720px;margin:0 auto clamp(44px,6vw,70px)}
+.sec-head p{color:var(--ink-2);font-size:1.12rem;margin:18px auto 0;max-width:56ch}
+.hl{position:relative;white-space:nowrap;display:inline-block}
+.hl svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.4em;overflow:visible}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.05rem;padding:15px 28px;border-radius:999px;border:3px solid var(--navy);background:var(--yellow);color:var(--navy);text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--navy);transition:transform .35s var(--bounce),box-shadow .35s var(--bounce),background .2s;position:relative;top:0}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 9px 0 var(--navy)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--navy)}
+.btn svg{width:20px;height:20px}
+.btn--light{background:var(--white)}
+.btn--coral{background:var(--coral)}
+.btn--teal{background:var(--teal)}
+.btn--ghost-dark{background:transparent;color:var(--white);border-color:rgba(255,255,255,.5);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.btn--ghost-dark:hover{background:rgba(255,255,255,.1);box-shadow:0 9px 0 rgba(0,0,0,.25)}
+
+/* NAV */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:100;pointer-events:none}
+.nav__bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(27,31,94,.0);border-radius:999px;padding:10px 10px 10px 18px;transition:background .35s,box-shadow .35s,padding .35s}
+.nav.scrolled .nav__bar{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -10px rgba(27,31,94,.35)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.45rem;color:var(--white);transition:color .3s;white-space:nowrap}
+.logo svg{width:40px;height:40px;transition:transform .6s var(--bounce)}
+.logo:hover svg{transform:rotate(-25deg) scale(1.08)}
+.logo small{font-weight:500;color:var(--yellow);transition:color .3s}
+.nav.scrolled .logo{color:var(--navy)}
+.nav.scrolled .logo small{color:var(--coral)}
+.nav__links{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.nav__links a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;color:rgba(255,255,255,.88);transition:background .25s,color .25s,transform .35s var(--bounce)}
+.nav__links a:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px)}
+.nav.scrolled .nav__links a{color:var(--navy)}
+.nav.scrolled .nav__links a:hover{background:var(--cream-2)}
+.nav__cta{padding:11px 22px;font-size:.98rem;box-shadow:0 4px 0 var(--navy)}
+.nav__cta:hover{box-shadow:0 6px 0 var(--navy)}
+.burger{display:none;width:50px;height:50px;border-radius:50%;border:3px solid var(--navy);background:var(--yellow);cursor:pointer;position:relative;box-shadow:0 4px 0 var(--navy)}
+.burger span{position:absolute;left:12px;right:12px;height:3px;border-radius:3px;background:var(--navy);transition:transform .35s var(--bounce),opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{pointer-events:auto;position:absolute;left:var(--pad);right:var(--pad);top:76px;background:var(--white);border:3px solid var(--navy);border-radius:28px;padding:16px;box-shadow:0 8px 0 var(--navy);transform:translateY(-12px) scale(.96);opacity:0;visibility:hidden;transition:transform .45s var(--bounce),opacity .25s,visibility .25s;transform-origin:top right}
+.menu-open .mobile-menu{transform:none;opacity:1;visibility:visible}
+.mobile-menu ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mobile-menu a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--navy)}
+.mobile-menu a:hover{background:var(--cream-2)}
+.mobile-menu a i{width:12px;height:12px;border-radius:50%;flex:none}
+.mobile-menu .btn{width:100%;margin-top:10px;font-size:1.1rem}
+
+/* HERO */
+.hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden;padding:128px 0 0;isolation:isolate}
+.starfield{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.starfield span{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.12;transform:scale(.6)}}
+.blob{position:absolute;border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:morph 14s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes morph{50%{border-radius:58% 42% 38% 62%/56% 62% 38% 44%;transform:rotate(12deg) scale(1.05)}}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);padding:8px 16px 8px 8px;border-radius:999px;font-weight:700;font-size:.92rem;margin-bottom:26px}
+.badge b{background:var(--coral);color:var(--navy);padding:3px 10px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:.85rem}
+.hero h1{font-size:clamp(2.9rem,6.6vw,5.6rem);line-height:.98;margin-bottom:26px}
+.hero h1 .y{color:var(--yellow)}
+.hero__lead{font-size:clamp(1.08rem,1.4vw,1.25rem);color:rgba(255,255,255,.82);max-width:50ch;margin:0 0 36px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:44px}
+.trust{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.faces{display:flex}
+.faces span{width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--navy);margin-left:-12px}
+.faces span:first-child{margin-left:0}
+.trust p{margin:0;font-size:.95rem;color:rgba(255,255,255,.8);line-height:1.35}
+.trust strong{color:#fff;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.stars{color:var(--yellow);letter-spacing:2px}
+.hero__art{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:end;width:100%}
+.hero__art svg{width:100%;height:100%;overflow:visible}
+.float{animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{50%{transform:translateY(-16px)}}
+.flame{animation:flick .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes flick{to{transform:scaleY(.78) scaleX(1.06)}}
+.spin-slow{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.twinkle{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.wave{display:block;width:100%;height:auto;margin-top:40px;position:relative;z-index:1}
+
+/* TOPICS STRIP */
+.topics{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:-10px;padding:0 var(--pad)}
+.topic{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:2.5px solid var(--navy);border-radius:999px;padding:9px 18px 9px 10px;font-family:var(--display);font-weight:600;box-shadow:0 4px 0 var(--navy);transition:transform .4s var(--bounce)}
+.topic:hover{transform:translateY(-4px) rotate(-2deg)}
+.topic i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.topic svg{width:18px;height:18px}
+
+/* TALLERES */
+.workshops{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ws{--c:var(--yellow);background:var(--c);border:3px solid var(--navy);border-radius:var(--r);padding:26px;box-shadow:0 10px 0 var(--navy);display:flex;flex-direction:column;transition:transform .5s var(--bounce),box-shadow .5s var(--bounce);position:relative}
+.ws:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 20px 0 var(--navy)}
+.ws:nth-child(2):hover{transform:translateY(-10px) rotate(1deg)}
+.ws--coral{--c:var(--coral)}.ws--teal{--c:var(--teal)}
+.ws__art{background:rgba(255,255,255,.55);border-radius:20px;aspect-ratio:16/10;display:grid;place-items:center;margin-bottom:22px;position:relative;overflow:hidden}
+.ws__art svg{width:62%;height:auto;transition:transform .6s var(--bounce)}
+.ws:hover .ws__art svg{transform:scale(1.08) rotate(-4deg)}
+.age{position:absolute;top:14px;right:14px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:600;padding:6px 14px;border-radius:999px;font-size:.95rem}
+.ws h3{font-size:1.75rem;margin-bottom:10px}
+.ws p{margin:0 0 18px;font-size:1rem}
+.ws ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px}
+.ws li{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:.96rem;line-height:1.4}
+.ws li::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;margin-top:1px}
+.ws__meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:18px;border-top:2.5px dashed rgba(27,31,94,.35);font-weight:800;font-size:.92rem;flex-wrap:wrap}
+.ws__meta a{font-family:var(--display);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;padding:8px 16px;border-radius:999px;transition:transform .35s var(--bounce)}
+.ws__meta a:hover{transform:scale(1.06)}
+
+/* HOW */
+.how{background:var(--white);border-radius:48px;margin-inline:clamp(10px,2vw,28px)}
+.steps-wrap{position:relative}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;list-style:none;margin:0;padding:0}
+.steps__path{position:absolute;left:8%;right:8%;top:20px;height:90px;z-index:0;pointer-events:none}
+.step{position:relative;z-index:1;text-align:center;padding:0 6px}
+.step__icon{width:116px;height:116px;margin:0 auto 22px;border-radius:38% 62% 55% 45%/50% 45% 55% 50%;display:grid;place-items:center;border:3px solid var(--navy);box-shadow:0 7px 0 var(--navy);transition:transform .5s var(--bounce),border-radius .6s}
+.step:hover .step__icon{transform:translateY(-8px) rotate(6deg);border-radius:50%}
+.step__icon svg{width:54px;height:54px}
+.step__n{position:absolute;top:-6px;left:calc(50% + 30px);width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-weight:600;display:grid;place-items:center;border:3px solid var(--white)}
+.step h3{font-size:1.35rem;margin-bottom:8px}
+.step p{margin:0;color:var(--ink-2);font-size:.98rem}
+
+/* CAMPS */
+.camps{background:var(--navy);color:#fff;overflow:hidden;isolation:isolate}
+.camps .sec-head p{color:rgba(255,255,255,.78)}
+.camps .kicker{background:var(--yellow)}
+.camps .kicker i{background:var(--white)}
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:30px}
+.week{appearance:none;cursor:pointer;text-align:left;border:3px solid rgba(255,255,255,.2);background:var(--navy-2);border-radius:22px;padding:16px 16px 14px;color:#fff;transition:transform .4s var(--bounce),border-color .25s,background .25s;position:relative}
+.week:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.5)}
+.week small{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.week b{display:block;font-family:var(--display);font-weight:600;font-size:1.08rem;line-height:1.15;margin:4px 0 6px}
+.week span{font-size:.86rem;color:rgba(255,255,255,.8)}
+.week .tick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:all .3s var(--bounce)}
+.week .tick svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:all .3s var(--bounce)}
+.week[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.week[aria-pressed="true"] small,.week[aria-pressed="true"] span{color:var(--navy)}
+.week[aria-pressed="true"] .tick{background:var(--navy);border-color:var(--navy)}
+.week[aria-pressed="true"] .tick svg{opacity:1;transform:none}
+.week.focus-theme{box-shadow:0 0 0 3px var(--teal)}
+.camp__grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.camp__day{background:var(--navy-2);border-radius:var(--r);padding:clamp(22px,3vw,34px);border:2px solid rgba(255,255,255,.12)}
+.camp__day-head{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.theme-icon{width:70px;height:70px;border-radius:22px;background:var(--teal);display:grid;place-items:center;flex:none;border:3px solid var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.theme-icon svg{width:40px;height:40px}
+.camp__day h3{font-size:1.7rem}
+.camp__day-head p{margin:4px 0 0;color:rgba(255,255,255,.78);font-size:.98rem}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:70px 18px 1fr;gap:14px;align-items:start;padding:10px 0}
+.timeline time{font-family:var(--display);font-weight:600;color:var(--yellow);font-variant-numeric:tabular-nums}
+.timeline .pip{width:18px;height:18px;border-radius:50%;border:3px solid var(--teal);background:var(--navy);margin-top:4px;position:relative}
+.timeline li:not(:last-child) .pip::after{content:"";position:absolute;left:50%;top:15px;width:3px;height:40px;transform:translateX(-50%);background:rgba(46,196,182,.35)}
+.timeline b{font-family:var(--display);font-weight:500;font-size:1.08rem}
+.timeline span{display:block;font-size:.9rem;color:rgba(255,255,255,.7)}
+.camp__sum{background:var(--white);color:var(--navy);border-radius:var(--r);padding:clamp(22px,3vw,30px);border:3px solid var(--navy);box-shadow:0 10px 0 var(--yellow);display:flex;flex-direction:column}
+.camp__sum h3{font-size:1.45rem;margin-bottom:16px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:2px dashed rgba(27,31,94,.18);cursor:pointer;font-weight:700;font-size:.96rem}
+.toggle small{display:block;font-weight:600;color:var(--ink-2);font-size:.84rem}
+.switch{position:relative;width:54px;height:32px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+.switch span{position:absolute;inset:0;background:#dcdcec;border-radius:999px;transition:background .3s;border:2.5px solid var(--navy)}
+.switch span::after{content:"";position:absolute;left:3px;top:2.5px;width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:transform .4s var(--bounce)}
+.switch input:checked+span{background:var(--teal)}
+.switch input:checked+span::after{transform:translateX(21px)}
+.switch input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+.sum-lines{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px;font-size:.95rem}
+.sum-lines li{display:flex;justify-content:space-between;gap:10px}
+.sum-lines .disc{color:#0e8a7f;font-weight:800}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--navy);padding-top:14px;margin-top:auto}
+.total span{font-weight:800}
+.total b{font-family:var(--display);font-size:2.4rem;font-weight:600}
+.camp__sum .btn{margin-top:18px;width:100%}
+.camp__sum .hint{font-size:.82rem;color:var(--ink-2);text-align:center;margin:10px 0 0}
+
+/* TESTIMONIALS */
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.tcard{background:var(--white);border:3px solid var(--navy);border-radius:var(--r);padding:28px;box-shadow:0 8px 0 var(--navy);transition:transform .5s var(--bounce);position:relative}
+.tcard:nth-child(1){transform:rotate(-1.6deg)}
+.tcard:nth-child(2){transform:rotate(1.2deg) translateY(26px)}
+.tcard:nth-child(3){transform:rotate(-.8deg)}
+.tcard:hover{transform:rotate(0) translateY(-8px)}
+.tcard .q{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;border:3px solid var(--navy)}
+.tcard .q svg{width:26px;height:26px}
+.tcard blockquote{margin:0 0 22px;font-size:1.08rem;font-weight:600;line-height:1.55}
+.who{display:flex;align-items:center;gap:12px}
+.who span.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;border:3px solid var(--navy)}
+.who b{display:block;font-family:var(--display);font-weight:600}
+.who small{color:var(--ink-2);font-weight:700}
+
+/* PRICING */
+.bill{display:flex;justify-content:center;margin:-30px 0 46px}
+.bill__in{display:inline-flex;background:var(--white);border:3px solid var(--navy);border-radius:999px;padding:5px;box-shadow:0 5px 0 var(--navy)}
+.bill button{appearance:none;border:0;background:transparent;border-radius:999px;padding:10px 20px;font-family:var(--display);font-weight:600;font-size:1rem;cursor:pointer;transition:background .3s,color .3s}
+.bill button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.bill em{font-style:normal;background:var(--coral);color:var(--navy);border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:6px}
+.bill button[aria-pressed="true"] em{background:var(--yellow)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
+.plan{background:var(--white);border:3px solid var(--navy);border-radius:var(--r);padding:30px;box-shadow:0 8px 0 var(--navy);display:flex;flex-direction:column;transition:transform .5s var(--bounce);position:relative}
+.plan:hover{transform:translateY(-8px)}
+.plan--pop{background:var(--yellow);transform:scale(1.03);box-shadow:0 12px 0 var(--navy)}
+.plan--pop:hover{transform:scale(1.03) translateY(-8px)}
+.plan .pill{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--coral);border:3px solid var(--navy);border-radius:999px;padding:3px 14px;font-family:var(--display);font-weight:600;font-size:.88rem;white-space:nowrap}
+.plan h3{font-size:1.5rem}
+.plan .desc{color:var(--ink-2);margin:6px 0 20px;font-size:.96rem}
+.plan--pop .desc{color:var(--navy)}
+.amount{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.amount b{font-family:var(--display);font-weight:600;font-size:3.4rem;line-height:1;transition:transform .4s var(--bounce)}
+.amount b.pop{animation:popn .45s var(--bounce)}
+@keyframes popn{40%{transform:scale(1.15)}}
+.amount span{font-weight:800;color:var(--ink-2)}
+.plan--pop .amount span{color:var(--navy)}
+.per{font-size:.85rem;font-weight:700;color:var(--ink-2);min-height:1.4em;margin:0 0 20px}
+.plan--pop .per{color:var(--navy)}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-weight:600;font-size:.96rem;line-height:1.4}
+.plan li::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231B1F5E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;margin-top:1px}
+.plan .btn{margin-top:auto;width:100%}
+.price-note{text-align:center;margin:40px 0 0;font-weight:700;color:var(--ink-2)}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:start}
+.faq-side{position:sticky;top:110px}
+.faq-side p{color:var(--ink-2);font-size:1.08rem}
+.help{margin-top:26px;background:var(--teal);border:3px solid var(--navy);border-radius:var(--r);padding:22px;box-shadow:0 7px 0 var(--navy);display:flex;gap:16px;align-items:center}
+.help svg{width:58px;height:58px;flex:none}
+.help b{font-family:var(--display);font-weight:600;font-size:1.15rem;display:block}
+.help a{font-weight:800}
+.faq{display:grid;gap:14px}
+.qa{background:var(--white);border:3px solid var(--navy);border-radius:24px;box-shadow:0 5px 0 var(--navy);overflow:hidden;transition:box-shadow .3s}
+.qa h3{margin:0;font-size:inherit}
+.qa button{appearance:none;width:100%;background:transparent;border:0;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-family:var(--display);font-weight:600;font-size:1.14rem;color:var(--navy)}
+.qa .pm{width:34px;height:34px;flex:none;border-radius:50%;background:var(--yellow);border:2.5px solid var(--navy);position:relative;transition:transform .45s var(--bounce),background .3s}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:3px;border-radius:2px;background:var(--navy);transform:translate(-50%,-50%)}
+.qa .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa button[aria-expanded="true"] .pm{transform:rotate(135deg);background:var(--coral)}
+.qa__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.qa__a>div{overflow:hidden}
+.qa__a p{margin:0;padding:0 22px 22px;color:var(--ink-2);font-size:1rem}
+.qa.open .qa__a{grid-template-rows:1fr}
+
+/* FORM */
+.join{background:var(--coral);border-radius:48px;margin-inline:clamp(10px,2vw,28px);overflow:hidden;isolation:isolate}
+.join__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:center}
+.join h2{color:var(--navy)}
+.join__copy p{font-size:1.12rem;font-weight:600;max-width:42ch}
+.perks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:center;font-weight:800}
+.perks i{width:36px;height:36px;border-radius:12px;background:var(--white);border:2.5px solid var(--navy);display:grid;place-items:center;font-style:normal;flex:none}
+.perks svg{width:20px;height:20px}
+.card-form{background:var(--white);border:3px solid var(--navy);border-radius:32px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 0 var(--navy);position:relative}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-family:var(--display);font-weight:600;font-size:1rem}
+.inp{width:100%;border:2.5px solid var(--navy);border-radius:16px;padding:13px 15px;background:var(--cream);font-size:1rem;transition:box-shadow .25s,background .25s}
+.inp:focus{outline:none;box-shadow:0 0 0 4px rgba(46,196,182,.45);background:#fff}
+.inp::placeholder{color:#8a8db5}
+select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%231B1F5E' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px;padding-right:40px;cursor:pointer}
+.suggest{font-size:.86rem;font-weight:700;color:#0e8a7f;min-height:1.3em;margin:0}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.dchip input{position:absolute;opacity:0;width:1px;height:1px}
+.dchip span{display:inline-block;padding:9px 16px;border:2.5px solid var(--navy);border-radius:999px;font-weight:800;font-size:.92rem;cursor:pointer;transition:transform .3s var(--bounce),background .2s;background:var(--white)}
+.dchip span:hover{transform:translateY(-2px)}
+.dchip input:checked+span{background:var(--teal)}
+.dchip input:focus-visible+span{outline:3px solid var(--coral);outline-offset:3px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;font-weight:600;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--teal);margin-top:2px;flex:none}
+.ferr{color:#c0392b;font-weight:800;font-size:.92rem;min-height:1.3em;margin:0}
+.form-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.done{display:none;text-align:center;padding:10px 0}
+.done.show{display:block;animation:pop .6s var(--bounce)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.done svg{width:150px;height:150px;margin:0 auto 10px}
+.done .launch{animation:launch 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes launch{50%{transform:translateY(-12px) rotate(4deg)}}
+.done h3{font-size:2.1rem;margin-bottom:10px}
+.done p{color:var(--ink-2);max-width:40ch;margin:0 auto 22px;font-weight:600}
+
+/* FOOTER */
+.footer{background:transparent;color:#fff;margin-top:clamp(80px,10vw,130px);padding:0;position:relative;overflow:hidden}
+.footer__body{background:var(--navy);padding-bottom:30px}
+.footer .wave-top{display:block;width:100%;height:auto;margin-bottom:-1px}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding:50px 0 50px;border-bottom:2px dashed rgba(255,255,255,.2)}
+.footer .logo{color:#fff;margin-bottom:16px}
+.footer p,.footer a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.97rem}
+.footer a:hover{color:var(--yellow)}
+.footer h4{font-size:1.1rem;margin-bottom:14px;color:var(--yellow);font-weight:600}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:44px;height:44px;border-radius:14px;background:var(--navy-3);display:grid;place-items:center;transition:transform .35s var(--bounce),background .25s}
+.soc a:hover{transform:translateY(-4px) rotate(-6deg);background:var(--coral);color:var(--navy)}
+.soc svg{width:20px;height:20px}
+.footer__base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:.88rem;color:rgba(255,255,255,.6)}
+.footer__base a{color:var(--yellow);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .7s ease,transform .8s var(--bounce)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:1100px){
+  .weeks{grid-template-columns:repeat(3,1fr)}
+  .nav__links a{padding:9px 10px}
+}
+@media (max-width:980px){
+  .nav__links,.nav__cta{display:none}
+  .burger{display:block}
+  .nav__bar{background:rgba(255,255,255,.0)}
+  .hero__grid{grid-template-columns:1fr}
+  .hero__art{justify-self:center;max-width:460px;margin-top:10px}
+  .workshops,.tests,.plans{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .tcard:nth-child(2){transform:rotate(1.2deg)}
+  .plan--pop{transform:none}
+  .plan--pop:hover{transform:translateY(-8px)}
+  .plans{gap:34px}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 20px}
+  .steps__path{display:none}
+  .camp__grid,.faq-wrap,.join__grid{grid-template-columns:1fr}
+  .faq-side{position:static}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero{padding-top:120px}
+  .weeks{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:54px 18px 1fr;gap:10px}
+  .footer__grid{grid-template-columns:1fr}
+  .bill button{padding:9px 12px;font-size:.92rem}
+  .hero__cta .btn{width:100%}
+  .ws{padding:22px}
+  .how,.join{border-radius:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <nav class="nav__bar" aria-label="Principal">
+      <a class="logo" href="#top" aria-label="Órbita Kids, inicio">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="25" rx="21" ry="7.5" fill="none" stroke="#FFD23F" stroke-width="3.4" transform="rotate(-20 24 25)"/><circle cx="24" cy="24" r="11.5" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="2.5"/><circle cx="20" cy="20.5" r="3" fill="#fff" opacity=".65"/></svg>
+        <span>Órbita <small>Kids</small></span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#talleres">Talleres</a></li>
+        <li><a href="#como">Cómo funciona</a></li>
+        <li><a href="#campamentos">Campamentos</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#faq">Dudas</a></li>
+      </ul>
+      <a class="btn nav__cta" href="#inscripcion">Clase gratis</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-menu" id="mmenu" hidden>
+      <ul>
+        <li><a href="#talleres"><i style="background:var(--yellow)"></i>Talleres</a></li>
+        <li><a href="#como"><i style="background:var(--teal)"></i>Cómo funciona</a></li>
+        <li><a href="#campamentos"><i style="background:var(--coral)"></i>Campamentos</a></li>
+        <li><a href="#precios"><i style="background:var(--yellow)"></i>Precios</a></li>
+        <li><a href="#faq"><i style="background:var(--teal)"></i>Dudas</a></li>
+      </ul>
+      <a class="btn" href="#inscripcion">Reservar clase gratis</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-t">
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="blob" style="width:520px;height:520px;background:#252a75;left:-200px;top:-140px" aria-hidden="true"></div>
+  <div class="blob" style="width:380px;height:380px;background:rgba(46,196,182,.16);right:-120px;bottom:60px;animation-delay:-5s" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div>
+      <p class="badge"><b>Nuevo</b> Curso 2026–27 · últimas 18 plazas</p>
+      <h1 id="hero-t">Pequeños inventores, <span class="y">ideas que <span class="hl">despegan<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 50 2 100 11 T 197 8" fill="none" stroke="#FF6B6B" stroke-width="6" stroke-linecap="round"/></svg></span></span></h1>
+      <p class="hero__lead">Talleres de robótica, programación y ciencia para niños y niñas de 4 a 12 años en Valencia. Grupos de máximo 8 peques, cero pantallas pasivas y muchas manos en la masa.</p>
+      <div class="hero__cta on-dark">
+        <a class="btn" href="#inscripcion">Reserva una clase gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost-dark" href="#talleres">Ver talleres</a>
+      </div>
+      <div class="trust">
+        <div class="faces" aria-hidden="true"><span style="background:var(--yellow)">LM</span><span style="background:var(--coral)">JP</span><span style="background:var(--teal)">AR</span><span style="background:#fff">+</span></div>
+        <p><strong>+1.200 peques</strong> ya han despegado<br><span class="stars" aria-hidden="true">★★★★★</span> 4,9 de valoración de las familias</p>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 560 560" id="heroArt">
+        <circle cx="280" cy="280" r="230" fill="#252a75"/>
+        <circle cx="280" cy="280" r="230" fill="none" stroke="#323894" stroke-width="2" stroke-dasharray="2 10"/>
+        <ellipse id="orbitPath" cx="280" cy="300" rx="250" ry="92" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.5" stroke-dasharray="8 10" transform="rotate(-14 280 300)"/>
+        <!-- planet -->
+        <g class="float" style="animation-delay:-1.5s;animation-duration:7s">
+          <circle cx="438" cy="128" r="64" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5"/>
+          <circle cx="414" cy="108" r="13" fill="#e55555"/><circle cx="456" cy="150" r="9" fill="#e55555"/><circle cx="452" cy="100" r="6" fill="#e55555"/>
+          <path d="M378 118 Q438 160 500 118" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="438" cy="132" rx="104" ry="24" fill="none" stroke="#FFD23F" stroke-width="9" transform="rotate(-18 438 132)" stroke-dasharray="230 70" stroke-dashoffset="-40"/>
+        </g>
+        <!-- moon -->
+        <g class="float" style="animation-duration:6s;animation-delay:-3s">
+          <circle cx="104" cy="420" r="40" fill="#2EC4B6" stroke="#1B1F5E" stroke-width="5"/>
+          <circle cx="92" cy="410" r="9" fill="#24a79b"/><circle cx="118" cy="432" r="6" fill="#24a79b"/>
+        </g>
+        <!-- smoke -->
+        <g fill="#fff">
+          <circle cx="150" cy="470" r="26" opacity=".9"/><circle cx="186" cy="488" r="20" opacity=".85"/><circle cx="120" cy="500" r="18" opacity=".7"/><circle cx="214" cy="450" r="14" opacity=".75"/>
+        </g>
+        <!-- rocket -->
+        <g transform="translate(290 290) rotate(32)">
+          <g class="float">
+            <g class="flame"><path d="M-30 96 Q0 210 30 96 Z" fill="#FFD23F" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/><path d="M-15 96 Q0 160 15 96 Z" fill="#FF6B6B"/></g>
+            <path d="M-36 26 L-78 92 L-74 116 L-34 98 Z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M36 26 L78 92 L74 116 L34 98 Z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M0 -140 C50 -96 54 -16 42 100 L-42 100 C-54 -16 -50 -96 0 -140 Z" fill="#F7F5FF" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M0 -140 C22 -121 35 -100 41 -76 L-41 -76 C-35 -100 -22 -121 0 -140 Z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M22 -60 C30 -20 30 30 24 86" fill="none" stroke="#1B1F5E" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+            <circle cy="-22" r="26" fill="#2EC4B6" stroke="#1B1F5E" stroke-width="6"/>
+            <path d="M-12 -34 A14 14 0 0 1 4 -40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+            <rect x="-7" y="34" width="14" height="70" rx="7" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5"/>
+            <rect x="-44" y="88" width="88" height="16" rx="8" fill="#FFD23F" stroke="#1B1F5E" stroke-width="5"/>
+          </g>
+        </g>
+        <!-- satellite on orbit -->
+        <g id="sat">
+          <circle r="11" fill="#FFD23F" stroke="#1B1F5E" stroke-width="4"/>
+          <rect x="-30" y="-5" width="16" height="10" rx="2" fill="#2EC4B6" stroke="#1B1F5E" stroke-width="3"/>
+          <rect x="14" y="-5" width="16" height="10" rx="2" fill="#2EC4B6" stroke="#1B1F5E" stroke-width="3"/>
+        </g>
+        <!-- sparkles -->
+        <g fill="#FFD23F">
+          <path class="twinkle" d="M96 150 l6 -16 6 16 16 6 -16 6 -6 16 -6 -16 -16 -6z"/>
+          <path class="twinkle" style="animation-delay:-1s" d="M486 380 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5z"/>
+          <path class="twinkle" style="animation-delay:-.4s" d="M300 40 l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4z" fill="#fff"/>
+          <path class="twinkle" style="animation-delay:-1.6s" d="M196 210 l3 -8 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3z" fill="#fff"/>
+          <path class="twinkle" style="animation-delay:-2s" d="M420 470 l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4z" fill="#FF6B6B"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64 C 180 120 360 120 540 80 C 720 40 900 0 1080 30 C 1260 60 1350 100 1440 90 L1440 120 L0 120 Z" fill="#FFF8EC"/></svg>
+</section>
+
+<main id="main">
+  <div class="topics" aria-label="Lo que aprenden">
+    <span class="topic rv"><i style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01"/></svg></i>Robótica</span>
+    <span class="topic rv"><i style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.4" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i>Programación</span>
+    <span class="topic rv"><i style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.4" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></i>Ciencia</span>
+    <span class="topic rv"><i style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.4" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i>Electrónica</span>
+    <span class="topic rv"><i style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1.5-4 4-4"/></svg></i>Trabajo en equipo</span>
+  </div>
+
+  <section class="sec" id="talleres" aria-labelledby="ws-t">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker rv"><i>🚀</i>Talleres por edades</span>
+        <h2 id="ws-t" class="rv">Una misión para cada edad</h2>
+        <p class="rv">Agrupamos a los peques por etapa, no solo por curso escolar. Así cada uno avanza a su ritmo, con retos que le hacen sentir capaz (y con ganas de volver).</p>
+      </div>
+      <div class="workshops">
+        <article class="ws rv">
+          <div class="ws__art">
+            <span class="age">4–6 años</span>
+            <svg viewBox="0 0 160 130" aria-hidden="true"><rect x="38" y="46" width="84" height="60" rx="22" fill="#fff" stroke="#1B1F5E" stroke-width="5"/><rect x="52" y="60" width="56" height="30" rx="12" fill="#1B1F5E"/><circle cx="68" cy="75" r="6" fill="#2EC4B6"/><circle cx="92" cy="75" r="6" fill="#2EC4B6"/><path d="M80 46V28" stroke="#1B1F5E" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="22" r="9" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5"/><circle cx="54" cy="112" r="11" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5"/><circle cx="106" cy="112" r="11" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5"/><path d="M38 76H24M122 76h14" stroke="#1B1F5E" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Mini Exploradores</h3>
+          <p>Primeros pasos con robots de suelo, secuencias y experimentos que se tocan, se huelen y se ven. Aprenden a pensar en orden jugando.</p>
+          <ul><li>Robots programables con flechas, sin pantallas</li><li>Experimentos de colores, imanes y sonido</li><li>Máximo 6 peques por grupo</li></ul>
+          <div class="ws__meta"><span>1 h · martes o sábado</span><a href="#inscripcion" data-taller="mini">Quiero este →</a></div>
+        </article>
+        <article class="ws ws--coral rv">
+          <div class="ws__art">
+            <span class="age">7–9 años</span>
+            <svg viewBox="0 0 160 130" aria-hidden="true"><path d="M80 14a34 34 0 0 0-20 61c4 3 6 8 6 13h28c0-5 2-10 6-13a34 34 0 0 0-20-61z" fill="#FFD23F" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/><rect x="64" y="92" width="32" height="12" rx="4" fill="#fff" stroke="#1B1F5E" stroke-width="5"/><rect x="68" y="108" width="24" height="10" rx="4" fill="#fff" stroke="#1B1F5E" stroke-width="5"/><path d="M70 52l10 12 10-12" fill="none" stroke="#1B1F5E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#1B1F5E" stroke-width="5" stroke-linecap="round"><path d="M28 48h-12M144 48h-12M40 18l-8-8M120 18l8-8"/></g><circle cx="132" cy="96" r="14" fill="#2EC4B6" stroke="#1B1F5E" stroke-width="5"/><circle cx="132" cy="96" r="4" fill="#1B1F5E"/></svg>
+          </div>
+          <h3>Jóvenes Ingenieros</h3>
+          <p>Construyen y programan sus primeros robots con bloques visuales, motores y sensores. Cada semana, un reto nuevo por equipos.</p>
+          <ul><li>Programación por bloques paso a paso</li><li>Construcción con piezas, engranajes y motores</li><li>Retos semanales y diario de inventor</li></ul>
+          <div class="ws__meta"><span>1 h 30 · lunes, jueves o sábado</span><a href="#inscripcion" data-taller="ingenieros">Quiero este →</a></div>
+        </article>
+        <article class="ws ws--teal rv">
+          <div class="ws__art">
+            <span class="age">10–12 años</span>
+            <svg viewBox="0 0 160 130" aria-hidden="true"><rect x="30" y="54" width="100" height="36" rx="12" fill="#FFD23F" stroke="#1B1F5E" stroke-width="5"/><rect x="50" y="34" width="44" height="22" rx="8" fill="#fff" stroke="#1B1F5E" stroke-width="5"/><circle cx="64" cy="45" r="4" fill="#1B1F5E"/><circle cx="80" cy="45" r="4" fill="#1B1F5E"/><path d="M108 54V24" stroke="#1B1F5E" stroke-width="5" stroke-linecap="round"/><path d="M96 22a14 14 0 0 1 24 0z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="5" stroke-linejoin="round"/><g fill="#fff" stroke="#1B1F5E" stroke-width="5"><circle cx="44" cy="102" r="13"/><circle cx="80" cy="102" r="13"/><circle cx="116" cy="102" r="13"/></g><g fill="#1B1F5E"><circle cx="44" cy="102" r="4"/><circle cx="80" cy="102" r="4"/><circle cx="116" cy="102" r="4"/></g></svg>
+          </div>
+          <h3>Cadetes Espaciales</h3>
+          <p>Electrónica con placas y sensores, código de verdad y su primer videojuego. Al final del trimestre presentan su propio rover.</p>
+          <ul><li>Placas de microcontrolador, LEDs y sensores</li><li>Del bloque al código escrito en Python</li><li>Proyecto final: un rover hecho por ellos</li></ul>
+          <div class="ws__meta"><span>1 h 30 · miércoles o sábado</span><a href="#inscripcion" data-taller="cadetes">Quiero este →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec how" id="como" aria-labelledby="how-t">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker rv"><i>🧭</i>Cómo funciona</span>
+        <h2 id="how-t" class="rv">De la primera chispa al gran lanzamiento</h2>
+      </div>
+      <div class="steps-wrap">
+        <svg class="steps__path" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60 C 140 -10 260 -10 360 50 S 560 110 660 40 S 880 -10 980 60" fill="none" stroke="#1B1F5E" stroke-opacity=".3" stroke-width="3" stroke-dasharray="10 12"/></svg>
+        <ol class="steps">
+        <li class="step rv"><div class="step__icon" style="background:var(--yellow)"><svg viewBox="0 0 48 48" fill="none" stroke="#1B1F5E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="6"/><path d="M8 19h32M16 6v8M32 6v8M18 29l4 4 8-8"/></svg></div><span class="step__n">1</span><h3>Clase de prueba gratis</h3><p>Reservas una sesión sin compromiso y tu peque conoce el aula, al profe y a su futuro equipo.</p></li>
+        <li class="step rv"><div class="step__icon" style="background:var(--teal)"><svg viewBox="0 0 48 48" fill="none" stroke="#1B1F5E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg></div><span class="step__n">2</span><h3>Encontramos su grupo</h3><p>Valoramos su nivel jugando y te proponemos el grupo y el horario que mejor le encajan.</p></li>
+        <li class="step rv"><div class="step__icon" style="background:var(--coral)"><svg viewBox="0 0 48 48" fill="none" stroke="#1B1F5E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8l12 12-18 18H10V26z"/><path d="M24 12l12 12"/></svg></div><span class="step__n">3</span><h3>Construye y programa</h3><p>Cada semana un reto: diseñan, prueban, se equivocan y lo vuelven a intentar. Así se aprende.</p></li>
+        <li class="step rv"><div class="step__icon" style="background:var(--yellow)"><svg viewBox="0 0 48 48" fill="none" stroke="#1B1F5E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h16v12a8 8 0 0 1-16 0z"/><path d="M16 10H8a6 6 0 0 0 8 8M32 10h8a6 6 0 0 1-8 8M24 26v8M16 42h16M18 42l2-8h8l2 8"/></svg></div><span class="step__n">4</span><h3>Día de Lanzamiento</h3><p>Cada trimestre las familias vienen a ver los proyectos en una feria de inventos con aplausos incluidos.</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec camps" id="campamentos" aria-labelledby="camp-t">
+    <div class="blob" style="width:460px;height:460px;background:rgba(255,107,107,.14);right:-160px;top:-120px" aria-hidden="true"></div>
+    <div class="blob" style="width:360px;height:360px;background:rgba(46,196,182,.14);left:-140px;bottom:-80px;animation-delay:-6s" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker rv"><i>☀️</i>Verano 2027</span>
+        <h2 id="camp-t" class="rv">Campamentos de verano espaciales</h2>
+        <p class="rv">Seis semanas temáticas de lunes a viernes, de 9:00 a 14:00. Elige las que quieras: cada una es una misión distinta, así que pueden repetir sin aburrirse.</p>
+      </div>
+      <div class="weeks rv" id="weeks" role="group" aria-label="Semanas del campamento"></div>
+      <div class="camp__grid">
+        <div class="camp__day rv" aria-live="polite">
+          <div class="camp__day-head">
+            <div class="theme-icon" id="themeIcon"></div>
+            <div><h3 id="themeTitle">Misión Luna</h3><p id="themeDesc"></p></div>
+          </div>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <aside class="camp__sum rv" aria-labelledby="sum-t">
+          <h3 id="sum-t">Tu campamento</h3>
+          <label class="toggle"><span>Horario ampliado<small>Desde las 8:00 · +15 €/semana</small></span><span class="switch"><input type="checkbox" id="optEarly"><span></span></span></label>
+          <label class="toggle"><span>Comedor hasta las 15:30<small>Menú casero · +30 €/semana</small></span><span class="switch"><input type="checkbox" id="optLunch"><span></span></span></label>
+          <ul class="sum-lines" id="sumLines"></ul>
+          <div class="total"><span>Total</span><b id="sumTotal">0 €</b></div>
+          <a class="btn btn--coral" href="#inscripcion" id="campCta">Reservar estas semanas</a>
+          <p class="hint">10 % de descuento a partir de 3 semanas.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="familias" aria-labelledby="test-t">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker rv"><i>💬</i>Familias en órbita</span>
+        <h2 id="test-t" class="rv">Lo que nos cuentan en la puerta</h2>
+      </div>
+      <div class="tests">
+        <figure class="tcard rv" style="margin:0">
+          <div class="q" style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="#1B1F5E"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6z"/></svg></div>
+          <blockquote>«Lola tiene seis años y ahora me explica qué es un algoritmo mientras desayuna. Sale de clase contando lo que ha construido sin que se lo preguntemos.»</blockquote>
+          <figcaption class="who"><span class="av" style="background:var(--yellow)">MS</span><span><b>Marta Soler</b><small>Mamá de Lola · Mini Exploradores</small></span></figcaption>
+        </figure>
+        <figure class="tcard rv" style="margin:0">
+          <div class="q" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="#1B1F5E"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6z"/></svg></div>
+          <blockquote>«Hugo era de los que se frustran a la primera. Con los retos por equipos ha aprendido a probar, fallar y volver a intentarlo. Eso vale más que cualquier robot.»</blockquote>
+          <figcaption class="who"><span class="av" style="background:var(--coral)">JB</span><span><b>Javier Blasco</b><small>Papá de Hugo · Jóvenes Ingenieros</small></span></figcaption>
+        </figure>
+        <figure class="tcard rv" style="margin:0">
+          <div class="q" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="#1B1F5E"><path d="M4 18v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6zm9 0v-5c0-4 2-7 6-8l1 2c-2 1-3 3-3 5h3v6z"/></svg></div>
+          <blockquote>«Hicimos dos semanas de campamento y Aitana volvió con un rover que esquiva obstáculos. Este verano ya nos ha pedido las seis.»</blockquote>
+          <figcaption class="who"><span class="av" style="background:var(--teal)">NR</span><span><b>Nuria Ribas</b><small>Mamá de Aitana · Cadetes Espaciales</small></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="precios" aria-labelledby="price-t" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker rv"><i>🎟️</i>Precios claros</span>
+        <h2 id="price-t" class="rv">Sin matrícula, sin letra pequeña</h2>
+        <p class="rv">Todo el material está incluido y puedes darte de baja cuando quieras avisando con quince días.</p>
+      </div>
+      <div class="bill"><div class="bill__in" role="group" aria-label="Modalidad de pago"><button type="button" aria-pressed="true" data-bill="m">Mensual</button><button type="button" aria-pressed="false" data-bill="t">Trimestral <em>−10 %</em></button></div></div>
+      <div class="plans">
+        <article class="plan rv">
+          <h3>Exploración</h3>
+          <p class="desc">Para descubrir si la robótica es lo suyo.</p>
+          <div class="amount"><b data-m="45" data-t="40,50">45</b><span>€/mes</span></div>
+          <p class="per" data-per>1 sesión semanal</p>
+          <ul><li>1 sesión a la semana</li><li>Material y kits incluidos</li><li>Informe trimestral de progreso</li><li>Acceso al Día de Lanzamiento</li></ul>
+          <a class="btn btn--light" href="#inscripcion">Empezar</a>
+        </article>
+        <article class="plan plan--pop rv">
+          <span class="pill">⭐ La favorita de las familias</span>
+          <h3>Misión completa</h3>
+          <p class="desc">Para peques que no quieren parar de crear.</p>
+          <div class="amount"><b data-m="79" data-t="71,10">79</b><span>€/mes</span></div>
+          <p class="per" data-per>2 sesiones semanales</p>
+          <ul><li>2 sesiones a la semana</li><li>Kit para seguir inventando en casa</li><li>Proyecto personal tutorizado</li><li>15 % de descuento en campamentos</li></ul>
+          <a class="btn btn--light" href="#inscripcion">Elegir este plan</a>
+        </article>
+        <article class="plan rv">
+          <h3>Campamento</h3>
+          <p class="desc">Semanas temáticas en julio, de 9:00 a 14:00.</p>
+          <div class="amount"><b>145</b><span>€/semana</span></div>
+          <p class="per">Precio por semana y peque</p>
+          <ul><li>Lunes a viernes, 25 horas</li><li>Almuerzo saludable incluido</li><li>Camiseta y diploma de astronauta</li><li>−10 % desde 3 semanas</li></ul>
+          <a class="btn btn--light" href="#campamentos">Ver semanas</a>
+        </article>
+      </div>
+      <p class="price-note rv">¿Hermanos? El segundo peque tiene un 20 % de descuento en cualquier plan.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-t" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="container faq-wrap">
+      <div class="faq-side">
+        <span class="kicker rv"><i>❓</i>Preguntas frecuentes</span>
+        <h2 id="faq-t" class="rv">Dudas que tienen todas las familias</h2>
+        <p class="rv">Y si la tuya no aparece aquí, escríbenos: respondemos en menos de 24 horas laborables.</p>
+        <div class="help rv">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1B1F5E" stroke-width="4"/><path d="M18 26h24v14a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z" fill="#FFD23F" stroke="#1B1F5E" stroke-width="3.5"/><circle cx="25" cy="34" r="2.5" fill="#1B1F5E"/><circle cx="35" cy="34" r="2.5" fill="#1B1F5E"/><path d="M30 26v-8" stroke="#1B1F5E" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="15" r="4" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="3"/></svg>
+          <div><b>¿Hablamos?</b><a href="tel:+34960000000">+34 960 00 00 00</a> · <a href="mailto:hola@orbitakids.es">hola@orbitakids.es</a></div>
+        </div>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">¿Necesitan saber algo antes de empezar?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa__a" id="a1" role="region" aria-labelledby="q1"><div><p>Nada de nada. Empezamos desde cero y adaptamos los retos al nivel de cada peque. Lo único imprescindible son las ganas de trastear.</p></div></div></div>
+        <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">¿Cuántos niños hay en cada grupo?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa__a" id="a2" role="region" aria-labelledby="q2"><div><p>Un máximo de 6 en Mini Exploradores y de 8 en el resto de talleres, siempre con un profe especializado en educación y otro en ingeniería en el aula.</p></div></div></div>
+        <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">¿Qué pasa si falta a una clase?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa__a" id="a3" role="region" aria-labelledby="q3"><div><p>Puede recuperarla otro día de la misma semana o de la siguiente en cualquier grupo de su nivel. Solo tienes que avisarnos desde la app de familias.</p></div></div></div>
+        <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">¿El material está incluido?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa__a" id="a4" role="region" aria-labelledby="q4"><div><p>Sí. Robots, placas, sensores y material de laboratorio están incluidos en la cuota. No tienes que comprar nada ni traer tablet ni portátil.</p></div></div></div>
+        <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">¿Puedo quedarme durante la clase de prueba?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa__a" id="a5" role="region" aria-labelledby="q5"><div><p>Claro. En la clase de prueba puedes quedarte los primeros minutos; luego te invitamos a esperar en la sala de familias para que tu peque gane autonomía.</p></div></div></div>
+        <div class="qa rv"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">¿Cómo se paga y cuándo puedo darme de baja?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa__a" id="a6" role="region" aria-labelledby="q6"><div><p>Por domiciliación bancaria mensual o trimestral. Puedes darte de baja cuando quieras avisando con quince días de antelación, sin penalización.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec join" id="inscripcion" aria-labelledby="join-t">
+    <div class="blob" style="width:420px;height:420px;background:rgba(255,210,63,.35);left:-160px;top:-160px" aria-hidden="true"></div>
+    <div class="container join__grid">
+      <div class="join__copy">
+        <span class="kicker rv"><i>✏️</i>Inscripción</span>
+        <h2 id="join-t" class="rv">Reserva su clase de prueba gratis</h2>
+        <p class="rv">Rellena el formulario y te llamamos en menos de 24 horas para elegir día. Sin compromiso y sin pagar nada por adelantado.</p>
+        <ul class="perks rv">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i>Clase de 60 minutos totalmente gratuita</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i>Te recomendamos el grupo ideal según su nivel</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#1B1F5E" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></i>Plazas reservadas durante 72 horas</li>
+        </ul>
+      </div>
+      <div class="card-form rv">
+        <form id="joinForm" novalidate>
+          <div class="fgrid">
+            <div class="f"><label for="kid">Nombre del peque</label><input class="inp" id="kid" name="kid" placeholder="Ej.: Martina" required></div>
+            <div class="f"><label for="edad">Edad</label>
+              <select class="inp" id="edad" name="edad" required>
+                <option value="">Elige edad</option>
+                <option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+              </select>
+            </div>
+            <div class="f full"><label for="taller">Taller</label>
+              <select class="inp" id="taller" name="taller" required>
+                <option value="">Elige un taller</option>
+                <option value="mini">Mini Exploradores (4–6 años)</option>
+                <option value="ingenieros">Jóvenes Ingenieros (7–9 años)</option>
+                <option value="cadetes">Cadetes Espaciales (10–12 años)</option>
+                <option value="campamento">Campamento de verano 2027</option>
+              </select>
+              <p class="suggest" id="suggest" aria-live="polite"></p>
+            </div>
+            <div class="f"><label for="adulto">Tu nombre</label><input class="inp" id="adulto" name="adulto" autocomplete="name" placeholder="Nombre y apellido" required></div>
+            <div class="f"><label for="tel">Teléfono</label><input class="inp" id="tel" name="tel" type="tel" autocomplete="tel" placeholder="600 00 00 00" required></div>
+            <div class="f full"><label for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" placeholder="familia@correo.es" required></div>
+            <fieldset class="f full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:8px">Días que os vienen bien</legend>
+              <div class="days">
+                <label class="dchip"><input type="checkbox" name="dia" value="lunes"><span>Lun</span></label>
+                <label class="dchip"><input type="checkbox" name="dia" value="martes"><span>Mar</span></label>
+                <label class="dchip"><input type="checkbox" name="dia" value="miércoles"><span>Mié</span></label>
+                <label class="dchip"><input type="checkbox" name="dia" value="jueves"><span>Jue</span></label>
+                <label class="dchip"><input type="checkbox" name="dia" value="sábado"><span>Sáb</span></label>
+              </div>
+            </fieldset>
+            <div class="f full"><label for="msg">¿Algo que debamos saber? <span style="font-weight:400">(opcional)</span></label><textarea class="inp" id="msg" name="msg" rows="3" placeholder="Intereses, necesidades especiales, semanas de campamento…"></textarea></div>
+            <label class="chk f full"><input type="checkbox" id="ok" required><span>Acepto la política de privacidad y que Órbita Kids me contacte para organizar la clase de prueba.</span></label>
+          </div>
+          <div class="form-actions">
+            <p class="ferr" id="ferr" role="alert"></p>
+            <button class="btn" type="submit">¡Quiero mi clase gratis! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+        <div class="done" id="done" tabindex="-1" aria-live="polite">
+          <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74" fill="#FFF8EC" stroke="#1B1F5E" stroke-width="4"/><g class="launch"><g transform="translate(80 78) rotate(20) scale(.42)"><path d="M-30 96 Q0 200 30 96 Z" fill="#FFD23F" stroke="#1B1F5E" stroke-width="8"/><path d="M-36 26 L-78 92 L-74 116 L-34 98 Z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="8"/><path d="M36 26 L78 92 L74 116 L34 98 Z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="8"/><path d="M0 -140 C50 -96 54 -16 42 100 L-42 100 C-54 -16 -50 -96 0 -140 Z" fill="#fff" stroke="#1B1F5E" stroke-width="8"/><path d="M0 -140 C22 -121 35 -100 41 -76 L-41 -76 C-35 -100 -22 -121 0 -140 Z" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="8"/><circle cy="-22" r="26" fill="#2EC4B6" stroke="#1B1F5E" stroke-width="9"/></g></g><path d="M30 40l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#FFD23F"/><path d="M124 112l2-6 2 6 6 2-6 2-2 6-2-6-6-2z" fill="#FF6B6B"/></svg>
+          <h3>¡Despegue confirmado!</h3>
+          <p id="doneText">Te llamaremos en menos de 24 horas para elegir el día de la clase de prueba.</p>
+          <button class="btn btn--teal" type="button" id="again">Inscribir a otro peque</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 200 0 380 0 560 30 C 760 64 940 80 1120 50 C 1280 24 1380 20 1440 30 L1440 90 L0 90 Z" fill="#1B1F5E"/></svg>
+  <div class="footer__body"><div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#top" aria-label="Órbita Kids, volver arriba"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="25" rx="21" ry="7.5" fill="none" stroke="#FFD23F" stroke-width="3.4" transform="rotate(-20 24 25)"/><circle cx="24" cy="24" r="11.5" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="2.5"/><circle cx="20" cy="20.5" r="3" fill="#fff" opacity=".65"/></svg><span>Órbita <small>Kids</small></span></a>
+        <p>Robótica, programación y ciencia para peques curiosos de 4 a 12 años. Aprendemos construyendo, desde 2018.</p>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7H18V2.7A22 22 0 0 0 15.2 2.5C12.6 2.5 11 4 11 6.9v2.6H8V13h3v8"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Talleres</h4><ul><li><a href="#talleres">Mini Exploradores</a></li><li><a href="#talleres">Jóvenes Ingenieros</a></li><li><a href="#talleres">Cadetes Espaciales</a></li><li><a href="#campamentos">Campamentos</a></li></ul></div>
+      <div><h4>Visítanos</h4><p>Calle de la Órbita, 7<br>46010 Valencia<br>L–V 16:00–20:00 · S 10:00–14:00</p></div>
+      <div><h4>Contacto</h4><ul><li><a href="tel:+34960000000">+34 960 00 00 00</a></li><li><a href="mailto:hola@orbitakids.es">hola@orbitakids.es</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Órbita Kids · Marca ficticia · Aviso legal · Privacidad</span>
+      <span>Concepto web diseñado por <a href="../../">Himmel</a></span>
+    </div>
+  </div></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  document.body.classList.remove('no-js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Starfield */
+  var sf = document.getElementById('starfield'), frag = document.createDocumentFragment();
+  for (var i = 0; i < 70; i++){
+    var s = document.createElement('span'), sz = Math.random() < .15 ? 4 : (Math.random() < .5 ? 2 : 3);
+    s.style.cssText = 'left:' + (Math.random()*100) + '%;top:' + (Math.random()*92) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + (-Math.random()*3) + 's;animation-duration:' + (2 + Math.random()*3) + 's';
+    frag.appendChild(s);
+  }
+  sf.appendChild(frag);
+
+  /* Satellite along the orbit (JS so it can honour reduced motion) */
+  var sat = document.getElementById('sat'), orbit = document.getElementById('orbitPath');
+  var ang = 0.9;
+  function placeSat(){
+    var cx = 280, cy = 300, rx = 250, ry = 92, rot = -14 * Math.PI / 180;
+    var x = rx * Math.cos(ang), y = ry * Math.sin(ang);
+    var X = cx + x * Math.cos(rot) - y * Math.sin(rot), Y = cy + x * Math.sin(rot) + y * Math.cos(rot);
+    sat.setAttribute('transform', 'translate(' + X.toFixed(1) + ' ' + Y.toFixed(1) + ') rotate(' + (-14 + Math.cos(ang) * 10).toFixed(1) + ')');
+  }
+  placeSat();
+  if (!reduce){ (function tick(){ ang += 0.006; placeSat(); requestAnimationFrame(tick); })(); }
+
+  /* Nav */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var burger = document.getElementById('burger'), mm = document.getElementById('mmenu');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    if (open){ mm.hidden = false; requestAnimationFrame(function(){ nav.classList.add('scrolled'); }); }
+    else { setTimeout(function(){ if (!document.body.classList.contains('menu-open')) mm.hidden = true; }, 300); onScroll(); }
+  }
+  burger.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
+  mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.body.classList.contains('menu-open')){ setMenu(false); burger.focus(); } });
+
+  /* Reveal */
+  var pending = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  function checkReveal(){
+    var lim = window.innerHeight * 0.94;
+    pending = pending.filter(function(el, i){ if (el.getBoundingClientRect().top < lim){ el.style.transitionDelay = (reduce ? 0 : (i % 3) * 0.08) + 's'; el.classList.add('in'); return false; } return true; });
+  }
+  if (reduce){ pending.forEach(function(el){ el.classList.add('in'); }); pending = []; }
+  var rq = false;
+  window.addEventListener('scroll', function(){ if (!rq){ rq = true; requestAnimationFrame(function(){ rq = false; checkReveal(); }); } }, {passive:true});
+  window.addEventListener('resize', checkReveal); checkReveal();
+
+  /* Camps */
+  var icons = {
+    moon:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#FFF8EC" stroke="#1B1F5E" stroke-width="3"/><circle cx="15" cy="16" r="3" fill="#d9d4c7"/><circle cx="24" cy="25" r="2.4" fill="#d9d4c7"/></svg>',
+    robot:'<svg viewBox="0 0 40 40"><rect x="9" y="13" width="22" height="18" rx="6" fill="#FFF8EC" stroke="#1B1F5E" stroke-width="3"/><circle cx="16" cy="22" r="2.5" fill="#1B1F5E"/><circle cx="24" cy="22" r="2.5" fill="#1B1F5E"/><path d="M20 13V7" stroke="#1B1F5E" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="6" r="2.6" fill="#FF6B6B"/></svg>',
+    drop:'<svg viewBox="0 0 40 40"><path d="M20 6C14 15 11 20 11 25a9 9 0 0 0 18 0c0-5-3-10-9-19z" fill="#FFF8EC" stroke="#1B1F5E" stroke-width="3" stroke-linejoin="round"/></svg>',
+    gear:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="none" stroke="#1B1F5E" stroke-width="3"/><path d="M20 6v5M20 29v5M6 20h5M29 20h5M10 10l3.5 3.5M26.5 26.5L30 30M30 10l-3.5 3.5M13.5 26.5L10 30" stroke="#1B1F5E" stroke-width="3.4" stroke-linecap="round"/></svg>',
+    mars:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#FF6B6B" stroke="#1B1F5E" stroke-width="3"/><circle cx="15" cy="17" r="3" fill="#e55555"/><circle cx="24" cy="24" r="2" fill="#e55555"/></svg>',
+    star:'<svg viewBox="0 0 40 40"><path d="M20 6l4 9 10 1-7.5 6.5 2.5 10L20 27l-9 5.5 2.5-10L6 16l10-1z" fill="#FFF8EC" stroke="#1B1F5E" stroke-width="3" stroke-linejoin="round"/></svg>'
+  };
+  var weeks = [
+    {n:1, d:'21–25 jun', t:'Misión Luna', i:'moon', c:'#FFD23F', desc:'Diseñamos un módulo lunar capaz de aterrizar sin romper al huevo-astronauta.', a:'Construcción del módulo lunar', l:'Cráteres con harina y cacao'},
+    {n:2, d:'28 jun–2 jul', t:'Robots al rescate', i:'robot', c:'#2EC4B6', desc:'Programamos robots que recorren un laberinto para salvar a los peluches atrapados.', a:'Programar rutas de rescate', l:'Sensores de distancia caseros'},
+    {n:3, d:'5–9 jul', t:'Planeta Agua', i:'drop', c:'#2EC4B6', desc:'Barcos solares, filtros caseros y experimentos para entender la presión del agua.', a:'Barcos con motor solar', l:'Filtros de agua con arena y carbón'},
+    {n:4, d:'12–16 jul', t:'Inventores locos', i:'gear', c:'#FF6B6B', desc:'Máquinas de reacción en cadena con poleas, rampas, dominós y mucho ingenio.', a:'Máquina de reacción en cadena', l:'Poleas y palancas'},
+    {n:5, d:'19–23 jul', t:'Código Marte', i:'mars', c:'#FF6B6B', desc:'Diseñamos un rover y lo programamos para explorar un cráter de arena roja.', a:'Programar el rover marciano', l:'Volcanes y rocas de colores'},
+    {n:6, d:'26–30 jul', t:'Gran Final Espacial', i:'star', c:'#FFD23F', desc:'Feria de proyectos para las familias y lanzamiento de cohetes de agua.', a:'Cohetes de agua a presión', l:'Preparar la feria de inventos'}
+  ];
+  var PRICE = 145, wrap = document.getElementById('weeks'), selected = {2:true, 5:true}, current = 2;
+  weeks.forEach(function(w){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'week'; b.dataset.n = w.n;
+    b.setAttribute('aria-pressed', !!selected[w.n]);
+    b.innerHTML = '<small>Semana ' + w.n + '</small><b>' + w.t + '</b><span>' + w.d + '</span><span class="tick" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    b.addEventListener('click', function(){ selected[w.n] = !selected[w.n]; b.setAttribute('aria-pressed', !!selected[w.n]); current = w.n; renderCamp(); });
+    b.addEventListener('mouseenter', function(){ current = w.n; renderTheme(); });
+    b.addEventListener('focus', function(){ current = w.n; renderTheme(); });
+    wrap.appendChild(b);
+  });
+  function renderTheme(){
+    var w = weeks[current - 1];
+    document.getElementById('themeIcon').innerHTML = icons[w.i];
+    document.getElementById('themeIcon').style.background = w.c;
+    document.getElementById('themeTitle').textContent = 'Semana ' + w.n + ' · ' + w.t;
+    document.getElementById('themeDesc').textContent = w.desc;
+    var early = document.getElementById('optEarly').checked, lunch = document.getElementById('optLunch').checked;
+    var rows = [];
+    if (early) rows.push(['8:00', 'Acogida temprana', 'Juegos de construcción tranquilos']);
+    rows.push(['9:00', 'Bienvenida y misión del día', 'Presentamos el reto en asamblea']);
+    rows.push(['9:30', w.a, 'Taller de robótica por equipos']);
+    rows.push(['11:00', 'Almuerzo y patio', 'Fruta de temporada y juego libre']);
+    rows.push(['11:30', 'Laboratorio: ' + w.l, 'Ciencia con las manos']);
+    rows.push(['13:00', 'Retos y juegos de lógica', 'Puzles, códigos secretos y búsquedas']);
+    rows.push([lunch ? '14:00' : '13:45', lunch ? 'Comedor y sobremesa' : 'Recogida', lunch ? 'Recogida flexible hasta las 15:30' : 'Recogida flexible hasta las 14:00']);
+    document.getElementById('timeline').innerHTML = rows.map(function(r){ return '<li><time>' + r[0] + '</time><span class="pip" aria-hidden="true"></span><div><b>' + r[1] + '</b><span>' + r[2] + '</span></div></li>'; }).join('');
+    Array.prototype.forEach.call(wrap.children, function(b){ b.classList.toggle('focus-theme', +b.dataset.n === current); });
+  }
+  function eur(v){ return (Math.round(v * 100) / 100).toLocaleString('es-ES', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}) + ' €'; }
+  function renderCamp(){
+    renderTheme();
+    var n = Object.keys(selected).filter(function(k){ return selected[k]; }).length;
+    var early = document.getElementById('optEarly').checked, lunch = document.getElementById('optLunch').checked;
+    var base = n * PRICE, extras = n * ((early ? 15 : 0) + (lunch ? 30 : 0)), disc = n >= 3 ? base * 0.10 : 0;
+    var lines = ['<li><span>' + n + (n === 1 ? ' semana' : ' semanas') + ' × ' + PRICE + ' €</span><span>' + eur(base) + '</span></li>'];
+    if (early) lines.push('<li><span>Horario ampliado</span><span>+' + eur(n * 15) + '</span></li>');
+    if (lunch) lines.push('<li><span>Comedor</span><span>+' + eur(n * 30) + '</span></li>');
+    if (disc) lines.push('<li class="disc"><span>Descuento 3+ semanas</span><span>−' + eur(disc) + '</span></li>');
+    if (!n) lines = ['<li><span>Elige al menos una semana</span><span>—</span></li>'];
+    document.getElementById('sumLines').innerHTML = lines.join('');
+    var tot = document.getElementById('sumTotal'); tot.textContent = eur(base + extras - disc);
+    if (!reduce){ tot.classList.remove('pop'); void tot.offsetWidth; tot.classList.add('pop'); }
+  }
+  document.getElementById('sumTotal').style.display = 'inline-block';
+  document.getElementById('optEarly').addEventListener('change', renderCamp);
+  document.getElementById('optLunch').addEventListener('change', renderCamp);
+  renderCamp();
+  document.getElementById('campCta').addEventListener('click', function(){
+    var names = weeks.filter(function(w){ return selected[w.n]; }).map(function(w){ return 'S' + w.n + ' ' + w.t; });
+    document.getElementById('taller').value = 'campamento';
+    if (names.length) document.getElementById('msg').value = 'Semanas de campamento: ' + names.join(', ') + '.';
+    updateSuggest();
+  });
+
+  /* Billing toggle */
+  var billBtns = document.querySelectorAll('[data-bill]');
+  billBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var mode = b.dataset.bill;
+      billBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('.amount b[data-m]').forEach(function(el){
+        el.textContent = el.dataset[mode];
+        if (!reduce){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+      });
+      document.querySelectorAll('[data-per]').forEach(function(p, i){
+        var base = i === 0 ? '1 sesión semanal' : '2 sesiones semanales';
+        p.textContent = mode === 't' ? base + ' · pago cada 3 meses' : base;
+      });
+    });
+  });
+  document.querySelectorAll('.amount b').forEach(function(b){ b.style.display = 'inline-block'; });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.qa button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var qa = btn.closest('.qa'), open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.qa').forEach(function(o){ o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      if (!open){ qa.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  var first = document.querySelector('.qa'); first.classList.add('open'); first.querySelector('button').setAttribute('aria-expanded', 'true');
+
+  /* Workshop shortcuts + age suggestion */
+  var taller = document.getElementById('taller'), edad = document.getElementById('edad'), sug = document.getElementById('suggest');
+  document.querySelectorAll('[data-taller]').forEach(function(a){ a.addEventListener('click', function(){ taller.value = a.dataset.taller; updateSuggest(); }); });
+  function updateSuggest(){
+    var e = +edad.value, rec = e ? (e <= 6 ? 'mini' : e <= 9 ? 'ingenieros' : 'cadetes') : '';
+    var names = {mini:'Mini Exploradores', ingenieros:'Jóvenes Ingenieros', cadetes:'Cadetes Espaciales'};
+    if (!rec){ sug.textContent = ''; return; }
+    if (!taller.value){ taller.value = rec; sug.textContent = '✓ Con ' + e + ' años le encaja ' + names[rec] + '.'; return; }
+    if (taller.value === 'campamento'){ sug.textContent = '✓ El campamento agrupa por edades cada semana.'; return; }
+    sug.textContent = taller.value === rec ? '✓ Taller perfecto para su edad.' : 'Para ' + e + ' años solemos recomendar ' + names[rec] + ', pero lo vemos en la clase de prueba.';
+  }
+  edad.addEventListener('change', updateSuggest); taller.addEventListener('change', updateSuggest);
+
+  /* Form */
+  var form = document.getElementById('joinForm'), ferr = document.getElementById('ferr'), done = document.getElementById('done');
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); ferr.textContent = '';
+    var kid = document.getElementById('kid'), adulto = document.getElementById('adulto'), tel = document.getElementById('tel'), email = document.getElementById('email'), ok = document.getElementById('ok');
+    if (kid.value.trim().length < 2){ ferr.textContent = 'Cuéntanos cómo se llama tu peque.'; kid.focus(); return; }
+    if (!edad.value){ ferr.textContent = 'Elige su edad.'; edad.focus(); return; }
+    if (!taller.value){ ferr.textContent = 'Elige un taller.'; taller.focus(); return; }
+    if (adulto.value.trim().length < 2){ ferr.textContent = 'Necesitamos tu nombre.'; adulto.focus(); return; }
+    if (tel.value.replace(/\D/g, '').length < 9){ ferr.textContent = 'Revisa el teléfono, por favor.'; tel.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())){ ferr.textContent = 'Revisa el email, por favor.'; email.focus(); return; }
+    if (!ok.checked){ ferr.textContent = 'Acepta la política de privacidad para continuar.'; ok.focus(); return; }
+    document.getElementById('doneText').textContent = '¡Bienvenida a bordo, familia de ' + kid.value.trim() + '! Te llamaremos al ' + tel.value.trim() + ' en menos de 24 horas para elegir el día de su clase de prueba.';
+    form.style.display = 'none'; done.classList.add('show'); done.focus();
+  });
+  document.getElementById('again').addEventListener('click', function(){ form.reset(); sug.textContent = ''; done.classList.remove('show'); form.style.display = ''; document.getElementById('kid').focus(); });
+})();
+</script>
+</body>
+</html>

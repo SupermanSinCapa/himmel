@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DM2GO — The Professional Dispatch App</title>
+<meta name="description" content="DM2GO: dispatch with control, work with calm. Loads, drivers, brokers, documents and payments in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c355e'/%3E%3Cpath d='M16 18h16a14 14 0 0 1 0 28H16z' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='48' cy='46' r='6' fill='%23ff7a00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Saira+Extra+Condensed:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1c355e; --navy-2:#1f3a56; --ink:#0f172a; --grey:#7d8189; --grey-2:#6b7280;
+  --orange:#ff7a00; --orange-d:#ea6c00; --bg-soft:#f8f9fb; --footer:#0b1c2c; --blue:#4a85d6; --red:#c62f2a;
+  --sec-pad:clamp(72px,9.4vw,180px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;color:var(--grey);background:#fff;line-height:1.45;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.brand{font-family:"Aldrich",sans-serif;letter-spacing:.02em}
+.container{width:min(1110px,100% - 48px);margin-inline:auto}
+
+/* demo notice */
+.demo-bar{background:#16181d;color:#c9ccd2;font-size:12px;line-height:1.4;padding:7px 16px;text-align:center}
+.demo-bar a{color:#fff;font-weight:600;text-decoration:none;margin-left:8px;white-space:nowrap}
+.demo-bar a:hover{text-decoration:underline}
+
+/* header */
+.site-header{position:absolute;left:0;right:0;top:0;z-index:30;padding:22px 62px 0 61px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s,padding .3s}
+.site-header.is-stuck{position:fixed;padding-top:12px;padding-bottom:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(15,23,42,.06),0 6px 24px rgba(15,23,42,.06);animation:drop .35s ease}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.logo{font-family:"Aldrich",sans-serif;font-size:24px;color:#fff;text-decoration:none;letter-spacing:.03em;text-shadow:0 1px 6px rgba(28,53,94,.25)}
+.is-stuck .logo{color:var(--navy);text-shadow:none}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font-size:14px;color:#5c6470;text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--orange)}
+.nav .login{color:#4b5563;padding:6px 0}
+.menu-btn{display:none;width:42px;height:42px;border:0;border-radius:10px;background:rgba(255,255,255,.6);align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--navy);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.nav-open .menu-btn span{background:transparent}
+.nav-open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+.nav-open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;width:100%;aspect-ratio:1920/950;min-height:520px;background:#e3e8ee url(img/hero.jpg) center bottom/cover no-repeat;text-align:center;overflow:hidden}
+.hero-copy{position:relative;z-index:2;padding-top:max(4.25vw,64px)}
+.hero h1{margin:0;color:var(--navy);font-weight:700;font-size:clamp(34px,3.25vw,64px);line-height:1.06;letter-spacing:-.012em}
+.hero p{margin:.55em 0 0;color:var(--orange);font-size:clamp(17px,1.5vw,29px);letter-spacing:.01em;text-transform:uppercase}
+
+/* sections */
+section{scroll-margin-top:70px}
+.sec{padding:var(--sec-pad) 0;text-align:center}
+.sec.soft{background:var(--bg-soft)}
+h2{margin:0;color:var(--navy);font-weight:700;font-size:clamp(28px,2.1vw,40px);line-height:1.17;letter-spacing:-.015em}
+.lead{margin:1.45em auto 0;max-width:760px;font-size:clamp(16px,.95vw,18.5px);line-height:1.46}
+.btn{display:inline-block;border:0;border-radius:6px;background:var(--orange);color:#fff;text-decoration:none;font-size:15px;letter-spacing:.09em;text-transform:uppercase;padding:17px 34px;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{background:var(--orange-d);transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,122,0,.28)}
+.btn.red{background:var(--red)}
+.btn.red:hover{background:#a9231f;box-shadow:0 10px 24px rgba(198,47,42,.28)}
+
+/* intro */
+#intro{padding:calc(var(--sec-pad) + 10px) 0 calc(var(--sec-pad) + 38px)}
+#intro .lead{margin-top:1.9em}
+
+/* workflow */
+.split{display:grid;align-items:center}
+.workflow{background:var(--bg-soft);padding-top:20px;overflow:hidden}
+.workflow .split{grid-template-columns:minmax(0,950fr) minmax(0,970fr);width:100%;max-width:1920px;margin:0 auto}
+.workflow .shot{padding-left:9.9%}
+.workflow .shot img{width:100%;max-width:950px}
+.workflow .copy{padding-left:19.4%;padding-right:24px;text-align:left;align-self:start;padding-top:calc(var(--sec-pad)*.42)}
+.workflow h2{font-size:clamp(28px,1.72vw,33px);line-height:1.2}
+.workflow p{margin:1.3em 0 0;font-size:clamp(16px,1vw,19px);max-width:250px}
+.flow{color:var(--navy);font-weight:700;line-height:1.43;max-width:262px}
+.flow .step{transition:color .35s;white-space:nowrap}
+.flow .step.is-active{color:var(--orange)}
+.workflow .btn{margin-top:clamp(28px,4.3vw,82px)}
+
+/* tablet */
+.tablet{padding:24px 0 34px;overflow:hidden}
+.tablet img{width:min(900px,100%);margin:0 auto}
+.tablet em{display:block;margin-top:8px;font-size:clamp(16px,1vw,19px)}
+
+/* payment */
+.payment{background:var(--bg-soft);padding:12px 0 2px;overflow:hidden}
+.payment .split{grid-template-columns:minmax(0,610fr) minmax(0,1250fr);max-width:1920px;margin:0 auto}
+.payment .copy{position:relative;z-index:2;text-align:left;padding-left:68%;white-space:nowrap;padding-bottom:30px}
+.payment h2{font-size:clamp(28px,1.72vw,34px)}
+.payment ul{list-style:none;margin:1.15em 0 0;padding:0;font-size:clamp(16px,1vw,19px);line-height:1.43}
+.payment li+li{margin-top:1.45em}
+.payment b{display:block;color:var(--navy);font-weight:700}
+.payment .shot img{width:100%;max-width:1250px}
+
+/* pricing */
+.pricing{padding:clamp(72px,6.3vw,120px) 0 clamp(72px,7.6vw,146px)}
+.pricing h2{font-size:clamp(30px,2.05vw,39px)}
+.pricing .lead{margin-top:.95em;color:var(--grey-2)}
+.toggle{display:inline-flex;align-items:center;gap:4px;margin-top:44px;padding:5px;border-radius:999px;background:var(--navy-2);box-shadow:0 8px 20px rgba(31,58,86,.25)}
+.toggle button{border:0;border-radius:999px;background:transparent;color:#9fb0c3;font-size:15px;padding:10px 23px;transition:background .25s,color .25s}
+.toggle button[aria-pressed="true"]{background:var(--orange);color:#fff;font-weight:700}
+.toggle small{color:#5ea2ff;font-weight:700;font-size:12px;margin-left:6px}
+.toggle button[aria-pressed="true"] small{color:#fff}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:30px;margin-top:45px;align-items:start;text-align:center}
+.plan{position:relative;border:1px solid #e3e6ea;border-radius:22px;padding:56px 40px 36px;background:#fff;transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.08)}
+.plan.pro{border:2px solid var(--blue);padding-bottom:36px}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#eef4fc;border:1px solid #d4e3f6;color:#3d74c4;font-size:12px;font-weight:700;letter-spacing:.06em;padding:6px 18px;border-radius:999px}
+.plan h3{margin:0;color:#4b5563;font-size:15px;letter-spacing:.14em;font-weight:700}
+.price{margin-top:14px;color:var(--ink);display:flex;justify-content:center;align-items:flex-start;line-height:1}
+.price sup{font-size:22px;font-weight:700;margin-top:10px;margin-right:3px}
+.price .amt{font-size:66px;font-weight:800;letter-spacing:-.02em}
+.per{margin-top:12px;color:var(--grey-2);font-size:15.5px;min-height:1.4em}
+.plan hr{border:0;border-top:1px solid #e5e7eb;margin:30px 0 32px}
+.feat{list-style:none;padding:0;margin:0;text-align:left;color:#374151;font-size:15.5px}
+.feat li{display:flex;gap:14px;line-height:1.4}
+.feat li+li{margin-top:18px}
+.feat svg{flex:none;margin-top:1px}
+.plan .cta{display:block;width:100%;margin-top:42px;border-radius:8px;font-size:15px;font-weight:700;padding:17px;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.cta.outline{background:#fff;border:2px solid var(--orange);color:var(--orange)}
+.cta.outline:hover{background:var(--orange);color:#fff}
+.cta.fill{background:var(--orange);border:2px solid var(--orange);color:#fff;box-shadow:0 10px 22px rgba(255,122,0,.25)}
+.cta.fill:hover{background:var(--orange-d);transform:translateY(-1px)}
+.trial{margin-top:14px;font-size:13px;color:#9aa1ab}
+.trust{display:flex;justify-content:center;margin-top:58px}
+.trust div{display:flex;align-items:center;gap:14px;padding:0 33px;text-align:left}
+.trust div+div{border-left:1px solid #e5e7eb}
+.trust i{width:44px;height:44px;border-radius:10px;background:#eef3fb;display:grid;place-items:center;color:#4a85d6;font-style:normal;flex:none}
+.trust b{display:block;color:#111827;font-size:14.5px}
+.trust span{font-size:13px;color:#6b7280}
+
+/* ambassadors + youtube */
+.amb{padding:clamp(64px,5.6vw,98px) 0 clamp(64px,5.2vw,96px)}
+.amb h2{font-size:clamp(30px,2vw,38px)}
+.amb .lead{margin-top:.75em;max-width:760px;line-height:1.5}
+.yt{padding:clamp(72px,7.1vw,134px) 0 clamp(72px,7.6vw,150px)}
+.yt h2{font-size:clamp(28px,2vw,38px)}
+.yt h2 span{color:var(--red)}
+.yt .lead{margin-top:.75em;max-width:560px}
+.yt .btn{margin-top:clamp(40px,3.9vw,74px);padding:17px 34px;font-size:15px}
+.tagline{background:var(--bg-soft);color:#1f2937;font-style:italic;font-size:clamp(15px,1vw,19px);padding:9px 16px 12px;text-align:center}
+
+/* footer */
+.footer{margin-top:25px;background:var(--footer);color:#e5e9ee;text-align:center;overflow:hidden;position:relative}
+.footer .copy{font-family:"Aldrich",sans-serif;font-size:16px;letter-spacing:.06em;padding-top:126px;margin:0}
+.legal{max-width:500px;margin:58px auto 0;font-size:13px;line-height:1.55}
+.legal p{margin:0 0 19px}
+.legal p.wide{max-width:none;margin-inline:-80px}
+.legal .brand{font-size:.97em}
+.legal a{color:#9cc3ff}
+.legal a:hover{color:#fff}
+.wordmark{margin-top:68px;user-select:none;pointer-events:none;font-family:"Saira Extra Condensed",sans-serif;font-weight:500;line-height:.9;font-size:clamp(60px,5.6vw,108px);letter-spacing:-.01em;white-space:nowrap}
+.wordmark div{display:block}
+.wordmark div:nth-child(1){color:#1b2f42;transform:translateX(-.05em)}
+.wordmark div:nth-child(2){color:#2f4356;transform:translateX(-.4em)}
+.wordmark div:nth-child(3){color:#3d5164;transform:translateX(-.75em);margin-bottom:-.12em}
+.credit{background:var(--footer);color:#8696a7;font-size:12px;text-align:center;padding:10px 16px 14px;border-top:1px solid #17293b}
+.credit a{color:#c3cfdb}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(11,28,44,.6)}
+.modal.open{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dialog{position:relative;background:#fff;border-radius:18px;width:min(460px,100%);padding:34px 30px 28px;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.25);color:#374151;max-height:calc(100vh - 40px);overflow:auto}
+.dialog h3{margin:0;color:var(--navy);font-size:24px}
+.dialog p{margin:8px 0 18px;font-size:14px;color:var(--grey-2)}
+.dialog label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#374151}
+.dialog input,.dialog select{width:100%;border:1px solid #d6dbe1;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;color:#111827;background:#fff}
+.dialog input:focus,.dialog select:focus{outline:2px solid rgba(74,133,214,.35);border-color:var(--blue)}
+.dialog .cta{margin-top:22px;width:100%;border-radius:8px;padding:14px;font-weight:700;font-size:15px}
+.dialog .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#f1f3f6;color:#374151;font-size:20px;line-height:1}
+.dialog .x:hover{background:#e5e8ec}
+.dialog .done{display:none;text-align:center;padding:10px 0}
+.dialog.sent form{display:none}
+.dialog.sent .done{display:block}
+.done .tick{width:60px;height:60px;border-radius:50%;background:#fff3e8;color:var(--orange);display:grid;place-items:center;margin:0 auto 14px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;padding:12px 18px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.2);transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1200px){
+  .site-header{padding-left:32px;padding-right:32px}
+  .workflow .copy{padding-left:12%}
+  .payment .copy{padding-left:12%}
+}
+@media (max-width:900px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;top:100%;right:16px;left:16px;margin-top:10px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 20px 40px rgba(15,23,42,.15);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .nav a{padding:13px 14px;font-size:16px;color:#1f2937;border-radius:8px}
+  .nav a:hover{background:#f5f7fa}
+  .nav .login{color:var(--orange);font-weight:600;padding:13px 14px}
+  .nav-open .nav{opacity:1;visibility:visible;transform:none}
+  .site-header{padding:16px 16px 0}
+  .site-header.is-stuck{padding:8px 16px}
+  .hero{aspect-ratio:auto;min-height:0;height:clamp(540px,150vw,640px);background-size:auto 66%;background-position:43% 100%}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#e1e6ec 0%,#e3e8ee 30%,rgba(227,232,238,0) 46%)}
+  .hero-copy{padding:104px 20px 0}
+  .hero h1{font-size:clamp(32px,8.6vw,46px)}
+  .hero p{font-size:clamp(15px,4.3vw,20px)}
+  .workflow .split,.payment .split{grid-template-columns:1fr}
+  .workflow{padding:48px 0 0}
+  .workflow .shot{padding:0 0 0 4%;order:2}
+  .workflow .copy{padding:0 24px 8px;text-align:center;justify-self:center}
+  .workflow p,.flow{max-width:none}
+  .workflow .btn{margin-top:28px;margin-bottom:28px}
+  .payment{padding:56px 0 0}
+  .payment .copy{padding:0 24px;text-align:center;white-space:normal}
+  .payment .shot{padding-left:2%}
+  .trust{flex-direction:column;align-items:center;gap:18px}
+  .trust div{padding:0;width:230px}
+  .trust div+div{border:0}
+  .legal p.wide{margin-inline:0}
+}
+@media (max-width:720px){
+  .plans{grid-template-columns:minmax(0,420px)}
+  .plans .plan.pro{margin-top:14px}
+  .plan{padding:48px 24px 30px}
+  .tablet img{width:118%;max-width:none;margin-left:-9%}
+  .lead br{display:none}
+  .footer .copy{padding-top:80px;font-size:14px}
+  .legal{padding:0 20px;margin-top:40px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo de porfolio · Recreación del diseño realizado por Himmel. No es el sitio oficial de DM2GO.<a href="../../">← Volver a Himmel</a></div>
+
+<section class="hero" id="top">
+  <header class="site-header" id="header">
+    <a class="logo" href="#top" aria-label="DM2GO home">DM2GO</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#workflow">Workflow</a>
+      <a href="#search">Search</a>
+      <a href="#payments">Payments</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#learn">Tutorials</a>
+      <a href="#" class="login" data-toast="This is a portfolio demo — the DM2GO app login isn't available here.">Log In</a>
+    </nav>
+  </header>
+  <div class="hero-copy">
+    <h1>Dispatch with control<br>Work with calm</h1>
+    <p>The professional dispatch app</p>
+  </div>
+</section>
+
+<section class="sec" id="intro">
+  <div class="container reveal">
+    <h2>Dispatch Me To Go</h2>
+    <p class="lead">Calls. Loads. Drivers. Brokers. Documents. Everything ends up in a different place.<br>
+    You move between Excel, tabs, messages, PDFs, note… trying to keep it all together.<br>
+    That's where the stress comes from. Not dispatch - the lack of a system.<br>
+    <span class="brand">DM2GO</span> brings everything into one place. Less back and forth. More control.</p>
+  </div>
+</section>
+
+<section class="workflow" id="workflow">
+  <div class="split">
+    <div class="shot reveal"><img src="img/monitor.jpg" width="950" height="680" alt="DM2GO loads board on a desktop monitor: load date, driver, origin, destination and status for each load"></div>
+    <div class="copy reveal">
+      <h2>One App<br>One Workflow</h2>
+      <p>Every load follows the same path:</p>
+      <p class="flow" id="flow"><span class="step">Created →</span> <span class="step">Assigned →</span> <span class="step">Documented →</span> <span class="step">Invoiced →</span> <span class="step">Paid</span></p>
+      <p>You always know what's next</p>
+      <a class="btn" href="#pricing">Start my free trial</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="search">
+  <div class="container reveal">
+    <h2>Searchable Dispatch Database<br>Designed To Save Time And Reduce Stress</h2>
+    <p class="lead">Your business moves with you. Your entire operation in one place. Cloud-based.<br>
+    Any computer. Your work feels lighter. Your business feels professional.<br>
+    At home. On the road. On vacation. Find information in seconds.</p>
+  </div>
+</section>
+
+<section class="sec soft tablet">
+  <div class="container reveal">
+    <img src="img/tablet.jpg" width="900" height="760" alt="DM2GO search screen on a tablet: filter loads by city, dates, broker, state, driver or truck" loading="lazy">
+    <em>If dispatch is your business, your tools should reflect that</em>
+  </div>
+</section>
+
+<section class="sec" id="pro">
+  <div class="container reveal">
+    <h2>Ready To Dispatch Like A Professional?</h2>
+    <p class="lead" style="margin-top:.9em">Automatically calculate total miles - including deadhead.<br>
+    Upload a Rate Confirmation and let AI fill the load for you.<br>
+    Once you work this way, you don't go back</p>
+    <a class="btn" href="#pricing" style="margin-top:38px">Get operational now</a>
+  </div>
+</section>
+
+<section class="payment" id="payments">
+  <div class="split">
+    <div class="copy reveal">
+      <h2>Payment Control</h2>
+      <ul>
+        <li>Track invoices<b>Store documents</b></li>
+        <li>Know what's paid<b>Know what's pending</b></li>
+        <li>No surprises</li>
+      </ul>
+    </div>
+    <div class="shot reveal"><img src="img/laptop.jpg" width="1250" height="686" alt="DM2GO payments screen on a tablet with keyboard: payment, factoring and settled status per load plus a financial statement" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec pricing" id="pricing">
+  <div class="container">
+    <h2>Simple pricing. Clear rules.</h2>
+    <p class="lead">Choose the plan that fits your volume.</p>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" aria-pressed="true" data-period="monthly">Monthly</button>
+      <button type="button" aria-pressed="false" data-period="annual">Annually <small>2 months free</small></button>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>STARTER</h3>
+        <div class="price"><sup>$</sup><span class="amt" data-monthly="59" data-annual="590">59</span></div>
+        <div class="per" data-monthly="per month" data-annual="per year · ≈ $49/mo">per month</div>
+        <hr>
+        <ul class="feat">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Up to 4 trucks</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Built for independent dispatch operations</li>
+        </ul>
+        <button class="cta outline" type="button" data-plan="Starter">Get Started</button>
+        <div class="trial">7-day free trial</div>
+      </article>
+      <article class="plan pro reveal">
+        <span class="badge">★ RECOMMENDED</span>
+        <h3>PRO</h3>
+        <div class="price"><sup>$</sup><span class="amt" data-monthly="99" data-annual="990">99</span></div>
+        <div class="per" data-monthly="per month" data-annual="per year · ≈ $83/mo">per month</div>
+        <hr>
+        <ul class="feat">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>5+ trucks</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Designed for higher-volume dispatch workflows</li>
+        </ul>
+        <button class="cta fill" type="button" data-plan="Pro">Go Pro</button>
+        <div class="trial">7-day free trial</div>
+      </article>
+    </div>
+    <div class="trust">
+      <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><p style="margin:0"><b>7-day free trial</b><span>Try everything risk-free</span></p></div>
+      <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg></i><p style="margin:0"><b>No contracts</b><span>Cancel anytime</span></p></div>
+      <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg></i><p style="margin:0"><b>Card required</b><span>Secure and safe</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft amb" id="ambassadors">
+  <div class="container reveal">
+    <h2>Ambassadors</h2>
+    <p class="lead"><span class="brand">DM2GO</span> is shaped alongside professional dispatchers active in the day-to-day - running loads and staying close to how the business actually moves. <br>Their experience keeps the system grounded and evolving.</p>
+  </div>
+</section>
+
+<section class="sec yt" id="learn">
+  <div class="container reveal">
+    <h2>Learn the full workflow on <span>YouTube</span></h2>
+    <p class="lead">A complete, structured walkthrough of the entire platform. Every core feature explained step by step through real dispatch workflows so you know exactly how <span class="brand">DM2GO</span> works from day one.</p>
+    <a class="btn red" href="https://www.youtube.com/results?search_query=DM2GO+dispatch" target="_blank" rel="noopener">Watch here</a>
+  </div>
+</section>
+
+<div class="tagline">Built to Organize: Loads - Brokers - Carriers - Drivers - Documents - Payments</div>
+
+<footer class="footer">
+  <p class="copy">© 2026 DM2GO. All rights reserved.</p>
+  <div class="legal">
+    <p><span class="brand">DM2GO</span> is operated by <span class="brand">DM2GO LLC</span>, a corporation incorporated under the laws of the State of Delaware, United States.</p>
+    <p><span class="brand">DM2GO LLC</span> operates the platform under license from HIMMEL LLC, also a Delaware corporation, which retains ownership of all intellectual property related to the <span class="brand">DM2GO</span> software, platform, and brand.</p>
+    <p><span class="brand">DM2GO</span> is a software-as-a-service (SaaS) platform and does not act as a freight broker, motor carrier, dispatcher, or transportation intermediary as defined under 49 U.S.C. § 13102.</p>
+    <p class="wide">Use of this website and platform is subject to our <a href="#" data-toast="Legal pages are not included in this portfolio demo.">Terms of Service</a>, <a href="#" data-toast="Legal pages are not included in this portfolio demo.">Privacy Policy</a>, and <a href="#" data-toast="Legal pages are not included in this portfolio demo.">Cookie Policy</a>.</p>
+    <p>Personal data is processed in accordance with applicable U.S. federal and state privacy laws, as well as international data protection regulations where applicable.</p>
+  </div>
+  <div class="wordmark" aria-hidden="true">
+    <div>DM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GO</div>
+    <div>DM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GO</div>
+    <div>DM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GODM2GO</div>
+  </div>
+</footer>
+<div class="credit">Diseño: <a href="../../">Himmel</a></div>
+
+<div class="modal" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="trialTitle">
+  <div class="dialog" id="dialog">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <form id="trialForm">
+      <h3 id="trialTitle">Start your 7-day free trial</h3>
+      <p>Tell us a bit about your operation and we'll send you an invitation to set up <span class="brand">DM2GO</span>.</p>
+      <label for="tName">Full name</label>
+      <input id="tName" name="name" required autocomplete="name">
+      <label for="tEmail">Work email</label>
+      <input id="tEmail" name="email" type="email" required autocomplete="email">
+      <label for="tCompany">Company</label>
+      <input id="tCompany" name="company" autocomplete="organization">
+      <label for="tPlan">Plan</label>
+      <select id="tPlan" name="plan"><option>Starter — up to 4 trucks</option><option>Pro — 5+ trucks</option></select>
+      <button class="cta fill" type="submit">Send my invitation</button>
+    </form>
+    <div class="done">
+      <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h3 id="doneTitle">Thanks!</h3>
+      <p>This is a portfolio demo, so nothing was sent — on the live site you'd receive your trial invitation by email.</p>
+      <button class="cta outline" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var header=document.getElementById('header'), hero=document.getElementById('top');
+  var menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
+  function setMenu(open){document.body.classList.toggle('nav-open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');}
+  menuBtn.addEventListener('click',function(){setMenu(!document.body.classList.contains('nav-open'));});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false);});
+  document.addEventListener('click',function(e){if(!header.contains(e.target))setMenu(false);});
+
+  function onScroll(){
+    var past=window.scrollY>hero.offsetTop+hero.offsetHeight*0.45;
+    if(past!==header.classList.contains('is-stuck'))header.classList.toggle('is-stuck',past);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // toast
+  var toast=document.getElementById('toast'),tt;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},3200);}
+  document.querySelectorAll('[data-toast]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();showToast(a.getAttribute('data-toast'));});});
+
+  // workflow stepper
+  var steps=document.querySelectorAll('#flow .step'),si=0;
+  setInterval(function(){steps.forEach(function(s,i){s.classList.toggle('is-active',i===si);});si=(si+1)%steps.length;},1400);
+
+  // billing toggle
+  var toggles=document.querySelectorAll('.toggle button');
+  toggles.forEach(function(b){b.addEventListener('click',function(){
+    var p=b.getAttribute('data-period');
+    toggles.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    document.querySelectorAll('[data-monthly]').forEach(function(el){el.textContent=el.getAttribute('data-'+p);});
+  });});
+
+  // trial modal
+  var modal=document.getElementById('trialModal'),dialog=document.getElementById('dialog'),form=document.getElementById('trialForm'),last;
+  function openModal(plan){last=document.activeElement;dialog.classList.remove('sent');form.reset();
+    document.getElementById('tPlan').selectedIndex=plan==='Pro'?1:0;modal.classList.add('open');
+    setTimeout(function(){document.getElementById('tName').focus();},50);}
+  function closeModal(){modal.classList.remove('open');if(last)last.focus();}
+  document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){openModal(b.getAttribute('data-plan'));});});
+  modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();setMenu(false);}});
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var n=document.getElementById('tName').value.trim().split(' ')[0];document.getElementById('doneTitle').textContent='Thanks'+(n?', '+n:'')+'!';
+    dialog.classList.add('sent');});
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else els.forEach(function(el){el.classList.add('in');});
+})();
+</script>
+</body>
+</html>

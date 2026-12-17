@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORJA Training Club — Fuerza real, comunidad real</title>
+<meta name="description" content="FORJA Training Club: cross training, halterofilia, HYROX y movilidad en Madrid. Coaches certificados, grupos reducidos y tu primera semana gratis.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M16 12h32v10H27v7h17v10H27v13H16z' fill='%23D4FF00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<style>
+:root{--k:#000;--w:#fff;--l:#D4FF00;--g:#1a1a1a;--g2:#8a8a8a;--display:'Anton','Impact','Arial Narrow',sans-serif;--mono:'Space Mono',ui-monospace,monospace;--pad:clamp(1rem,3vw,2.5rem);--b:3px solid var(--w)}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--w);font-family:var(--mono);font-size:15px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--l);color:var(--k)}
+:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+.skip{position:absolute;left:-999px;background:var(--l);color:var(--k);padding:.8rem 1rem;z-index:300;font-weight:700}
+.skip:focus{left:1rem;top:1rem}
+.wrap{max-width:1480px;margin:0 auto;padding:0 var(--pad)}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9}
+h2{font-size:clamp(3.4rem,10vw,9.5rem);line-height:.93}
+h2 .hl{display:inline-block;line-height:.98;padding:.05em .1em 0;margin-top:.06em}
+.tag{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.hl{background:var(--l);color:var(--k);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;gap:.8rem;padding:1.05rem 1.5rem;background:var(--l);color:var(--k);border:3px solid var(--l);font-family:var(--mono);font-weight:700;text-transform:uppercase;font-size:.9rem;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:6px 6px 0 var(--w);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--w)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--w)}
+.btn--ghost{background:transparent;color:var(--w);border-color:var(--w);box-shadow:none}
+.btn--ghost:hover{background:var(--w);color:var(--k);box-shadow:6px 6px 0 var(--l)}
+.btn--dark{background:var(--k);color:var(--l);border-color:var(--k);box-shadow:6px 6px 0 var(--k)}
+.stripes{height:26px;background:repeating-linear-gradient(-45deg,var(--l) 0 14px,var(--k) 14px 28px);border-top:3px solid var(--k);border-bottom:3px solid var(--k)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--k);border-bottom:var(--b)}
+.nav__in{display:flex;align-items:stretch;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--display);font-size:2rem;letter-spacing:.02em;padding-right:1.5rem;border-right:var(--b)}
+.logo i{display:inline-block;width:22px;height:22px;background:var(--l)}
+.nav nav,.nav ul{height:100%}
+.nav ul{display:flex;list-style:none;margin:0;padding:0}
+.nav ul a{display:flex;align-items:center;height:100%;padding:0 1.3rem;text-decoration:none;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em;border-left:var(--b);transition:background .15s,color .15s}
+.nav ul li:last-child a{border-right:var(--b)}
+.nav ul a:hover{background:var(--w);color:var(--k)}
+.nav__cta{display:flex;align-items:center;padding:0 1.5rem;background:var(--l);color:var(--k);font-weight:700;text-decoration:none;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em;margin-right:calc(var(--pad) * -1)}
+.nav__cta:hover{background:var(--w)}
+.burger{display:none;background:var(--l);color:var(--k);border:0;border-left:var(--b);padding:0 1.1rem;font-weight:700;text-transform:uppercase;font-size:.8rem;cursor:pointer;margin-right:calc(var(--pad) * -1);letter-spacing:.06em}
+.menu{position:fixed;inset:71px 0 0;background:var(--l);color:var(--k);z-index:99;display:flex;flex-direction:column;justify-content:space-between;padding:1.5rem var(--pad) 2rem;transform:translateY(-102%);transition:transform .35s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.is-open{transform:none;visibility:visible}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{border-bottom:3px solid var(--k)}
+.menu a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-family:var(--display);font-size:clamp(2.8rem,13vw,4.5rem);line-height:1.05;text-transform:uppercase;padding:.2rem 0}
+.menu a span{font-family:var(--mono);font-size:.8rem;font-weight:700}
+.menu p{margin:0;font-weight:700;font-size:.85rem;text-transform:uppercase}
+
+/* HERO */
+.hero{position:relative;border-bottom:var(--b);overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:repeat(12,1fr);min-height:calc(100vh - 68px - 58px);min-height:calc(100svh - 68px - 58px)}
+.hero__text{grid-column:1/8;padding:clamp(2rem,5vh,3.5rem) var(--pad) clamp(2rem,5vh,3rem) 0;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2;gap:2rem}
+.hero__meta{display:flex;gap:.6rem;flex-wrap:wrap}
+.hero__meta span{border:2px solid var(--w);padding:.25rem .6rem}
+.hero__meta span:first-child{background:var(--w);color:var(--k)}
+.hero h1{font-size:clamp(4rem,min(10.4vw,17.5vh),11.4rem);line-height:.9;margin:0;white-space:nowrap}
+.hero h1 .hl{display:inline-block;line-height:.98;padding:.04em .1em 0;margin:.08em 0 0 -.02em}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--w)}
+.hero__bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
+.hero__bottom p{margin:0;max-width:30rem;color:#d6d6d6}
+.hero__media{grid-column:8/13;border-left:var(--b);position:relative;margin-right:calc(var(--pad) * -1);min-height:420px}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.25) brightness(.9)}
+.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
+.sticker{position:absolute;z-index:3;left:-58px;top:16%;width:132px;height:132px;background:var(--l);color:var(--k);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:1.75rem;line-height:.95;text-transform:uppercase;transform:rotate(-12deg);border:3px solid var(--k);outline:3px solid var(--l)}
+.js .sticker{animation:spinIn 1s cubic-bezier(.2,1.4,.4,1) .4s both}
+@keyframes spinIn{from{transform:rotate(-200deg) scale(0)}to{transform:rotate(-12deg) scale(1)}}
+.hero__live{position:absolute;z-index:3;right:var(--pad);bottom:1.2rem;left:1.2rem;display:flex;justify-content:space-between;gap:1rem;font-weight:700;text-transform:uppercase;font-size:.78rem}
+.hero__live b{color:var(--l)}
+.dot{display:inline-block;width:9px;height:9px;background:var(--l);margin-right:.5rem;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* MARQUEE */
+.marquee{background:var(--l);color:var(--k);border-bottom:3px solid var(--k);overflow:hidden;white-space:nowrap;display:flex}
+.marquee__track{display:flex;flex:none;animation:marq 26s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);text-transform:uppercase;padding:.55rem 0;display:flex;align-items:center}
+.marquee span::after{content:"✱";font-size:.8em;margin:0 1.6rem}
+.marquee--inv{background:var(--w);color:var(--k);transform:rotate(-1.6deg) scale(1.04);border-top:3px solid var(--k);margin:-1.2rem 0;position:relative;z-index:2}
+.marquee--inv .marquee__track{animation-direction:reverse;animation-duration:34s}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{padding:clamp(4.5rem,9vw,8rem) 0;border-bottom:var(--b)}
+.sec__head{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.sec__head .tag{grid-column:1/-1;display:flex;gap:.8rem;align-items:center}
+.sec__head .tag::before{content:"";width:14px;height:14px;background:var(--l)}
+.sec__head h2{grid-column:1/9}
+.sec__head p{grid-column:9/13;margin:0;color:#cfcfcf}
+main{overflow-x:hidden}
+.white{background:var(--w);color:var(--k)}
+.white .sec__head p{color:#333}
+.white .sec__head .tag::before{background:var(--k)}
+
+/* DISCIPLINAS */
+.disc{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--k)}
+.card{border-right:3px solid var(--k);display:flex;flex-direction:column;background:var(--w);transition:background .2s;position:relative}
+.card:last-child{border-right:0}
+.card__top{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:3px solid var(--k);font-weight:700;font-size:.8rem;text-transform:uppercase}
+.card__img{position:relative;aspect-ratio:4/5;overflow:hidden;border-bottom:3px solid var(--k);background:#222}
+.card__img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2);transition:transform .5s}
+.card__img::after{content:"";position:absolute;inset:0;background:var(--l);mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
+.card:hover .card__img::after,.card:focus-within .card__img::after{opacity:1}
+.card:hover .card__img img{transform:scale(1.06)}
+.card__body{padding:1.1rem 1rem 1.3rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
+.card h3{font-size:clamp(2.1rem,3vw,2.9rem)}
+.card p{margin:0;font-size:.85rem;color:#222;flex:1}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;font-size:.75rem;text-transform:uppercase;font-weight:700;border-top:2px solid var(--k);padding-top:.8rem}
+.card dt{color:#555}
+.card dd{margin:0;text-align:right}
+.meter{display:inline-flex;gap:3px;vertical-align:middle}
+.meter i{width:12px;height:12px;border:2px solid var(--k)}
+.meter i.on{background:var(--k)}
+.card:hover{background:var(--l)}
+
+/* HORARIO */
+.tabs{display:flex;border:var(--b);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:88px;background:transparent;border:0;border-right:var(--b);padding:1rem .8rem;font-family:var(--display);font-size:1.7rem;text-transform:uppercase;cursor:pointer;position:relative;line-height:1}
+.tab:last-child{border-right:0}
+.tab small{display:block;font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;margin-top:.35rem;color:var(--g2)}
+.tab:hover{background:#222}
+.tab[aria-selected="true"]{background:var(--l);color:var(--k)}
+.tab[aria-selected="true"] small{color:var(--k)}
+.tab .today{position:absolute;top:.4rem;right:.4rem;font-family:var(--mono);font-size:.55rem;font-weight:700;background:var(--w);color:var(--k);padding:.05rem .3rem}
+.sched-filter{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.sched-filter button{background:transparent;border:2px solid var(--w);padding:.4rem .8rem;font-weight:700;font-size:.74rem;text-transform:uppercase;cursor:pointer}
+.sched-filter button[aria-pressed="true"]{background:var(--w);color:var(--k)}
+.panel{border:var(--b);border-top:0}
+.row{display:grid;grid-template-columns:120px 1.4fr 1fr 110px 170px;align-items:center;border-bottom:2px solid #333;padding:0 1.2rem;min-height:74px;gap:1rem;transition:background .15s}
+.row:last-child{border-bottom:0}
+.row:hover{background:#111}
+.row__time{font-family:var(--display);font-size:2rem}
+.row__class{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;line-height:1}
+.row__class small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--g2);text-transform:uppercase;margin-top:.3rem}
+.row__coach,.row__lvl{font-size:.8rem;text-transform:uppercase;font-weight:700}
+.row__lvl{color:var(--g2)}
+.spots{display:flex;align-items:center;gap:.6rem;justify-content:flex-end;font-size:.75rem;font-weight:700;text-transform:uppercase}
+.spots__bar{width:70px;height:10px;border:2px solid var(--w);position:relative}
+.spots__bar i{position:absolute;inset:0 auto 0 0;background:var(--l)}
+.full{background:var(--w);color:var(--k);padding:.2rem .5rem}
+.row--full .row__class,.row--full .row__time{text-decoration:line-through;text-decoration-thickness:3px;color:#777}
+.panel__empty{padding:2rem 1.2rem;font-weight:700;text-transform:uppercase}
+.sched-note{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-size:.78rem;color:var(--g2);text-transform:uppercase}
+
+/* COACHES */
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.coach{border:3px solid var(--k);background:var(--w);transition:transform .15s,box-shadow .15s}
+.coach:hover{transform:translate(-5px,-5px);box-shadow:8px 8px 0 var(--k)}
+.coach__art{position:relative;aspect-ratio:1/1;border-bottom:3px solid var(--k);overflow:hidden;background:repeating-linear-gradient(-45deg,var(--k) 0 2px,var(--w) 2px 12px)}
+.coach:nth-child(2) .coach__art{background:repeating-linear-gradient(90deg,var(--k) 0 2px,var(--w) 2px 14px)}
+.coach:nth-child(3) .coach__art{background:radial-gradient(circle,var(--k) 0 2px,transparent 2.5px) 0 0/14px 14px,var(--w)}
+.coach:nth-child(4) .coach__art{background:repeating-linear-gradient(0deg,var(--k) 0 2px,var(--w) 2px 14px)}
+.coach__art b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:400;font-size:clamp(5rem,9vw,8.5rem);line-height:1;background:var(--k);color:var(--l);padding:.05em .14em .02em;letter-spacing:.02em}
+.coach__art span{position:absolute;left:.7rem;top:.7rem;background:var(--l);color:var(--k);border:2px solid var(--k);font-size:.7rem;font-weight:700;padding:.15rem .45rem;text-transform:uppercase}
+.coach__body{padding:1rem 1rem 1.2rem}
+.coach h3{font-size:2rem}
+.coach p{margin:.3rem 0 .9rem;font-size:.8rem;font-weight:700;text-transform:uppercase;color:#444}
+.coach ul{list-style:none;margin:0;padding:.8rem 0 0;border-top:2px solid var(--k);font-size:.78rem;display:grid;gap:.3rem}
+.coach li{display:flex;justify-content:space-between;gap:.5rem}
+.coach li b{font-weight:700}
+
+/* RESULTADOS */
+.results{background:var(--k)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b)}
+.stat{padding:1.6rem 1.3rem 1.5rem;border-right:var(--b);display:flex;flex-direction:column;justify-content:space-between;min-height:240px}
+.stat:last-child{border-right:0}
+.stat:nth-child(2){background:var(--l);color:var(--k)}
+.stat__n{font-family:var(--display);font-size:clamp(3.6rem,6.5vw,6.4rem);line-height:.9;white-space:nowrap}
+.stat p{margin:0;font-weight:700;text-transform:uppercase;font-size:.82rem}
+.stat small{display:block;font-weight:400;text-transform:none;color:var(--g2);margin-top:.3rem;font-size:.78rem}
+.stat:nth-child(2) small{color:#2b3300}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem}
+.quote{border:var(--b);padding:1.6rem;position:relative}
+.quote::before{content:"“";position:absolute;right:1rem;top:-.3rem;font-family:var(--display);font-size:6rem;line-height:1;color:var(--l)}
+.quote p{margin:0 0 1.2rem;font-size:1.02rem;max-width:34rem}
+.quote footer{display:flex;gap:1rem;align-items:center;font-weight:700;text-transform:uppercase;font-size:.78rem}
+.quote footer b{background:var(--l);color:var(--k);padding:.15rem .5rem}
+
+/* PRICING */
+.toggle{display:inline-flex;align-items:center;gap:1rem;font-weight:700;text-transform:uppercase;font-size:.85rem;margin-bottom:2rem;flex-wrap:wrap}
+.switch{width:76px;height:38px;border:3px solid var(--k);background:var(--w);position:relative;cursor:pointer;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;background:var(--k);transition:transform .2s cubic-bezier(.7,0,.2,1)}
+.switch[aria-checked="true"]{background:var(--l)}
+.switch[aria-checked="true"]::after{transform:translateX(38px)}
+.toggle .save{background:var(--k);color:var(--l);padding:.25rem .6rem}
+.toggle [data-l]{opacity:.45;transition:opacity .2s}
+.toggle [data-l].on{opacity:1}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:stretch}
+.plan{border:3px solid var(--k);padding:1.6rem 1.4rem 1.6rem;display:flex;flex-direction:column;background:var(--w);position:relative}
+.plan--hot{background:var(--k);color:var(--w);box-shadow:10px 10px 0 var(--l);transform:translateY(-10px)}
+.plan__badge{position:absolute;top:-16px;right:1.2rem;background:var(--l);color:var(--k);border:3px solid var(--k);padding:.15rem .6rem;font-weight:700;font-size:.74rem;text-transform:uppercase}
+.plan h3{font-size:2.6rem}
+.plan__sub{margin:.3rem 0 1.4rem;font-size:.8rem;text-transform:uppercase;font-weight:700;color:#555}
+.plan--hot .plan__sub{color:var(--g2)}
+.price{display:flex;align-items:flex-start;gap:.3rem;border-top:3px solid currentColor;border-bottom:3px solid currentColor;padding:1rem 0;margin-bottom:1.3rem}
+.price b{font-family:var(--display);font-weight:400;font-size:5.6rem;line-height:.85;display:inline-block;min-width:2ch}
+.price span{font-weight:700;font-size:1.1rem;padding-top:.3rem}
+.price small{display:block;font-size:.72rem;text-transform:uppercase;font-weight:700;margin-top:.2rem;opacity:.75}
+.plan ul{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;gap:.55rem;font-size:.86rem;flex:1}
+.plan li{display:flex;gap:.6rem}
+.plan li::before{content:"";flex:none;width:12px;height:12px;background:currentColor;margin-top:.38rem}
+.plan li.no{opacity:.4;text-decoration:line-through}
+.plan .btn{justify-content:center;box-shadow:6px 6px 0 var(--k);border-color:var(--k)}
+.plan .btn:hover{box-shadow:9px 9px 0 var(--k)}
+.plan--hot .btn{box-shadow:6px 6px 0 var(--w);border-color:var(--l)}
+.plan--hot .btn:hover{box-shadow:9px 9px 0 var(--w)}
+.plan:not(.plan--hot) .btn{background:var(--w);color:var(--k)}
+.plan:not(.plan--hot) .btn:hover{background:var(--l)}
+.pricing__note{margin-top:2.2rem;font-size:.8rem;text-transform:uppercase;font-weight:700;display:flex;gap:1.5rem;flex-wrap:wrap}
+.pricing__note span::before{content:"■ "}
+
+/* TRIAL */
+.trial__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
+.trial__left{grid-column:1/6}
+.trial__left h2{font-size:clamp(3.6rem,8vw,7.6rem);margin:1rem 0 1.5rem}
+.trial__left p{color:#cfcfcf;max-width:28rem}
+.trial__steps{list-style:none;margin:2rem 0 0;padding:0;border-top:var(--b)}
+.trial__steps li{display:grid;grid-template-columns:56px 1fr;border-bottom:var(--b);align-items:center}
+.trial__steps b{font-family:var(--display);font-weight:400;font-size:2rem;color:var(--k);background:var(--l);text-align:center;padding:.4rem 0;border-right:var(--b)}
+.trial__steps span{padding:.6rem 1rem;font-size:.85rem;font-weight:700;text-transform:uppercase}
+.form{grid-column:7/13;border:var(--b);padding:clamp(1.3rem,3vw,2.2rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-content:start;background:#0b0b0b;box-shadow:12px 12px 0 var(--l)}
+.form h3{grid-column:1/-1;font-size:2.4rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field--full{grid-column:1/-1}
+.field label,.field legend{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select{background:var(--k);border:3px solid var(--w);padding:.85rem .9rem;font-size:1rem;width:100%;appearance:none;-webkit-appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--l) 50%),linear-gradient(-45deg,transparent 50%,var(--l) 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
+.field input:focus,.field select:focus{outline:none;border-color:var(--l);box-shadow:5px 5px 0 var(--l)}
+.field input::placeholder{color:#777}
+fieldset.field{border:0;padding:0;margin:0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.slot span{display:block;text-align:center;border:3px solid var(--w);padding:.7rem .4rem;font-weight:700;font-size:.78rem;text-transform:uppercase;cursor:pointer}
+.slot input:checked+span{background:var(--l);color:var(--k);border-color:var(--l)}
+.slot input:focus-visible+span{outline:3px solid var(--l);outline-offset:3px}
+.check{grid-column:1/-1;display:flex;gap:.7rem;font-size:.78rem;align-items:flex-start;color:#cfcfcf}
+.check input{width:20px;height:20px;accent-color:var(--l);flex:none;margin-top:.1rem}
+.form .btn{grid-column:1/-1;justify-content:center;font-size:1rem;padding:1.15rem}
+.form__err{grid-column:1/-1;margin:0;color:var(--l);font-weight:700;font-size:.82rem;text-transform:uppercase;min-height:1em}
+.success{grid-column:7/13;display:none;border:3px solid var(--l);background:var(--l);color:var(--k);padding:clamp(1.5rem,4vw,3rem);align-self:start}
+.success.on{display:block;animation:slam .45s cubic-bezier(.2,1.5,.4,1)}
+.success h3{font-size:clamp(3.4rem,7vw,6rem)}
+.success p{font-weight:700;margin:1rem 0 1.6rem}
+@keyframes slam{from{transform:scale(1.15) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+
+/* FOOTER */
+.footer{padding:3.5rem 0 1.5rem}
+.footer__big{font-family:var(--display);font-size:clamp(6rem,27vw,26rem);line-height:.78;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--w);margin:0 0 2rem;letter-spacing:-.01em;white-space:nowrap;text-align:center;transition:color .3s}
+.footer__big:hover{color:var(--l);-webkit-text-stroke-color:var(--l)}
+.footer__cols{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b)}
+.footer__cols>div{padding:1.3rem;border-right:var(--b)}
+.footer__cols>div:last-child{border-right:0}
+.footer__cols h4{margin:0 0 .8rem;font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase;color:var(--l)}
+.footer__cols ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.85rem}
+.footer__cols a{text-decoration:none}
+.footer__cols a:hover{background:var(--l);color:var(--k)}
+.footer__bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.3rem;font-size:.76rem;text-transform:uppercase;color:var(--g2)}
+.credit a{color:var(--k);background:var(--l);padding:.1rem .4rem;text-decoration:none;font-weight:700}
+.credit a:hover{background:var(--w)}
+
+/* REVEAL */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .5s steps(5),transform .5s steps(5)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1180px){
+  .nav ul a{padding:0 .85rem;font-size:.75rem}
+  .disc{grid-template-columns:repeat(2,1fr)}
+  .card:nth-child(2){border-right:0}
+  .card:nth-child(-n+2){border-bottom:3px solid var(--k)}
+  .coaches{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:var(--b)}
+  .row{grid-template-columns:90px 1.4fr 1fr 150px}
+  .row__lvl{display:none}
+}
+@media (max-width:980px){
+  .nav ul,.nav__cta{display:none}
+  .burger{display:block}
+  .hero__grid{grid-template-columns:1fr;min-height:0}
+  .hero__text{grid-column:1;padding-right:0}
+  .hero h1{white-space:normal;font-size:clamp(3.6rem,19vw,8rem)}
+  .hero__media{grid-column:1;border-left:0;border-top:var(--b);margin:0 calc(var(--pad) * -1);aspect-ratio:4/3;min-height:0}
+  .sticker{left:auto;right:1rem;top:-50px;width:104px;height:104px;font-size:1.15rem}
+  .hero__bottom{grid-template-columns:1fr}
+  .sec__head h2,.sec__head p{grid-column:1/-1}
+  .plans{grid-template-columns:1fr;max-width:520px}
+  .plan--hot{transform:none}
+  .trial__left,.form,.success{grid-column:1/-1}
+  .quotes{grid-template-columns:1fr}
+  .footer__cols{grid-template-columns:1fr 1fr}
+  .footer__cols>div:nth-child(2){border-right:0}
+  .footer__cols>div:nth-child(-n+2){border-bottom:var(--b)}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .logo{font-size:1.7rem;padding-right:1rem}
+  .disc{grid-template-columns:1fr}
+  .card{border-right:0;border-bottom:3px solid var(--k)}
+  .card:last-child{border-bottom:0}
+  .card__img{aspect-ratio:16/10}
+  .coaches{grid-template-columns:1fr 1fr;gap:.8rem}
+  .coach h3{font-size:1.5rem}
+  .coach__body{padding:.8rem}
+  .coach p{font-size:.68rem}
+  .coach ul{font-size:.68rem}
+  .coach li{flex-direction:column;gap:0}
+  .coach__art b{font-size:3.6rem}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:var(--b);min-height:0;gap:1.2rem}
+  .stat:last-child{border-bottom:0}
+  .row{grid-template-columns:64px 1fr;grid-template-areas:"t c" "t s";padding:.8rem 1rem;gap:.3rem 1rem}
+  .row__time{grid-area:t;font-size:1.6rem}
+  .row__class{grid-area:c;font-size:1.3rem}
+  .row__coach{display:none}
+  .spots{grid-area:s;justify-content:flex-start}
+  .tab{min-width:70px;font-size:1.4rem;padding:.8rem .6rem}
+  .form{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--l)}
+  .footer__cols{grid-template-columns:1fr}
+  .footer__cols>div{border-right:0;border-bottom:var(--b)}
+  .footer__cols>div:last-child{border-bottom:0}
+  .price b{font-size:4.6rem}
+  .sec__head .tag{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .marquee__track{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="FORJA Training Club, inicio"><i aria-hidden="true"></i>FORJA</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#disciplinas">Disciplinas</a></li>
+        <li><a href="#horario">Horario</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#tarifas">Tarifas</a></li>
+      </ul>
+    </nav>
+    <a class="nav__cta" href="#prueba">Prueba gratis →</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#disciplinas">Disciplinas <span>01</span></a></li>
+    <li><a href="#horario">Horario <span>02</span></a></li>
+    <li><a href="#coaches">Coaches <span>03</span></a></li>
+    <li><a href="#resultados">Resultados <span>04</span></a></li>
+    <li><a href="#tarifas">Tarifas <span>05</span></a></li>
+    <li><a href="#prueba">Prueba gratis <span>→</span></a></li>
+  </ul>
+  <p>Calle del Hierro 00 · Madrid<br>L–V 6:30–22:30 · S–D 9:00–14:00</p>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <div class="hero__meta tag"><span>Training club</span><span>Madrid</span><span>Est. 2019</span></div>
+        <h1 class="display">No vengas<br><span class="stroke">a mirar.</span><br>Ven a<br><span class="hl">forjarte.</span></h1>
+        <div class="hero__bottom">
+          <p>Cross training, halterofilia, HYROX y movilidad en grupos de máximo 14 personas. Coaches que corrigen cada repetición. Una comunidad que no te deja saltarte el lunes.</p>
+          <a class="btn" href="#prueba">Primera semana gratis →</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="sticker" aria-hidden="true">7 días<br>gratis</div>
+        <img src="img/hero.jpg" alt="Atleta en blanco y negro sujetando una barra olímpica sobre los hombros" width="1600" height="1067">
+        <div class="hero__live"><span><i class="dot" aria-hidden="true"></i>Ahora: <b id="now-class">Cross Training 19:15</b></span><span>Box abierto</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Cross training</span><span>Halterofilia</span><span>HYROX</span><span>Movilidad</span><span>Open box</span><span>Fuerza</span><span>Cross training</span><span>Halterofilia</span><span>HYROX</span><span>Movilidad</span><span>Open box</span><span>Fuerza</span></div></div>
+
+  <!-- DISCIPLINAS -->
+  <section class="sec white" id="disciplinas">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="tag rv">01 / Disciplinas</p>
+        <h2 class="rv">Cuatro formas<br>de sufrir bien</h2>
+        <p class="rv">Todas las clases tienen calentamiento, técnica y bloque principal. Escalamos cada ejercicio a tu nivel: el primer día y el día 500.</p>
+      </div>
+      <div class="disc">
+        <article class="card rv">
+          <div class="card__top"><span>01</span><span>60 min</span></div>
+          <div class="card__img"><img src="img/cross.jpg" alt="Atleta trabajando con cuerdas de batalla en un box" loading="lazy" width="1000" height="667"></div>
+          <div class="card__body">
+            <h3>Cross training</h3>
+            <p>Fuerza, gimnásticos y metcons de alta intensidad. Cada día un WOD distinto, programado por ciclos de 8 semanas.</p>
+            <dl><dt>Intensidad</dt><dd><span class="meter" aria-label="5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></dd><dt>Nivel</dt><dd>Todos</dd><dt>Plazas</dt><dd>14</dd></dl>
+          </div>
+        </article>
+        <article class="card rv">
+          <div class="card__top"><span>02</span><span>75 min</span></div>
+          <div class="card__img"><img src="img/halterofilia.jpg" alt="Atleta de espaldas colocada bajo una barra en un rack de sentadillas" loading="lazy" width="1000" height="667" style="object-position:50% 30%"></div>
+          <div class="card__body">
+            <h3>Halterofilia</h3>
+            <p>Arrancada y dos tiempos con plataformas propias y barras calibradas. Técnica primero, kilos después.</p>
+            <dl><dt>Intensidad</dt><dd><span class="meter" aria-label="4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></dd><dt>Nivel</dt><dd>Inicial–avanzado</dd><dt>Plazas</dt><dd>8</dd></dl>
+          </div>
+        </article>
+        <article class="card rv">
+          <div class="card__top"><span>03</span><span>60 min</span></div>
+          <div class="card__img"><img src="img/hyrox.jpg" alt="Atleta agarrando una barra cargada antes de un peso muerto" loading="lazy" width="1000" height="667"></div>
+          <div class="card__body">
+            <h3>HYROX</h3>
+            <p>Carrera más estaciones: SkiErg, trineo, burpees, remo y wall balls. Preparamos la competición con simulacros mensuales.</p>
+            <dl><dt>Intensidad</dt><dd><span class="meter" aria-label="5 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></dd><dt>Nivel</dt><dd>Intermedio</dd><dt>Plazas</dt><dd>16</dd></dl>
+          </div>
+        </article>
+        <article class="card rv">
+          <div class="card__top"><span>04</span><span>45 min</span></div>
+          <div class="card__img"><img src="img/movilidad.jpg" alt="Atleta colgado de una barra trabajando agarre y movilidad de hombros" loading="lazy" width="1000" height="667" style="object-position:50% 40%"></div>
+          <div class="card__body">
+            <h3>Movilidad</h3>
+            <p>Rango articular, control y respiración. La clase que hace que todas las demás te duelan menos.</p>
+            <dl><dt>Intensidad</dt><dd><span class="meter" aria-label="2 de 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></dd><dt>Nivel</dt><dd>Todos</dd><dt>Plazas</dt><dd>12</dd></dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripes" aria-hidden="true"></div>
+
+  <!-- HORARIO -->
+  <section class="sec" id="horario">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="tag rv">02 / Horario semanal</p>
+        <h2 class="rv">Elige día.<br><span class="hl">Sin excusas.</span></h2>
+        <p class="rv">Reserva desde la app hasta 15 minutos antes. Si una clase está completa, entra en lista de espera y te avisamos al momento.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Días de la semana" id="tabs"></div>
+      <div class="sched-filter" role="group" aria-label="Filtrar por disciplina" id="sfilter">
+        <button type="button" data-d="all" aria-pressed="true">Todas</button>
+        <button type="button" data-d="cross" aria-pressed="false">Cross training</button>
+        <button type="button" data-d="halter" aria-pressed="false">Halterofilia</button>
+        <button type="button" data-d="hyrox" aria-pressed="false">HYROX</button>
+        <button type="button" data-d="mov" aria-pressed="false">Movilidad</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+      <div class="sched-note"><span>■ Plazas en tiempo real (simulado)</span><span>Open box libre: L–V 11:00–13:00 y 15:00–17:00</span></div>
+    </div>
+  </section>
+
+  <div class="marquee marquee--inv" aria-hidden="true"><div class="marquee__track"><span>Sin espejos</span><span>Sin postureo</span><span>Sin máquinas de cardio infinitas</span><span>Con coach</span><span>Con hierro</span><span>Sin espejos</span><span>Sin postureo</span><span>Sin máquinas de cardio infinitas</span><span>Con coach</span><span>Con hierro</span></div></div>
+
+  <!-- COACHES -->
+  <section class="sec white" id="coaches" style="padding-top:clamp(6rem,11vw,9.5rem)">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="tag rv">03 / Coaches</p>
+        <h2 class="rv">Gente que<br>te grita bien</h2>
+        <p class="rv">Todos titulados en Ciencias del Deporte o fisioterapia, con certificaciones internacionales y años de tarima. Nadie aprende a entrenar contigo de conejillo de indias.</p>
+      </div>
+      <div class="coaches">
+        <article class="coach rv">
+          <div class="coach__art"><span>Head coach</span><b aria-hidden="true">NS</b></div>
+          <div class="coach__body"><h3>Nerea Santos</h3><p>Halterofilia · Fuerza</p>
+            <ul><li>Certificación <b>Nivel 3 halterofilia</b></li><li>Dos tiempos <b>102 kg</b></li><li>En Forja <b>desde 2019</b></li></ul></div>
+        </article>
+        <article class="coach rv">
+          <div class="coach__art"><span>Endurance</span><b aria-hidden="true">DO</b></div>
+          <div class="coach__body"><h3>Dani Ortega</h3><p>HYROX · Resistencia</p>
+            <ul><li>Mejor marca <b>HYROX Pro 59:41</b></li><li>Maratón <b>2h41</b></li><li>En Forja <b>desde 2021</b></li></ul></div>
+        </article>
+        <article class="coach rv">
+          <div class="coach__art"><span>Fisio</span><b aria-hidden="true">BL</b></div>
+          <div class="coach__body"><h3>Bea Lozano</h3><p>Movilidad · Readaptación</p>
+            <ul><li>Grado en <b>Fisioterapia</b></li><li>Especialidad <b>hombro y cadera</b></li><li>En Forja <b>desde 2020</b></li></ul></div>
+        </article>
+        <article class="coach rv">
+          <div class="coach__art"><span>Cross</span><b aria-hidden="true">IV</b></div>
+          <div class="coach__body"><h3>Íker Varela</h3><p>Cross training · Gimnásticos</p>
+            <ul><li>Certificación <b>Nivel 2 cross</b></li><li>Muscle-ups <b>21 seguidos</b></li><li>En Forja <b>desde 2019</b></li></ul></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="sec results" id="resultados">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="tag rv">04 / Resultados</p>
+        <h2 class="rv">Números,<br>no promesas</h2>
+        <p class="rv">Medimos cada trimestre: fuerza, composición corporal y asistencia. Esto es lo que dicen los datos de nuestros socios en 2026.</p>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><span class="stat__n"><span data-count="1240">0</span></span><p>Socios activos<small>De 19 a 67 años. La media, 36.</small></p></div>
+        <div class="stat rv"><span class="stat__n">+<span data-count="38">0</span>%</span><p>Fuerza en 6 meses<small>Mejora media en sentadilla trasera de socios nuevos.</small></p></div>
+        <div class="stat rv"><span class="stat__n"><span data-count="91">0</span>%</span><p>Renuevan cada año<small>La mejor métrica de que esto funciona.</small></p></div>
+        <div class="stat rv"><span class="stat__n"><span data-count="3.4" data-dec="1">0</span>×</span><p>Clases por semana<small>Asistencia media. La constancia es el secreto.</small></p></div>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote rv"><p>Llegué sin saber hacer una sentadilla y con la espalda fastidiada. Un año después saco 90 kg en peso muerto y no he vuelto al fisio.</p><footer><b>Laura M.</b><span>Socia desde 2024 · 41 años</span></footer></blockquote>
+        <blockquote class="quote rv"><p>Preparé mi primer HYROX con Dani. Bajé de 1:38 a 1:19 en dos temporadas. Aquí nadie te deja ir a medio gas.</p><footer><b>Andrés P.</b><span>Socio desde 2023 · 33 años</span></footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFAS -->
+  <section class="sec white" id="tarifas">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="tag rv">05 / Tarifas</p>
+        <h2 class="rv">Paga por<br>entrenar, no<br>por mirar</h2>
+        <p class="rv">Sin matrícula, sin permanencia en mensual y con congelación de cuota por lesión o viaje. Así de simple.</p>
+      </div>
+      <div class="toggle"><span data-l="m" class="on">Mensual</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Facturación anual" id="billing"></button><span data-l="a">Anual</span><span class="save">2 meses gratis</span></div>
+      <div class="plans">
+        <article class="plan rv">
+          <h3>Base</h3><p class="plan__sub">2 clases por semana</p>
+          <div class="price"><b data-m="49" data-a="41">49</b><span>€<small id="per1">/ mes</small></span></div>
+          <ul><li>8 clases al mes, cualquier disciplina</li><li>App de reservas y seguimiento</li><li>Valoración inicial con coach</li><li class="no">Open box libre</li><li class="no">Programación individual</li></ul>
+          <a class="btn" href="#prueba">Empezar con Base</a>
+        </article>
+        <article class="plan plan--hot rv">
+          <span class="plan__badge">El más elegido</span>
+          <h3>Ilimitado</h3><p class="plan__sub">Todas las clases</p>
+          <div class="price"><b data-m="79" data-a="66">79</b><span>€<small>/ mes</small></span></div>
+          <ul><li>Clases ilimitadas de todas las disciplinas</li><li>Open box libre todos los días</li><li>Test de fuerza trimestral</li><li>Descuento en camisetas y eventos</li><li class="no">Programación individual</li></ul>
+          <a class="btn" href="#prueba">Quiero ilimitado</a>
+        </article>
+        <article class="plan rv">
+          <h3>Élite</h3><p class="plan__sub">Ilimitado + plan personal</p>
+          <div class="price"><b data-m="129" data-a="108">129</b><span>€<small>/ mes</small></span></div>
+          <ul><li>Todo lo del plan Ilimitado</li><li>Programación individual semanal</li><li>Sesión de fisio mensual con Bea</li><li>Plan de nutrición y revisión</li><li>Inscripción a 1 competición al año</li></ul>
+          <a class="btn" href="#prueba">Ir a por Élite</a>
+        </article>
+      </div>
+      <div class="pricing__note"><span>IVA incluido</span><span>Plan anual pagado en un único cargo</span><span>Bono 10 clases: 120 €</span></div>
+    </div>
+  </section>
+
+  <div class="stripes" aria-hidden="true"></div>
+
+  <!-- PRUEBA -->
+  <section class="sec" id="prueba">
+    <div class="wrap trial__grid">
+      <div class="trial__left">
+        <p class="tag rv">06 / Prueba gratis</p>
+        <h2 class="rv">7 días.<br><span class="hl">0 euros.</span></h2>
+        <p class="rv">Ven una semana completa a las clases que quieras. Sin tarjeta, sin letra pequeña. Solo trae agua, ganas y unas zapatillas planas.</p>
+        <ol class="trial__steps rv">
+          <li><b>1</b><span>Rellena el formulario</span></li>
+          <li><b>2</b><span>Te llamamos en 24 h</span></li>
+          <li><b>3</b><span>Clase de iniciación con coach</span></li>
+          <li><b>4</b><span>Entrena 7 días gratis</span></li>
+        </ol>
+      </div>
+      <form class="form rv" id="trial" novalidate>
+        <h3>Reserva tu semana</h3>
+        <div class="field"><label for="t-name">Nombre</label><input id="t-name" type="text" autocomplete="given-name" placeholder="Tu nombre" required></div>
+        <div class="field"><label for="t-phone">Teléfono</label><input id="t-phone" type="tel" autocomplete="tel" placeholder="600 00 00 00" required></div>
+        <div class="field field--full"><label for="t-mail">Email</label><input id="t-mail" type="email" autocomplete="email" placeholder="tu@correo.es" required></div>
+        <div class="field field--full"><label for="t-disc">¿Qué te apetece probar?</label><select id="t-disc"><option>Cross training</option><option>Halterofilia</option><option>HYROX</option><option>Movilidad</option><option>Aún no lo sé, aconsejadme</option></select></div>
+        <fieldset class="field field--full"><legend>Franja preferida</legend>
+          <div class="slots">
+            <label class="slot"><input type="radio" name="slot" value="manana" checked><span>Mañana</span></label>
+            <label class="slot"><input type="radio" name="slot" value="mediodia"><span>Mediodía</span></label>
+            <label class="slot"><input type="radio" name="slot" value="tarde"><span>Tarde</span></label>
+          </div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="t-ok"><span>Acepto la política de privacidad y que FORJA me contacte para organizar mi semana de prueba.</span></label>
+        <p class="form__err" id="t-err" role="alert"></p>
+        <button class="btn" type="submit">Quiero mi semana gratis →</button>
+      </form>
+      <div class="success" id="t-success" role="status" tabindex="-1">
+        <h3>Estás<br>dentro.</h3>
+        <p id="t-msg">Te llamamos en menos de 24 horas para cerrar tu primera clase.</p>
+        <button class="btn btn--dark" type="button" id="t-again">Apuntar a otra persona</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__big" aria-hidden="true">Forja</p>
+    <div class="footer__cols">
+      <div><h4>Box</h4><ul><li>Calle del Hierro 00</li><li>28000 Madrid</li><li>Metro Línea 0 · Parking gratuito</li></ul></div>
+      <div><h4>Horario</h4><ul><li>L–V 6:30–22:30</li><li>Sábado 9:00–14:00</li><li>Domingo 10:00–13:00</li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:hola@forjaclub.es">hola@forjaclub.es</a></li><li><a href="tel:+34910000000">+34 910 00 00 00</a></li><li><a href="#prueba">Prueba gratis</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">YouTube</a></li><li><a href="#">Strava</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 FORJA Training Club · Marca ficticia</span><span class="credit">Concepto web diseñado por <a href="../../">Himmel</a></span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* mobile menu */
+  var burger=document.querySelector('.burger'), menu=document.getElementById('menu');
+  function setMenu(open){ menu.classList.toggle('is-open',open); menu.setAttribute('aria-hidden',String(!open)); burger.setAttribute('aria-expanded',String(open)); burger.textContent=open?'Cerrar':'Menú'; document.body.style.overflow=open?'hidden':''; }
+  burger.addEventListener('click',function(){ setMenu(!menu.classList.contains('is-open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape' && menu.classList.contains('is-open')){ setMenu(false); burger.focus(); } });
+  addEventListener('resize',function(){ if(innerWidth>980) setMenu(false); });
+
+  /* schedule */
+  var C={cross:['Cross training','WOD del día'],halter:['Halterofilia','Técnica y fuerza'],hyrox:['HYROX','Estaciones + carrera'],mov:['Movilidad','Control y respiración'],exp:['Cross express','45 min'],open:['Open box','Entreno libre']};
+  var dType={exp:'cross',open:'cross'};
+  var coach={cross:'Íker V.',halter:'Nerea S.',hyrox:'Dani O.',mov:'Bea L.',exp:'Íker V.',open:'Staff'};
+  var lvl={cross:'Todos',halter:'Inicial–Av.',hyrox:'Intermedio',mov:'Todos',exp:'Todos',open:'Socios'};
+  var cap={cross:14,halter:8,hyrox:16,mov:12,exp:14,open:20};
+  var W=[
+    [['07:00','cross',11],['08:30','mov',4],['10:00','halter',8],['13:30','exp',9],['18:00','hyrox',16],['19:15','cross',14],['20:30','halter',5]],
+    [['07:00','hyrox',7],['08:30','cross',10],['13:30','exp',12],['17:45','mov',6],['19:00','cross',13],['20:15','hyrox',12]],
+    [['07:00','cross',9],['10:00','halter',6],['13:30','exp',14],['18:00','halter',8],['19:15','cross',12],['20:30','mov',5]],
+    [['07:00','hyrox',10],['08:30','mov',3],['13:30','exp',8],['18:00','cross',14],['19:15','hyrox',15],['20:30','cross',7]],
+    [['07:00','cross',8],['10:00','halter',4],['13:30','exp',11],['18:00','hyrox',9],['19:15','cross',10]],
+    [['09:30','cross',14],['10:45','halter',7],['11:30','hyrox',16],['12:45','mov',9]],
+    [['10:00','open',6],['11:00','mov',7]]
+  ];
+  var names=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], longN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  var today=(new Date().getDay()+6)%7, current=today, filter='all';
+  var tabs=document.getElementById('tabs'), panel=document.getElementById('panel');
+  names.forEach(function(n,i){
+    var b=document.createElement('button'); b.type='button'; b.className='tab'; b.setAttribute('role','tab'); b.id='tab-'+i;
+    b.setAttribute('aria-controls','panel'); b.innerHTML=n+'<small>'+W[i].length+' clases</small>'+(i===today?'<span class="today">HOY</span>':'');
+    b.addEventListener('click',function(){ select(i,false); });
+    b.addEventListener('keydown',function(e){ var k=e.key; if(k==='ArrowRight'||k==='ArrowLeft'){ e.preventDefault(); select((current+(k==='ArrowRight'?1:6))%7,true); } else if(k==='Home'){ e.preventDefault(); select(0,true);} else if(k==='End'){ e.preventDefault(); select(6,true);} });
+    tabs.appendChild(b);
+  });
+  function render(){
+    var rows=W[current].filter(function(r){ var t=dType[r[1]]||r[1]; return filter==='all'||t===filter; });
+    panel.setAttribute('aria-labelledby','tab-'+current);
+    if(!rows.length){ panel.innerHTML='<p class="panel__empty">No hay clases de esta disciplina el '+longN[current].toLowerCase()+'. Prueba otro día →</p>'; return; }
+    panel.innerHTML=rows.map(function(r){
+      var k=r[1], c=cap[k], b=r[2], full=b>=c, pct=Math.round(b/c*100);
+      return '<div class="row'+(full?' row--full':'')+'"><span class="row__time">'+r[0]+'</span><span class="row__class">'+C[k][0]+'<small>'+C[k][1]+'</small></span><span class="row__coach">'+coach[k]+'</span><span class="row__lvl">'+lvl[k]+'</span><span class="spots">'+(full?'<span class="full">Completo · Lista de espera</span>':'<span class="spots__bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+(c-b)+' libres')+'</span></div>';
+    }).join('');
+  }
+  function select(i,focus){
+    current=i;
+    tabs.querySelectorAll('.tab').forEach(function(t,j){ t.setAttribute('aria-selected',String(j===i)); t.tabIndex=j===i?0:-1; });
+    var t=document.getElementById('tab-'+i); if(focus) t.focus();
+    render();
+  }
+  document.querySelectorAll('#sfilter button').forEach(function(b){
+    b.addEventListener('click',function(){ filter=b.dataset.d; document.querySelectorAll('#sfilter button').forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); }); render(); });
+  });
+  select(today,false);
+
+  /* "now" label in hero */
+  (function(){ var h=new Date().getHours()+new Date().getMinutes()/60, list=W[today], next=null;
+    for(var i=0;i<list.length;i++){ var p=list[i][0].split(':'), t=+p[0]+p[1]/60; if(t+1>h){ next=list[i]; break; } }
+    document.getElementById('now-class').textContent=next?(C[next[1]][0]+' '+next[0]):'Mañana desde las 07:00';
+  })();
+
+  /* billing toggle */
+  var sw=document.getElementById('billing');
+  sw.addEventListener('click',function(){
+    var annual=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',String(annual));
+    document.querySelector('[data-l="m"]').classList.toggle('on',!annual);
+    document.querySelector('[data-l="a"]').classList.toggle('on',annual);
+    document.querySelectorAll('.price b').forEach(function(el){
+      var from=+el.textContent, to=+el.dataset[annual?'a':'m'];
+      if(reduce){ el.textContent=to; return; }
+      var t0=null; (function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/400,1); el.textContent=Math.round(from+(to-from)*p); if(p<1) requestAnimationFrame(step); })(performance.now());
+    });
+    document.querySelectorAll('.price small').forEach(function(s){ s.textContent=annual?'/ mes · anual':'/ mes'; });
+  });
+
+  /* counters + reveal */
+  function count(el){ var end=parseFloat(el.dataset.count), d=+(el.dataset.dec||0);
+    function f(v){ return d? v.toFixed(d).replace('.',',') : Math.round(v).toLocaleString('es-ES'); }
+    if(reduce){ el.textContent=f(end); return; }
+    var t0=null; (function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1400,1), e=1-Math.pow(1-p,3); el.textContent=f(end*e); if(p<1) requestAnimationFrame(step); })(performance.now()); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target); } }); },{threshold:.15});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); document.querySelectorAll('[data-count]').forEach(count); }
+
+  /* form */
+  var form=document.getElementById('trial'), ok=document.getElementById('t-success'), err=document.getElementById('t-err');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=form.querySelector('#t-name').value.trim(), ph=form.querySelector('#t-phone').value.replace(/\s/g,''), m=form.querySelector('#t-mail').value.trim();
+    var msg=!n?'Falta tu nombre.':!/^\+?\d{9,12}$/.test(ph)?'Revisa el teléfono (9 cifras).':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'Revisa el email.':!form.querySelector('#t-ok').checked?'Acepta la política de privacidad.':'';
+    err.textContent=msg; if(msg) return;
+    var d=form.querySelector('#t-disc').value, s={manana:'por la mañana',mediodia:'a mediodía',tarde:'por la tarde'}[form.querySelector('[name=slot]:checked').value];
+    document.getElementById('t-msg').textContent=n+', te llamamos en menos de 24 horas para cerrar tu primera clase de '+(d.indexOf('Aún')===0?'iniciación':d.toLowerCase())+' '+s+'. Ve calentando.';
+    form.style.display='none'; ok.classList.add('on'); ok.focus();
+  });
+  document.getElementById('t-again').addEventListener('click',function(){ form.reset(); err.textContent=''; ok.classList.remove('on'); form.style.display=''; form.querySelector('#t-name').focus(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa &amp; Humo — Asador de leña de encina en Madrid</title>
+<meta name="description" content="Brasa &amp; Humo, asador en Chamberí (Madrid). Vaca rubia gallega madurada 45 días, parrilla de encina, bodega de 300 referencias y reservado para eventos privados. Reserva tu mesa online.">
+<meta name="theme-color" content="#141110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141110'/%3E%3Cpath d='M33 9c3 9 13 14 13 28a14 14 0 0 1-28 0c0-8 5-12 7-18 2 5 4 7 7 8-2-6-2-12 1-18z' fill='%23E8622C'/%3E%3Cpath d='M32 34c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-2-1-5 0-7z' fill='%23EFE6D8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#141110;--char-2:#1b1715;--char-3:#241f1c;--ember:#E8622C;--ember-2:#ff8a4f;--ember-deep:#b9441a;
+  --bone:#EFE6D8;--bone-2:rgba(239,230,216,.72);--bone-3:rgba(239,230,216,.5);--line:rgba(239,230,216,.13);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,5vw,72px);--max:1320px;--ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--char);color:var(--bone);font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:200;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.6s steps(4) infinite;will-change:transform}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember-2);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ember);color:var(--char);padding:10px 16px;z-index:300;font-weight:600;text-decoration:none;border-radius:4px}
+.skip:focus{top:12px}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{font-family:var(--sans);font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember-2);font-weight:500;display:inline-flex;align-items:center;gap:14px;margin:0 0 22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.5rem,5.6vw,5rem)}
+em{font-style:italic;color:var(--ember)}
+.lead{font-size:clamp(1.02rem,1.3vw,1.18rem);color:var(--bone-2);max-width:52ch;font-weight:300}
+.btn{--b:var(--ember);display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;border:1px solid var(--b);background:var(--b);color:var(--char);font-weight:600;font-size:.92rem;letter-spacing:.02em;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .4s var(--ease),background .3s,color .3s,box-shadow .4s}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(232,98,44,.7);background:var(--ember-2);border-color:var(--ember-2)}
+.btn:hover svg{transform:translateX(4px)}
+.btn--ghost{background:transparent;color:var(--bone);border-color:rgba(239,230,216,.35)}
+.btn--ghost:hover{background:var(--bone);color:var(--char);border-color:var(--bone);box-shadow:none}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:100;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(20,17,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px;transition:height .4s}
+.nav.scrolled .nav__in{height:70px}
+.logo{font-family:var(--serif);font-style:italic;font-size:1.55rem;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo b{font-weight:400;color:var(--ember)}
+.logo svg{width:26px;height:26px;flex:none}
+.nav__links{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav__links a{text-decoration:none;font-size:.88rem;color:var(--bone-2);position:relative;padding:6px 0;transition:color .3s}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ember);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav__links a:hover{color:var(--bone)}
+.nav__links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav__cta{padding:12px 22px;font-size:.84rem}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--bone);transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:26px}
+.menu-open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:90;background:var(--char);display:flex;flex-direction:column;justify-content:center;padding:110px var(--pad) 40px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.mobile-menu::before{content:"";position:absolute;inset:auto -20% -30% -20%;height:70%;background:radial-gradient(closest-side,rgba(232,98,44,.35),transparent);pointer-events:none}
+.menu-open .mobile-menu{opacity:1;visibility:visible}
+.mobile-menu ul{list-style:none;margin:0;padding:0;position:relative}
+.mobile-menu li{overflow:hidden}
+.mobile-menu a{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,11vw,3.6rem);text-decoration:none;padding:4px 0;transform:translateY(100%);transition:transform .6s var(--ease)}
+.menu-open .mobile-menu a{transform:none}
+.mobile-menu li:nth-child(2) a{transition-delay:.05s}.mobile-menu li:nth-child(3) a{transition-delay:.1s}.mobile-menu li:nth-child(4) a{transition-delay:.15s}.mobile-menu li:nth-child(5) a{transition-delay:.2s}
+.mobile-menu p{margin:40px 0 0;color:var(--bone-3);font-size:.9rem;position:relative}
+.mobile-menu p a{font-family:var(--sans);font-style:normal;font-size:1.05rem;display:inline;transform:none;color:var(--ember-2)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero__media{position:absolute;inset:0;z-index:-2}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards;filter:saturate(1.05) contrast(1.05)}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero__media::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(20,17,16,.97) 0%,rgba(20,17,16,.86) 34%,rgba(20,17,16,.35) 66%,rgba(20,17,16,.55) 100%),
+  linear-gradient(0deg,var(--char) 0%,rgba(20,17,16,0) 38%),
+  linear-gradient(180deg,rgba(20,17,16,.7) 0%,rgba(20,17,16,0) 22%)}
+.embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero__in{padding-top:150px;padding-bottom:60px}
+.hero h1{font-size:clamp(3.3rem,9.4vw,9rem);line-height:.92;max-width:11ch;margin-bottom:30px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero .lead{margin:0 0 38px;opacity:0;animation:fade 1s .5s var(--ease) forwards}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade 1s .7s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero__foot{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:clamp(24px,5vw,72px);align-items:end;padding-bottom:36px;border-top:1px solid var(--line);padding-top:26px;margin-top:10px}
+.hero__fact{font-size:.8rem;color:var(--bone-3);letter-spacing:.04em}
+.hero__fact strong{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem;color:var(--bone);letter-spacing:0;margin-bottom:2px}
+.status{justify-self:end;display:inline-flex;align-items:center;gap:10px;font-size:.82rem;color:var(--bone-2);padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(20,17,16,.5);backdrop-filter:blur(8px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7a7a7a;flex:none}
+.dot.open{background:#6ed49a;box-shadow:0 0 0 0 rgba(110,212,154,.6);animation:ping 2s infinite}
+.dot.closed{background:var(--ember)}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(110,212,154,0)}100%{box-shadow:0 0 0 0 rgba(110,212,154,0)}}
+.seal{position:absolute;right:var(--pad);top:clamp(130px,20vh,190px);width:150px;height:150px;z-index:1;opacity:0;animation:fade 1s 1s forwards}
+.seal svg.ring{width:100%;height:100%;animation:spin 22s linear infinite}
+.seal text{font-family:var(--sans);font-size:9.4px;letter-spacing:.2em;fill:var(--bone);text-transform:uppercase;font-weight:500}
+.seal .core{position:absolute;inset:34%;border-radius:50%;background:var(--ember);display:grid;place-items:center;box-shadow:0 0 40px rgba(232,98,44,.55)}
+.seal .core svg{width:46%;height:46%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--char-2)}
+.marquee__track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee__track span{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,2.2rem);white-space:nowrap;padding-right:48px;display:inline-flex;align-items:center;gap:48px}
+.marquee__track span::after{content:"";width:10px;height:10px;background:var(--ember);transform:rotate(45deg);flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{position:relative}
+.sec{padding-block:clamp(90px,13vw,170px)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+/* FILOSOFÍA */
+.philo{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:start}
+.philo h2{margin-bottom:30px}
+.rules{list-style:none;margin:56px 0 0;padding:0;counter-reset:r}
+.rules li{display:grid;grid-template-columns:70px 1fr;gap:10px 22px;padding:30px 0;border-top:1px solid var(--line);transition:padding .4s var(--ease)}
+.rules li:last-child{border-bottom:1px solid var(--line)}
+.rules li::before{counter-increment:r;content:"0" counter(r);font-family:var(--serif);font-style:italic;color:var(--ember);font-size:1.5rem;line-height:1.2}
+.rules h3{font-size:1.7rem;margin-bottom:8px}
+.rules p{margin:0;color:var(--bone-2);font-weight:300;grid-column:2}
+.rules li:hover{padding-left:10px}
+.philo__media{position:sticky;top:110px}
+.frame{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.frame:hover img{transform:scale(1.04)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,16,.6),transparent 40%)}
+.temp{position:absolute;left:-30px;bottom:44px;z-index:2;background:var(--char);border:1px solid var(--line);padding:22px 26px;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.temp strong{font-family:var(--serif);font-size:3rem;font-weight:400;line-height:1;display:block;color:var(--ember)}
+.temp span{font-size:.8rem;color:var(--bone-2);letter-spacing:.04em}
+.caption{margin-top:16px;font-size:.8rem;color:var(--bone-3);display:flex;justify-content:space-between;gap:12px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:46px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1;margin-bottom:10px}
+.stat b sup{font-size:.4em;color:var(--ember);vertical-align:top;margin-left:4px;font-style:italic}
+.stat span{color:var(--bone-3);font-size:.86rem}
+
+/* CARTA */
+.carta{background:var(--char-2);overflow:hidden}
+.carta::before{content:"";position:absolute;width:780px;height:780px;right:-260px;top:-200px;background:radial-gradient(closest-side,rgba(232,98,44,.16),transparent);pointer-events:none}
+.carta__head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.carta__head .lead{margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;margin-bottom:54px;position:relative}
+.tab{appearance:none;background:transparent;border:0;padding:12px 24px;border-radius:999px;cursor:pointer;color:var(--bone-2);font-size:.9rem;font-weight:500;transition:color .3s,background .3s;white-space:nowrap}
+.tab:hover{color:var(--bone)}
+.tab[aria-selected="true"]{background:var(--bone);color:var(--char)}
+.carta__grid{display:grid;grid-template-columns:1fr 380px;gap:clamp(36px,6vw,90px);align-items:start}
+.panel[hidden]{display:none}
+.panel{animation:panelIn .7s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dishes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.dish{padding:24px 0;border-bottom:1px solid var(--line)}
+.dish__top{display:flex;align-items:baseline;gap:12px}
+.dish h3{font-size:1.45rem;font-style:italic;line-height:1.2}
+.dish__dots{flex:1;border-bottom:1px dotted rgba(239,230,216,.3);transform:translateY(-5px);min-width:20px}
+.price{font-family:var(--serif);font-size:1.3rem;color:var(--ember-2);white-space:nowrap}
+.dish p{margin:8px 0 0;color:var(--bone-3);font-size:.9rem;font-weight:300;max-width:42ch}
+.tag{display:inline-block;font-family:var(--sans);font-style:normal;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--char);background:var(--ember);padding:3px 8px;border-radius:2px;vertical-align:middle;margin-left:8px;transform:translateY(-3px)}
+.carta__aside{position:sticky;top:110px}
+.carta__aside .frame{aspect-ratio:3/4}
+.note{margin-top:22px;font-size:.84rem;color:var(--bone-3);line-height:1.6;border-left:2px solid var(--ember);padding-left:16px}
+
+/* CHEF */
+.chef{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,120px);align-items:center}
+.chef .frame{aspect-ratio:4/5}
+.quote{position:relative}
+blockquote{margin:0;padding-top:clamp(70px,9vw,110px);position:relative}
+blockquote::before{content:"\201C";position:absolute;font-family:var(--serif);font-size:clamp(9rem,18vw,15rem);line-height:.7;color:var(--ember);top:.02em;left:-.06em;pointer-events:none}
+blockquote p{font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.2;margin:0 0 40px}
+.sign{display:flex;align-items:center;gap:18px}
+.sign__mono{width:58px;height:58px;border-radius:50%;border:1px solid var(--ember);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--ember)}
+.sign strong{display:block;font-weight:500}
+.sign span{color:var(--bone-3);font-size:.86rem}
+
+/* EVENTOS */
+.events{position:relative;overflow:hidden;isolation:isolate}
+.events__bg{position:absolute;inset:0;z-index:-1}
+.events__bg img{width:100%;height:100%;object-fit:cover}
+.events__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,16,.96) 0%,rgba(20,17,16,.88) 45%,rgba(20,17,16,.55) 100%)}
+.events__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:end}
+.events h2{margin-bottom:26px}
+.feat{list-style:none;padding:0;margin:36px 0 40px;display:grid;gap:14px}
+.feat li{display:flex;gap:14px;align-items:baseline;color:var(--bone-2)}
+.feat li::before{content:"";width:8px;height:8px;background:var(--ember);transform:rotate(45deg) translateY(-2px);flex:none}
+.ev-cards{display:grid;gap:14px}
+.ev-card{background:rgba(20,17,16,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:26px 28px;border-radius:4px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;transition:border-color .4s,transform .4s var(--ease)}
+.ev-card:hover{border-color:rgba(232,98,44,.6);transform:translateX(-6px)}
+.ev-card h3{font-size:1.5rem;font-style:italic}
+.ev-card p{grid-column:1/-1;margin:0;color:var(--bone-3);font-size:.9rem;font-weight:300}
+.ev-card .from{font-size:.8rem;color:var(--bone-3);text-align:right}
+.ev-card .from b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--ember-2)}
+
+/* RESERVA */
+.reserve{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,110px);align-items:start}
+.reserve__info .lead{margin-bottom:34px}
+.contact-line{display:flex;flex-direction:column;gap:6px;padding:22px 0;border-top:1px solid var(--line)}
+.contact-line:last-child{border-bottom:1px solid var(--line)}
+.contact-line small{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-3)}
+.contact-line a{font-family:var(--serif);font-size:1.5rem;text-decoration:none;font-style:italic;transition:color .3s}
+.contact-line a:hover{color:var(--ember-2)}
+.form-card{background:var(--char-2);border:1px solid var(--line);border-radius:6px;padding:clamp(26px,4vw,48px);position:relative;overflow:hidden}
+.form-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--ember),transparent)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:flex;flex-direction:column;gap:9px;min-width:0}
+.field.full{grid-column:1/-1}
+.lbl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-3);font-weight:500}
+.input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(239,230,216,.25);padding:12px 0;font-size:1.02rem;color:var(--bone);transition:border-color .3s;border-radius:0;color-scheme:dark}
+.input:focus{outline:none;border-color:var(--ember)}
+.input:focus-visible{outline:none;border-color:var(--ember);box-shadow:0 1px 0 0 var(--ember)}
+textarea.input{resize:vertical;min-height:80px}
+.input::placeholder{color:rgba(239,230,216,.3)}
+.stepper{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(239,230,216,.25);padding:4px 0}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1.2rem;transition:background .3s,border-color .3s;display:grid;place-items:center}
+.stepper button:hover{background:var(--ember);border-color:var(--ember);color:var(--char)}
+.stepper output{font-family:var(--serif);font-size:1.6rem;min-width:3ch;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips-group{display:flex;flex-direction:column;gap:8px}
+.chips-group small{font-size:.75rem;color:var(--bone-3);font-style:italic;font-family:var(--serif)}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:9px 15px;border:1px solid rgba(239,230,216,.22);border-radius:999px;font-size:.86rem;cursor:pointer;transition:all .25s;font-variant-numeric:tabular-nums}
+.chip span:hover{border-color:var(--ember)}
+.chip input:checked+span{background:var(--ember);border-color:var(--ember);color:var(--char);font-weight:600}
+.chip input:focus-visible+span{outline:2px solid var(--ember-2);outline-offset:3px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:var(--bone-2);cursor:pointer}
+.check input{accent-color:var(--ember);width:18px;height:18px;margin-top:2px;flex:none}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:8px}
+.err{color:var(--ember-2);font-size:.85rem;min-height:1.2em;margin:0}
+.success{display:none;text-align:center;padding:30px 0 10px}
+.success.show{display:block;animation:panelIn .8s var(--ease)}
+.success__icon{width:84px;height:84px;margin:0 auto 26px;border-radius:50%;background:var(--ember);display:grid;place-items:center;box-shadow:0 0 60px rgba(232,98,44,.5)}
+.success__icon svg{width:40px;height:40px}
+.success h3{font-size:2.4rem;font-style:italic;margin-bottom:14px}
+.success p{color:var(--bone-2);max-width:40ch;margin:0 auto 28px}
+.ticket{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0;border:1px dashed rgba(239,230,216,.3);border-radius:4px;margin-bottom:30px}
+.ticket div{padding:14px 22px;border-left:1px dashed rgba(239,230,216,.3);text-align:left}
+.ticket div:first-child{border-left:0}
+.ticket small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-3)}
+.ticket b{font-family:var(--serif);font-weight:400;font-size:1.2rem}
+
+/* HORARIOS */
+.visit{background:var(--char-2)}
+.visit__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.hours{list-style:none;padding:0;margin:40px 0 0}
+.hours li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--bone-2);font-size:.95rem;transition:color .3s}
+.hours li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours li.today{color:var(--bone)}
+.hours li.today span:first-child::after{content:"Hoy";margin-left:10px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ember);color:var(--char);padding:3px 7px;border-radius:2px;vertical-align:middle;font-weight:600}
+.addr{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px 40px;font-size:.92rem;color:var(--bone-2)}
+.addr strong{display:block;color:var(--bone);font-weight:500;margin-bottom:4px}
+.map{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line);aspect-ratio:5/4;background:#191513}
+.map svg{width:100%;height:100%;display:block}
+.pin{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin__label{background:var(--bone);color:var(--char);font-family:var(--serif);font-style:italic;font-size:1rem;padding:8px 14px;border-radius:3px;white-space:nowrap;margin-bottom:10px;box-shadow:0 16px 30px -10px rgba(0,0,0,.6)}
+.pin__dot{width:18px;height:18px;border-radius:50%;background:var(--ember);border:3px solid var(--char);box-shadow:0 0 0 0 rgba(232,98,44,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(232,98,44,0)}100%{box-shadow:0 0 0 0 rgba(232,98,44,0)}}
+.map__link{position:absolute;right:16px;bottom:16px;font-size:.8rem;background:rgba(20,17,16,.85);border:1px solid var(--line);padding:9px 14px;border-radius:999px;text-decoration:none;transition:border-color .3s}
+.map__link:hover{border-color:var(--ember)}
+
+/* FOOTER */
+.footer{padding:clamp(80px,10vw,130px) 0 34px;position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;left:50%;bottom:-420px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(232,98,44,.22),transparent);pointer-events:none}
+.footer__big{font-family:var(--serif);font-style:italic;font-size:clamp(3.4rem,13vw,12.5rem);line-height:.9;letter-spacing:-.02em;margin:0 0 70px;white-space:nowrap}
+.footer__big b{font-weight:400;color:var(--ember)}
+.footer__cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:60px;border-bottom:1px solid var(--line);position:relative}
+.footer__cols h4{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-3);font-weight:500;margin:0 0 16px}
+.footer__cols p,.footer__cols a{margin:0;font-size:.94rem;color:var(--bone-2);text-decoration:none;line-height:1.8}
+.footer__cols a:hover{color:var(--ember-2)}
+.socials{display:flex;gap:10px}
+.socials a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.socials a:hover{background:var(--ember);border-color:var(--ember);color:var(--char)}
+.socials svg{width:18px;height:18px}
+.footer__base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:.8rem;color:var(--bone-3);position:relative}
+.footer__base a{color:var(--bone-2);text-decoration:underline;text-decoration-color:rgba(232,98,44,.6);text-underline-offset:3px}
+.footer__base a:hover{color:var(--ember-2)}
+
+/* RESPONSIVE */
+@media (max-width:1080px){
+  .nav__links{gap:22px}
+  .carta__grid{grid-template-columns:1fr}
+  .carta__aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
+  .carta__aside .frame{aspect-ratio:4/3}
+  .dishes{gap:0 36px}
+}
+@media (max-width:920px){
+  .nav__links,.nav__cta{display:none}
+  .burger{display:block}
+  .philo,.chef,.events__grid,.reserve,.visit__grid{grid-template-columns:1fr}
+  .philo__media{position:relative;top:0;max-width:560px}
+  .temp{left:auto;right:16px;bottom:16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat{padding:34px 22px}
+  .chef .frame{max-width:460px;aspect-ratio:1/1}
+  .seal{width:112px;height:112px}
+  .hero__foot{grid-template-columns:repeat(3,auto)}
+  .status{grid-column:1/-1;justify-self:start}
+  .footer__cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(3rem,15vw,4.6rem)}
+  .hero__in{padding-top:130px}
+  .seal{top:auto;bottom:220px;right:16px;width:92px;height:92px}
+  .hero__foot{grid-template-columns:1fr 1fr;gap:20px}
+  .hero__fact:nth-child(3){display:none}
+  .dishes{grid-template-columns:1fr}
+  .carta__aside{grid-template-columns:1fr}
+  .tabs{border-radius:20px;width:100%}
+  .tab{flex:1 1 auto;padding:11px 14px;font-size:.85rem}
+  .fgrid{grid-template-columns:1fr}
+  .ticket{grid-template-columns:1fr;width:100%}
+  .ticket div{border-left:0;border-top:1px dashed rgba(239,230,216,.3)}
+  .ticket div:first-child{border-top:0}
+  .stat{padding:28px 14px}
+  .stat:nth-child(odd){padding-left:0}
+  .footer__cols{grid-template-columns:1fr}
+  .footer__big{font-size:clamp(2.6rem,14vw,4.2rem);white-space:normal}
+  .ev-card{grid-template-columns:1fr}
+  .ev-card .from{text-align:left}
+  .events__bg::after{background:linear-gradient(180deg,rgba(20,17,16,.92),rgba(20,17,16,.94))}
+  .rules li{grid-template-columns:44px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .hero h1 .l>span,.hero .lead,.hero__cta,.seal{transform:none;opacity:1}
+  .reveal{opacity:1;transform:none}
+  body::after{animation:none}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <div class="container nav__in">
+    <a class="logo" href="#top" aria-label="Brasa &amp; Humo, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.5 3c1.6 4.6 6.5 7 6.5 14a7 7 0 0 1-14 0c0-4 2.5-6 3.5-9 1 2.5 2 3.5 3.5 4-1-3-1-6 .5-9z" fill="#E8622C"/><path d="M16 17c1 2 3 3 3 5.5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.5-3.5.5 1 1 1.5 1.5 1.5-.5-1-.5-2.5 0-3.5z" fill="#EFE6D8"/></svg>
+      <span>Brasa <b>&amp;</b> Humo</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#brasa">La brasa</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#chef">El chef</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#visitanos">Visítanos</a></li>
+    </ul>
+    <a class="btn nav__cta" href="#reservar">Reservar mesa</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <ul>
+    <li><a href="#brasa">La brasa</a></li>
+    <li><a href="#carta">La carta</a></li>
+    <li><a href="#chef">El chef</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+  <p>Reservas por teléfono · <a href="tel:+34910000000">+34 910 00 00 00</a></p>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero__media"><img src="img/hero-corte.jpg" alt="Chuletón madurado cortado en láminas sobre tabla de madera" fetchpriority="high"></div>
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="seal" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 150 150"><defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#circ">Leña de encina · Brasa viva · Desde 2009 ·</textPath></text></svg>
+    <div class="core"><svg viewBox="0 0 32 32"><path d="M16.5 3c1.6 4.6 6.5 7 6.5 14a7 7 0 0 1-14 0c0-4 2.5-6 3.5-9 1 2.5 2 3.5 3.5 4-1-3-1-6 .5-9z" fill="#141110"/></svg></div>
+  </div>
+  <div class="container hero__in">
+    <p class="eyebrow">Asador de brasa · Chamberí, Madrid</p>
+    <h1><span class="l"><span>Fuego lento,</span></span><span class="l"><span><em>carne honesta.</em></span></span></h1>
+    <p class="lead">Parrilla de encina, vaca rubia gallega madurada en nuestra propia cámara y una bodega de trescientas referencias. Así entendemos el asador desde 2009.</p>
+    <div class="hero__cta">
+      <a class="btn" href="#reservar">Reservar mesa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--ghost" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero__foot">
+      <div class="hero__fact"><strong>45 días</strong>de maduración media</div>
+      <div class="hero__fact"><strong>820 °C</strong>en el corazón de la brasa</div>
+      <div class="hero__fact"><strong>4,8 / 5</strong>en 2.300 reseñas</div>
+      <div class="status" role="status"><span class="dot" id="statusDot"></span><span id="statusText">Consultando horario…</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Chuletón de vaca rubia</span><span>Mollejas de lechal</span><span>Pimientos del Bierzo</span><span>Pluma ibérica</span><span>Tarta de queso a la brasa</span><span>Rodaballo a la espalda</span>
+      <span>Chuletón de vaca rubia</span><span>Mollejas de lechal</span><span>Pimientos del Bierzo</span><span>Pluma ibérica</span><span>Tarta de queso a la brasa</span><span>Rodaballo a la espalda</span>
+    </div>
+  </div>
+
+  <section class="sec" id="brasa" aria-labelledby="brasa-t">
+    <div class="container philo">
+      <div>
+        <p class="eyebrow reveal">La brasa · Filosofía</p>
+        <h2 id="brasa-t" class="reveal">Aquí manda el <em>fuego</em>, no el reloj.</h2>
+        <p class="lead reveal">Encendemos la parrilla a las once de la mañana para que, cuando llegues, la encina ya sea brasa blanca. No hay gas ni atajos: solo leña, sal gruesa y alguien que sabe exactamente cuándo darle la vuelta.</p>
+        <ol class="rules">
+          <li class="reveal"><h3>Leña de encina</h3><p>Llega de dehesas de los Montes de Toledo y se cura un año entero en nuestro almacén. Arde lenta, sin humo amargo, y deja un aroma que ninguna plancha puede imitar.</p></li>
+          <li class="reveal"><h3>Maduración propia</h3><p>Lomos de vaca rubia gallega que descansan entre 30 y 60 días en una cámara de sal a 2 °C. El tiempo concentra el sabor, afina la grasa y vuelve tierna cada fibra.</p></li>
+          <li class="reveal"><h3>Ganadería con nombre</h3><p>Compramos a cuatro familias ganaderas de Lugo y Ávila. Sabemos qué pastó cada animal, cuántos años tenía y quién lo crió. Si no lo sabemos, no entra en la parrilla.</p></li>
+        </ol>
+      </div>
+      <figure class="philo__media reveal" style="margin:0">
+        <div class="frame"><img src="img/tomahawk.jpg" alt="Chuleta tomahawk en sartén de hierro con romero y patatas" loading="lazy"></div>
+        <div class="temp"><strong>820°</strong><span>Temperatura en el corazón de la brasa</span></div>
+        <figcaption class="caption"><span>Tomahawk de 1,2 kg · sartén de hierro</span><span>Fig. 01</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat reveal"><b data-count="45">0</b><span>días de maduración media</span></div>
+      <div class="stat reveal"><b data-count="3"><span>0</span></b><span>toneladas de encina al mes</span></div>
+      <div class="stat reveal"><b data-count="300">0</b><span>referencias en la bodega</span></div>
+      <div class="stat reveal"><b data-count="14">0</b><span>años alimentando el fuego</span></div>
+    </div>
+  </div>
+
+  <section class="sec carta" id="carta" aria-labelledby="carta-t" style="margin-top:clamp(90px,13vw,170px)">
+    <div class="container">
+      <div class="carta__head">
+        <div>
+          <p class="eyebrow reveal">Temporada de invierno</p>
+          <h2 id="carta-t" class="reveal">La <em>carta</em></h2>
+        </div>
+        <p class="lead reveal">Una carta corta, que cambia con el mercado. Todo lo que sale de cocina pasa, aunque sea un minuto, por la brasa.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Secciones de la carta">
+        <button class="tab" role="tab" id="t-entrantes" aria-selected="true" aria-controls="p-entrantes">Entrantes</button>
+        <button class="tab" role="tab" id="t-brasa" aria-selected="false" aria-controls="p-brasa" tabindex="-1">A la brasa</button>
+        <button class="tab" role="tab" id="t-postres" aria-selected="false" aria-controls="p-postres" tabindex="-1">Postres</button>
+        <button class="tab" role="tab" id="t-vinos" aria-selected="false" aria-controls="p-vinos" tabindex="-1">Vinos</button>
+      </div>
+      <div class="carta__grid">
+        <div>
+          <div class="panel" role="tabpanel" id="p-entrantes" aria-labelledby="t-entrantes" tabindex="0">
+            <ul class="dishes">
+              <li class="dish"><div class="dish__top"><h3>Croquetas de jamón ibérico</h3><span class="dish__dots"></span><span class="price">12 €</span></div><p>Seis unidades. Bechamel de leche fresca y jamón de bellota cortado a cuchillo.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Pimientos asados en las ascuas</h3><span class="dish__dots"></span><span class="price">11 €</span></div><p>Del Bierzo, pelados a mano, con ajo confitado y aceite de arbequina.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Mollejas de lechal</h3><span class="dish__dots"></span><span class="price">18 €</span></div><p>Crujientes por fuera, melosas por dentro, con limón tostado en la parrilla.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Provoleta ahumada</h3><span class="dish__dots"></span><span class="price">13 €</span></div><p>Orégano fresco, miel de romero y nueces tostadas sobre la brasa.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Tomate de temporada</h3><span class="dish__dots"></span><span class="price">14 €</span></div><p>Ventresca de bonito, cebolleta morada y piparras de Ibarra.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Chorizo criollo de la casa</h3><span class="dish__dots"></span><span class="price">9 €</span></div><p>Embutido en nuestro obrador y servido con chimichurri de hierbas.</p></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p-brasa" aria-labelledby="t-brasa" tabindex="0" hidden>
+            <ul class="dishes">
+              <li class="dish"><div class="dish__top"><h3>Chuletón de vaca rubia <span class="tag">La firma</span></h3><span class="dish__dots"></span><span class="price">78 €/kg</span></div><p>Madurado 45 días. Pieza de 1 a 1,4 kg, pensada para compartir.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Lomo alto de buey</h3><span class="dish__dots"></span><span class="price">46 €</span></div><p>Pieza de 500 g con flor de sal de Añana y pimienta negra recién molida.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Entraña fina</h3><span class="dish__dots"></span><span class="price">24 €</span></div><p>Jugosa, marcada a fuego vivo y acompañada de chimichurri.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Pluma ibérica de bellota</h3><span class="dish__dots"></span><span class="price">22 €</span></div><p>Con puré de patata ahumada en la propia parrilla.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Rodaballo salvaje a la espalda</h3><span class="dish__dots"></span><span class="price">64 €</span></div><p>Para dos personas, con refrito de ajos y guindilla.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Verduras a la llama</h3><span class="dish__dots"></span><span class="price">16 €</span></div><p>Alcachofa, puerro, calabaza asada y salsa romesco.</p></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p-postres" aria-labelledby="t-postres" tabindex="0" hidden>
+            <ul class="dishes">
+              <li class="dish"><div class="dish__top"><h3>Tarta de queso a la brasa</h3><span class="dish__dots"></span><span class="price">9 €</span></div><p>Cremosa, con la superficie caramelizada sobre las ascuas.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Torrija de brioche</h3><span class="dish__dots"></span><span class="price">8 €</span></div><p>Bañada en leche infusionada y con helado de leche merengada.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Piña asada con ron añejo</h3><span class="dish__dots"></span><span class="price">8 €</span></div><p>Lima, menta fresca y helado de coco.</p></li>
+              <li class="dish"><div class="dish__top"><h3>Chocolate, sal y aceite</h3><span class="dish__dots"></span><span class="price">9 €</span></div><p>Ganache al 70 %, flor de sal y aceite de oliva virgen extra.</p></li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p-vinos" aria-labelledby="t-vinos" tabindex="0" hidden>
+            <ul class="dishes">
+              <li class="dish"><div class="dish__top"><h3>Cenizas de Ribera</h3><span class="dish__dots"></span><span class="price">32 €</span></div><p>Tinto crianza · Ribera del Duero · Copa 6,50 €</p></li>
+              <li class="dish"><div class="dish__top"><h3>Viña Rescoldo 2018</h3><span class="dish__dots"></span><span class="price">42 €</span></div><p>Tinto reserva · Rioja Alta · Tempranillo y graciano</p></li>
+              <li class="dish"><div class="dish__top"><h3>Monte Tizón</h3><span class="dish__dots"></span><span class="price">29 €</span></div><p>Mencía de viñas viejas · Bierzo · Copa 5,50 €</p></li>
+              <li class="dish"><div class="dish__top"><h3>Lágrima de Toro</h3><span class="dish__dots"></span><span class="price">36 €</span></div><p>Tinta de Toro · 14 meses en barrica de roble francés</p></li>
+              <li class="dish"><div class="dish__top"><h3>Salitre</h3><span class="dish__dots"></span><span class="price">28 €</span></div><p>Albariño · Rías Baixas · Copa 5,50 €</p></li>
+              <li class="dish"><div class="dish__top"><h3>Chispa Brut Nature</h3><span class="dish__dots"></span><span class="price">30 €</span></div><p>Espumoso de método tradicional · 30 meses en rima</p></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="carta__aside reveal">
+          <div class="frame"><img src="img/chuleton.jpg" alt="Chuletón a la brasa laminado con espárragos trigueros y patata asada" loading="lazy"></div>
+          <p class="note">Precios con IVA incluido. Pan de masa madre y aceite de Jaén sin coste. Consulta a tu camarero por alérgenos: adaptamos la mayoría de platos.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="chef" aria-labelledby="chef-t">
+    <div class="container chef">
+      <figure class="frame reveal" style="margin:0"><img src="img/hierro.jpg" alt="Carne a la brasa recién cortada con patatas en sartén de hierro" loading="lazy"></figure>
+      <div class="quote reveal">
+        <h2 id="chef-t" class="eyebrow" style="font-family:var(--sans);font-size:.74rem;line-height:1.6">Palabra de parrillero</h2>
+        <blockquote>
+          <p>«No cocinamos la carne: la escuchamos. Cuando la grasa empieza a cantar sobre la brasa, ya sabes cuánto le falta.»</p>
+          <footer class="sign">
+            <span class="sign__mono" aria-hidden="true">RA</span>
+            <span><strong>Rodrigo Alcalde</strong><span>Jefe de parrilla y cofundador</span></span>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec events" id="eventos" aria-labelledby="ev-t">
+    <div class="events__bg"><img src="img/mesa.jpg" alt="" loading="lazy"></div>
+    <div class="container events__grid">
+      <div>
+        <p class="eyebrow reveal">Eventos privados</p>
+        <h2 id="ev-t" class="reveal">La bodega, <em>solo para vosotros.</em></h2>
+        <p class="lead reveal">Un reservado bajo bóveda de ladrillo del siglo XIX, con mesa única de roble, parrilla a la vista y un sumiller dedicado toda la noche.</p>
+        <ul class="feat reveal">
+          <li>Hasta 24 comensales sentados o 40 en formato cóctel</li>
+          <li>Menús cerrados diseñados con el chef, desde 65 € por persona</li>
+          <li>Maridaje con vinos de nuestra bodega y cata guiada opcional</li>
+          <li>Pantalla, sonido y acceso independiente desde la calle</li>
+        </ul>
+        <a class="btn reveal" href="mailto:eventos@brasayhumo.es?subject=Solicitud%20de%20evento%20privado">Pedir propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="ev-cards">
+        <article class="ev-card reveal"><h3>Cenas de empresa</h3><div class="from">desde<b>65 €</b></div><p>Menú de cuatro pases con chuletón al centro. Factura a nombre de la empresa y fecha cerrada con un 20 % de señal.</p></article>
+        <article class="ev-card reveal"><h3>Celebraciones</h3><div class="from">desde<b>72 €</b></div><p>Cumpleaños, pedidas y aniversarios. Tarta de queso con vela incluida y brindis de bienvenida.</p></article>
+        <article class="ev-card reveal"><h3>Catas privadas</h3><div class="from">desde<b>55 €</b></div><p>Seis vinos de la bodega con nuestro sumiller y una tabla de cortes madurados para acompañar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reservar" aria-labelledby="res-t">
+    <div class="container reserve">
+      <div class="reserve__info">
+        <p class="eyebrow reveal">Reservas</p>
+        <h2 id="res-t" class="reveal">Tu mesa, <em>junto al fuego.</em></h2>
+        <p class="lead reveal">Confirmamos todas las reservas por SMS en menos de dos horas. Para grupos de más de diez personas, escríbenos y te preparamos un menú a medida.</p>
+        <div class="reveal">
+          <div class="contact-line"><small>Teléfono</small><a href="tel:+34910000000">+34 910 00 00 00</a></div>
+          <div class="contact-line"><small>Correo</small><a href="mailto:hola@brasayhumo.es">hola@brasayhumo.es</a></div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <form id="resForm" novalidate>
+          <div class="fgrid">
+            <div class="field">
+              <label class="lbl" for="fecha">Fecha</label>
+              <input class="input" type="date" id="fecha" name="fecha" required>
+            </div>
+            <div class="field">
+              <span class="lbl" id="pax-l">Comensales</span>
+              <div class="stepper" role="group" aria-labelledby="pax-l">
+                <button type="button" id="paxMinus" aria-label="Quitar un comensal">−</button>
+                <output id="pax" aria-live="polite">2</output>
+                <button type="button" id="paxPlus" aria-label="Añadir un comensal">+</button>
+              </div>
+            </div>
+            <fieldset class="field full" style="border:0;padding:0;margin:0">
+              <legend class="lbl" style="margin-bottom:12px">Hora</legend>
+              <div class="chips-group">
+                <small>Comidas</small>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="hora" value="13:30"><span>13:30</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="14:00"><span>14:00</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="14:30"><span>14:30</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="15:00"><span>15:00</span></label>
+                </div>
+                <small style="margin-top:8px">Cenas</small>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="hora" value="20:30"><span>20:30</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="21:00" checked><span>21:00</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="21:30"><span>21:30</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="22:00"><span>22:00</span></label>
+                  <label class="chip"><input type="radio" name="hora" value="22:30"><span>22:30</span></label>
+                </div>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="lbl" for="nombre">Nombre</label>
+              <input class="input" id="nombre" name="nombre" autocomplete="name" placeholder="Lucía Romero" required>
+            </div>
+            <div class="field">
+              <label class="lbl" for="tel">Teléfono</label>
+              <input class="input" id="tel" name="tel" type="tel" autocomplete="tel" placeholder="600 00 00 00" required>
+            </div>
+            <div class="field full">
+              <label class="lbl" for="notas">Notas <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+              <textarea class="input" id="notas" name="notas" rows="2" placeholder="Alergias, una celebración, preferencia de mesa…"></textarea>
+            </div>
+            <label class="check field full"><input type="checkbox" id="priv" required><span>Acepto la política de privacidad y que me contactéis para confirmar la reserva.</span></label>
+          </div>
+          <div class="form-foot" style="margin-top:28px">
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn" type="submit">Confirmar reserva <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+        <div class="success" id="success" tabindex="-1" aria-live="polite">
+          <div class="success__icon"><svg viewBox="0 0 24 24" fill="none" stroke="#141110" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>¡Mesa reservada!</h3>
+          <p id="successText">Te enviaremos la confirmación por SMS en menos de dos horas.</p>
+          <div class="ticket">
+            <div><small>Fecha</small><b id="tkDate">—</b></div>
+            <div><small>Hora</small><b id="tkTime">—</b></div>
+            <div><small>Comensales</small><b id="tkPax">—</b></div>
+          </div>
+          <div><button class="btn btn--ghost" type="button" id="again">Hacer otra reserva</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visitanos" aria-labelledby="vis-t">
+    <div class="container visit__grid">
+      <div>
+        <p class="eyebrow reveal">Horarios y ubicación</p>
+        <h2 id="vis-t" class="reveal">Te esperamos <em>en Chamberí.</em></h2>
+        <ul class="hours reveal" id="hours">
+          <li data-d="1"><span>Lunes</span><span>Cerrado · descansa el fuego</span></li>
+          <li data-d="2"><span>Martes</span><span>13:30–16:00 · 20:30–23:30</span></li>
+          <li data-d="3"><span>Miércoles</span><span>13:30–16:00 · 20:30–23:30</span></li>
+          <li data-d="4"><span>Jueves</span><span>13:30–16:00 · 20:30–23:30</span></li>
+          <li data-d="5"><span>Viernes</span><span>13:30–16:30 · 20:30–00:00</span></li>
+          <li data-d="6"><span>Sábado</span><span>13:30–16:30 · 20:30–00:00</span></li>
+          <li data-d="0"><span>Domingo</span><span>13:30–16:30</span></li>
+        </ul>
+        <div class="addr reveal">
+          <div><strong>Dirección</strong>Calle del Rescoldo, 14<br>28010 Madrid</div>
+          <div><strong>Cómo llegar</strong>Metro Iglesia · 4 min a pie<br>Parking concertado en la misma calle</div>
+        </div>
+      </div>
+      <div class="map reveal" role="img" aria-label="Mapa ilustrado de la zona con la ubicación de Brasa &amp; Humo">
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="400" fill="#191513"/>
+          <path d="M330 250 L500 220 L500 400 L370 400 Z" fill="#1f2a1e" opacity=".55"/>
+          <g stroke="#EFE6D8" stroke-opacity=".08" stroke-width="1" fill="none">
+            <path d="M0 40h500M0 90h500M0 140h500M0 300h500M0 350h500M60 0v400M120 0v400M180 0v400M380 0v400M440 0v400"/>
+          </g>
+          <g stroke="#EFE6D8" stroke-opacity=".16" fill="none" stroke-linecap="round">
+            <path d="M-20 205 L520 175" stroke-width="16"/>
+            <path d="M250 -20 L290 420" stroke-width="12"/>
+            <path d="M-20 330 L240 260 L520 300" stroke-width="7"/>
+            <path d="M90 -20 L140 420" stroke-width="5"/>
+            <path d="M410 -20 L360 420" stroke-width="5"/>
+          </g>
+          <path d="M-20 205 L520 175" stroke="#E8622C" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"/>
+          <text x="40" y="196" fill="#EFE6D8" fill-opacity=".45" font-family="Inter,sans-serif" font-size="10" letter-spacing="2" transform="rotate(-3.2 40 196)">CALLE DEL RESCOLDO</text>
+          <text x="300" y="60" fill="#EFE6D8" fill-opacity=".35" font-family="Inter,sans-serif" font-size="9" letter-spacing="2" transform="rotate(84 300 60)">C. DE LA LEÑA</text>
+          <text x="405" y="330" fill="#9fc29a" fill-opacity=".5" font-family="Playfair Display,serif" font-style="italic" font-size="14">Jardines</text>
+          <circle cx="110" cy="120" r="10" fill="none" stroke="#EFE6D8" stroke-opacity=".4"/><text x="104" y="124" fill="#EFE6D8" fill-opacity=".6" font-family="Inter,sans-serif" font-size="10" font-weight="600">M</text>
+        </svg>
+        <div class="pin"><span class="pin__label">Brasa &amp; Humo</span><span class="pin__dot"></span></div>
+        <a class="map__link" href="#">Abrir en mapas ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__big" aria-hidden="true">Brasa <b>&amp;</b> Humo</p>
+    <div class="footer__cols">
+      <div><h4>Visítanos</h4><p>Calle del Rescoldo, 14<br>28010 Madrid</p></div>
+      <div><h4>Reservas</h4><a href="tel:+34910000000">+34 910 00 00 00</a><br><a href="mailto:hola@brasayhumo.es">hola@brasayhumo.es</a></div>
+      <div><h4>Eventos</h4><a href="mailto:eventos@brasayhumo.es">eventos@brasayhumo.es</a><br><a href="#eventos">Reservado de la bodega</a></div>
+      <div><h4>Síguenos</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7H18V2.7A22 22 0 0 0 15.2 2.5C12.6 2.5 11 4 11 6.9v2.6H8V13h3v8"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Brasa &amp; Humo. Marca ficticia · Aviso legal · Privacidad · Cookies</span>
+      <span>Concepto web diseñado por <a href="../../">Himmel</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  document.body.classList.remove('no-js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nav scroll + mobile menu */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 40); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var burger = document.getElementById('burger'), menu = document.getElementById('mobile-menu');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  /* Reveal on scroll */
+  var pending = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function checkReveal(){
+    var lim = window.innerHeight * 0.92;
+    pending = pending.filter(function(el){ if (el.getBoundingClientRect().top < lim){ el.classList.add('in'); var c = el.querySelector('[data-count]'); if (c) runCount(c); return false; } return true; });
+  }
+  if (reduce){ pending.forEach(function(el){ el.classList.add('in'); }); pending = []; document.querySelectorAll('[data-count]').forEach(runCount); }
+  var rq = false;
+  window.addEventListener('scroll', function(){ if (!rq){ rq = true; requestAnimationFrame(function(){ rq = false; checkReveal(); }); } }, {passive:true});
+  window.addEventListener('resize', checkReveal); checkReveal();
+
+  /* Counters */
+  function runCount(el){
+    var end = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
+    if (reduce){ el.innerHTML = end + (suffix ? '<sup>'+suffix+'</sup>' : ''); return; }
+    var t0 = null, dur = 1600;
+    function step(t){ if(!t0) t0 = t; var p = Math.min((t - t0)/dur, 1); var v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.innerHTML = v + (suffix ? '<sup>'+suffix+'</sup>' : ''); if(p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function activate(tab, focus){
+    tabs.forEach(function(t){
+      var sel = t === tab; t.setAttribute('aria-selected', sel); t.tabIndex = sel ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !sel;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ activate(t); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i+1)%tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i-1+tabs.length)%tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length-1];
+      if (n){ e.preventDefault(); activate(n, true); }
+    });
+  });
+
+  /* Open / closed status + today row */
+  var sched = {0:[[13.5,16.5]],1:[],2:[[13.5,16],[20.5,23.5]],3:[[13.5,16],[20.5,23.5]],4:[[13.5,16],[20.5,23.5]],5:[[13.5,16.5],[20.5,24]],6:[[13.5,16.5],[20.5,24]]};
+  var names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function fmt(h){ var hh = Math.floor(h) % 24, mm = Math.round((h % 1) * 60); return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm; }
+  function status(){
+    var now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+    var dot = document.getElementById('statusDot'), txt = document.getElementById('statusText');
+    var today = sched[d], open = null;
+    today.forEach(function(r){ if (h >= r[0] && h < r[1]) open = r; });
+    if (open){ dot.className = 'dot open'; txt.textContent = 'Abierto ahora · cocina hasta las ' + fmt(open[1]); return; }
+    var next = null;
+    today.forEach(function(r){ if (!next && h < r[0]) next = r; });
+    if (next){ dot.className = 'dot closed'; txt.textContent = 'Cerrado ahora · abrimos hoy a las ' + fmt(next[0]); return; }
+    for (var i = 1; i <= 7; i++){ var dd = (d + i) % 7; if (sched[dd].length){ dot.className = 'dot closed';
+      txt.textContent = 'Cerrado ahora · abrimos ' + (i === 1 ? 'mañana' : 'el ' + names[dd]) + ' a las ' + fmt(sched[dd][0][0]); return; } }
+  }
+  status(); setInterval(status, 60000);
+  var todayRow = document.querySelector('#hours li[data-d="' + new Date().getDay() + '"]');
+  if (todayRow) todayRow.classList.add('today');
+
+  /* Reservation form */
+  var form = document.getElementById('resForm'), fecha = document.getElementById('fecha');
+  function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  var tmr = new Date(); tmr.setDate(tmr.getDate() + 1); if (tmr.getDay() === 1) tmr.setDate(tmr.getDate() + 1);
+  fecha.min = iso(new Date()); fecha.value = iso(tmr);
+  var pax = 2, out = document.getElementById('pax');
+  function setPax(v){ pax = Math.max(1, Math.min(10, v)); out.textContent = pax; }
+  document.getElementById('paxMinus').addEventListener('click', function(){ setPax(pax - 1); });
+  document.getElementById('paxPlus').addEventListener('click', function(){ setPax(pax + 1); });
+  var err = document.getElementById('err'), success = document.getElementById('success');
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent = '';
+    var hora = form.querySelector('input[name="hora"]:checked');
+    var nombre = document.getElementById('nombre'), tel = document.getElementById('tel'), priv = document.getElementById('priv');
+    if (!fecha.value){ err.textContent = 'Elige una fecha para tu reserva.'; fecha.focus(); return; }
+    var dt = new Date(fecha.value + 'T12:00:00');
+    if (dt.getDay() === 1){ err.textContent = 'Los lunes descansamos. Prueba con otro día.'; fecha.focus(); return; }
+    if (!hora){ err.textContent = 'Selecciona una hora.'; return; }
+    if (dt.getDay() === 0 && +hora.value.slice(0,2) >= 20){ err.textContent = 'Los domingos solo abrimos a mediodía.'; return; }
+    if (nombre.value.trim().length < 2){ err.textContent = 'Indícanos tu nombre.'; nombre.focus(); return; }
+    if (tel.value.replace(/\D/g,'').length < 9){ err.textContent = 'Necesitamos un teléfono válido para confirmarte.'; tel.focus(); return; }
+    if (!priv.checked){ err.textContent = 'Debes aceptar la política de privacidad.'; priv.focus(); return; }
+    var nice = dt.toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'short'});
+    document.getElementById('tkDate').textContent = nice;
+    document.getElementById('tkTime').textContent = hora.value;
+    document.getElementById('tkPax').textContent = pax + (pax === 1 ? ' persona' : ' personas');
+    document.getElementById('successText').textContent = 'Gracias, ' + nombre.value.trim().split(' ')[0] + '. Te enviaremos la confirmación al ' + tel.value.trim() + ' en menos de dos horas.';
+    form.style.display = 'none'; success.classList.add('show'); success.focus();
+  });
+  document.getElementById('again').addEventListener('click', function(){
+    form.reset(); fecha.value = iso(tmr); setPax(2); success.classList.remove('show'); form.style.display = ''; fecha.focus();
+  });
+
+  /* Ember particles */
+  var cv = document.getElementById('embers'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2), parts = [], running = true;
+  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+  function spawn(init){
+    return { x: Math.random() * W * (Math.random() < .6 ? 1 : .55) + (Math.random() < .5 ? 0 : W*.2), y: init ? Math.random() * H : H + 10,
+      r: Math.random() * 1.6 + .5, vy: -(Math.random() * .9 + .35), vx: (Math.random() - .5) * .3,
+      life: 0, max: Math.random() * 420 + 240, ph: Math.random() * 6.28, hue: Math.random() * 28 + 14 };
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      if (!reduce){ p.life++; p.ph += .03; p.x += p.vx + Math.sin(p.ph) * .35; p.y += p.vy; }
+      var t = reduce ? .5 : p.life / p.max, a = Math.max(0, (t < .1 ? t * 10 : 1 - t)) * (.65 + .35 * Math.sin(p.ph * 3));
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, 'hsla(' + p.hue + ',100%,72%,' + a + ')'); g.addColorStop(.35, 'hsla(' + p.hue + ',100%,58%,' + a*.5 + ')'); g.addColorStop(1, 'hsla(' + p.hue + ',100%,50%,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
+      if (!reduce && (p.life > p.max || p.y < -20)) parts[i] = spawn(false);
+    }
+  }
+  function loop(){ if (running) draw(); if (!reduce) requestAnimationFrame(loop); }
+  size(); var count = W < 700 ? 45 : 90; for (var k = 0; k < count; k++) parts.push(spawn(true));
+  window.addEventListener('resize', size);
+  if ('IntersectionObserver' in window){ new IntersectionObserver(function(es){ running = es[0].isIntersecting; }).observe(cv); }
+  if (reduce) draw(); else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

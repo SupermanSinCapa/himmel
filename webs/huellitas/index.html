@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huellitas — Clínica veterinaria y peluquería con corazón</title>
+<meta name="description" content="Huellitas, clínica veterinaria y peluquería. Urgencias 24 h, vacunas, cirugía, peluquería canina y felina y hotel para mascotas. Pide cita online en un minuto.">
+<meta name="theme-color" content="#FFD8BE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23FFD8BE'/%3E%3Cg fill='%232B2D42'%3E%3Cellipse cx='20' cy='26' rx='8' ry='7'/%3E%3Ccircle cx='10' cy='17' r='3.6'/%3E%3Ccircle cx='16' cy='11' r='3.6'/%3E%3Ccircle cx='24' cy='11' r='3.6'/%3E%3Ccircle cx='30' cy='17' r='3.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="8"/><circle cx="8.5" cy="16.5" r="4.2"/><circle cx="15.5" cy="9" r="4.2"/><circle cx="24.5" cy="9" r="4.2"/><circle cx="31.5" cy="16.5" r="4.2"/></symbol>
+  <symbol id="dog" viewBox="0 0 120 120">
+    <ellipse cx="24" cy="54" rx="15" ry="30" transform="rotate(18 24 54)" fill="#9A6440"/>
+    <ellipse cx="96" cy="54" rx="15" ry="30" transform="rotate(-18 96 54)" fill="#9A6440"/>
+    <ellipse cx="60" cy="60" rx="40" ry="38" fill="#E8B48A"/>
+    <ellipse cx="60" cy="78" rx="24" ry="18" fill="#FFF1E6"/>
+    <circle cx="45" cy="55" r="5" fill="#2B2D42"/><circle cx="75" cy="55" r="5" fill="#2B2D42"/>
+    <circle cx="46.5" cy="53.5" r="1.6" fill="#fff"/><circle cx="76.5" cy="53.5" r="1.6" fill="#fff"/>
+    <ellipse cx="60" cy="70" rx="8" ry="5.5" fill="#2B2D42"/>
+    <path d="M60 75 v5 m0 0 q-6 5 -11 1 m11 -1 q6 5 11 1" fill="none" stroke="#2B2D42" stroke-width="2" stroke-linecap="round"/>
+    <path d="M55 83 q5 9 10 0 z" fill="#FF8FA3"/>
+    <ellipse cx="36" cy="68" rx="5" ry="3" fill="#FF8FA3" opacity=".5"/><ellipse cx="84" cy="68" rx="5" ry="3" fill="#FF8FA3" opacity=".5"/>
+  </symbol>
+  <symbol id="cat" viewBox="0 0 120 120">
+    <path d="M24 56 L26 14 L54 36 Z" fill="#4A4E69"/><path d="M96 56 L94 14 L66 36 Z" fill="#4A4E69"/>
+    <path d="M31 46 L32 25 L46 36 Z" fill="#FFB3C1"/><path d="M89 46 L88 25 L74 36 Z" fill="#FFB3C1"/>
+    <ellipse cx="60" cy="64" rx="40" ry="35" fill="#4A4E69"/>
+    <ellipse cx="60" cy="80" rx="20" ry="14" fill="#fff"/>
+    <path d="M60 30 v12 M50 32 l2 9 M70 32 l-2 9" stroke="#3A3D55" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="45" cy="60" rx="7" ry="8" fill="#F7D774"/><ellipse cx="75" cy="60" rx="7" ry="8" fill="#F7D774"/>
+    <ellipse cx="45" cy="60" rx="2.4" ry="6" fill="#2B2D42"/><ellipse cx="75" cy="60" rx="2.4" ry="6" fill="#2B2D42"/>
+    <path d="M56 73 h8 l-4 4 z" fill="#FF8FA3"/>
+    <path d="M60 77 q-4 5 -8 2 M60 77 q4 5 8 2" fill="none" stroke="#2B2D42" stroke-width="1.8" stroke-linecap="round"/>
+    <g stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85"><path d="M38 76 h-20 M38 80 l-18 4 M82 76 h20 M82 80 l18 4"/></g>
+  </symbol>
+  <symbol id="wave-a" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C 180 90 360 90 540 60 S 900 0 1080 30 S 1340 80 1440 55 V90 H0 Z"/></symbol>
+  <symbol id="wave-b" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 30 C 200 0 380 10 560 45 S 960 95 1160 60 S 1380 20 1440 30 V90 H0 Z"/></symbol>
+</svg>
+
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Huellitas, inicio">
+    <span class="logo__mark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#paw"/></svg></span>
+    <span>Huellitas</span>
+  </a>
+  <nav class="nav__links" id="menu" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#planes">Planes</a>
+    <a class="nav__sos" href="tel:+34600000000"><span class="pulse" aria-hidden="true"></span>Urgencias 24 h</a>
+    <a class="btn btn--navy" href="#cita">Pedir cita</a>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <p class="pill"><svg aria-hidden="true"><use href="#paw"/></svg> Clínica veterinaria y peluquería</p>
+      <h1 id="hero-title">Cuidamos de quien <span class="hl">te cuida</span> a cuatro patas</h1>
+      <p class="hero__sub">Veterinarios que se toman su tiempo, una peluquería sin estrés y urgencias de verdad, las 24 horas. Todo en el mismo sitio, con mucho mimo y sin letra pequeña.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--navy btn--lg" href="#cita">Pedir cita online</a>
+        <a class="btn btn--soft btn--lg" href="#calculadora">¿Qué edad tiene en humano?</a>
+      </div>
+      <ul class="hero__proof">
+        <li><strong>4,9</strong><span class="stars" aria-hidden="true">★★★★★</span><small>1.240 reseñas</small></li>
+        <li><strong>+8.000</strong><small>peludos atendidos</small></li>
+        <li><strong>15 min</strong><small>espera media</small></li>
+      </ul>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <svg class="hero__svg" viewBox="0 0 520 500">
+        <path class="hero__blob" d="M262 30 C 360 20 470 80 490 190 C 510 300 450 420 330 460 C 210 500 80 450 40 340 C 0 230 60 120 140 70 C 180 45 220 34 262 30 Z" fill="#C9B6F2"/>
+        <circle cx="430" cy="90" r="34" fill="#B8E6D1"/>
+        <circle cx="70" cy="420" r="22" fill="#FFD8BE"/>
+        <!-- dog -->
+        <g class="dog-g">
+          <path d="M268 390 q60 -10 70 -70" fill="none" stroke="#C98F62" stroke-width="18" stroke-linecap="round" class="tail"/>
+          <ellipse cx="200" cy="380" rx="92" ry="96" fill="#E8B48A"/>
+          <ellipse cx="196" cy="368" rx="48" ry="66" fill="#FFF1E6"/>
+          <rect x="150" y="392" width="38" height="90" rx="19" fill="#E8B48A"/>
+          <rect x="212" y="392" width="38" height="90" rx="19" fill="#E8B48A"/>
+          <ellipse cx="169" cy="476" rx="24" ry="13" fill="#FFF1E6"/>
+          <ellipse cx="231" cy="476" rx="24" ry="13" fill="#FFF1E6"/>
+          <g class="dog-head">
+            <ellipse cx="118" cy="210" rx="30" ry="64" transform="rotate(18 118 210)" fill="#9A6440"/>
+            <ellipse cx="282" cy="210" rx="30" ry="64" transform="rotate(-18 282 210)" fill="#9A6440"/>
+            <ellipse cx="200" cy="222" rx="88" ry="82" fill="#E8B48A"/>
+            <ellipse cx="200" cy="262" rx="52" ry="38" fill="#FFF1E6"/>
+            <g class="blink"><circle cx="168" cy="210" r="10" fill="#2B2D42"/><circle cx="232" cy="210" r="10" fill="#2B2D42"/></g>
+            <circle cx="171" cy="207" r="3.4" fill="#fff"/><circle cx="235" cy="207" r="3.4" fill="#fff"/>
+            <ellipse cx="200" cy="244" rx="17" ry="11" fill="#2B2D42"/>
+            <path d="M200 255 v10 m0 0 q-12 11 -23 2 m23 -2 q12 11 23 2" fill="none" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M190 270 q10 22 20 0 z" fill="#FF8FA3"/>
+            <ellipse cx="146" cy="248" rx="11" ry="6" fill="#FF8FA3" opacity=".45"/><ellipse cx="254" cy="248" rx="11" ry="6" fill="#FF8FA3" opacity=".45"/>
+          </g>
+          <rect x="140" y="292" width="120" height="18" rx="9" fill="#6CC5A0"/>
+          <circle cx="200" cy="320" r="12" fill="#F7D774" stroke="#E2B93B" stroke-width="3"/>
+        </g>
+        <!-- cat -->
+        <g class="cat-g">
+          <path d="M440 470 q50 -10 40 -70 q-6 -30 -30 -24" fill="none" stroke="#4A4E69" stroke-width="16" stroke-linecap="round" class="cat-tail"/>
+          <ellipse cx="385" cy="410" rx="62" ry="74" fill="#4A4E69"/>
+          <ellipse cx="385" cy="410" rx="30" ry="50" fill="#fff"/>
+          <ellipse cx="360" cy="478" rx="20" ry="11" fill="#fff"/><ellipse cx="410" cy="478" rx="20" ry="11" fill="#fff"/>
+          <g class="cat-head">
+            <path d="M330 318 L334 250 L376 286 Z" fill="#4A4E69"/><path d="M440 318 L436 250 L394 286 Z" fill="#4A4E69"/>
+            <path d="M340 300 L342 268 L362 286 Z" fill="#FFB3C1"/><path d="M430 300 L428 268 L408 286 Z" fill="#FFB3C1"/>
+            <ellipse cx="385" cy="322" rx="62" ry="54" fill="#4A4E69"/>
+            <ellipse cx="385" cy="346" rx="28" ry="20" fill="#fff"/>
+            <ellipse cx="362" cy="316" rx="10" ry="12" fill="#F7D774"/><ellipse cx="408" cy="316" rx="10" ry="12" fill="#F7D774"/>
+            <ellipse cx="362" cy="316" rx="3.5" ry="9" fill="#2B2D42"/><ellipse cx="408" cy="316" rx="3.5" ry="9" fill="#2B2D42"/>
+            <path d="M379 336 h12 l-6 6 z" fill="#FF8FA3"/>
+            <path d="M385 342 q-6 7 -12 3 M385 342 q6 7 12 3" fill="none" stroke="#2B2D42" stroke-width="2.6" stroke-linecap="round"/>
+            <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M352 342 h-32 M352 348 l-28 7 M418 342 h32 M418 348 l28 7"/></g>
+          </g>
+        </g>
+        <!-- floating -->
+        <g class="float f1" fill="#2B2D42" opacity=".85"><use href="#paw" x="60" y="110" width="40" height="40"/></g>
+        <g class="float f2" fill="#6CC5A0"><use href="#paw" x="440" y="190" width="34" height="34"/></g>
+        <path class="float f3" d="M100 300 c -10 -14 -30 -4 -20 12 l 20 18 l 20 -18 c 10 -16 -10 -26 -20 -12 z" fill="#FF8FA3"/>
+      </svg>
+      <div class="badge badge--1"><strong>Cita en 24 h</strong><span>o te llamamos nosotros</span></div>
+      <div class="badge badge--2"><span class="badge__ico"><svg aria-hidden="true"><use href="#paw"/></svg></span><span><strong>Cero estrés</strong><br>manejo amable y sin prisas</span></div>
+    </div>
+  </section>
+
+  <!-- URGENCIAS -->
+  <section class="sos" aria-labelledby="sos-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#2B2D42"><use href="#wave-a"/></svg>
+    <div class="sos__inner">
+      <div class="sos__icon" aria-hidden="true"><span class="pulse pulse--big"></span></div>
+      <div class="sos__text">
+        <h2 id="sos-title">Urgencias 24 horas, los 365 días del año</h2>
+        <p>Llama antes de venir y te esperamos en la puerta con la camilla preparada. Veterinaria de guardia presencial, quirófano y UCI.</p>
+      </div>
+      <a class="btn btn--peach btn--lg" href="tel:+34600000000">Llamar · +34 600 00 00 00</a>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section services" id="servicios" aria-labelledby="services-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#FFF8F2"><use href="#wave-b"/></svg>
+    <div class="head reveal">
+      <p class="kicker">Lo que hacemos</p>
+      <h2 id="services-title">Todo lo que tu peludo necesita, <span class="hl">bajo el mismo techo</span></h2>
+    </div>
+    <div class="services__grid">
+      <article class="svc svc--peach reveal">
+        <span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v12a10 10 0 0 0 20 0V6" /><path d="M24 28v6a8 8 0 0 0 16 0v-4"/><circle cx="40" cy="26" r="4"/><path d="M11 6h6M31 6h6"/></svg></span>
+        <h3>Consulta general</h3>
+        <p>Revisión completa, sin prisas: 30 minutos por cita para escuchar, explorar y explicarte todo con calma.</p>
+        <p class="svc__price">desde 35 €</p>
+      </article>
+      <article class="svc svc--lav reveal">
+        <span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 6l8 8M38 10l-6 6M30 14l4 4L18 34l-6 2 2-6z"/><path d="M12 36l-6 6M22 22l4 4M18 26l4 4"/></svg></span>
+        <h3>Vacunas y desparasitación</h3>
+        <p>Calendario personalizado según su edad y su estilo de vida. Te avisamos con un mensaje cuando toque.</p>
+        <p class="svc__price">desde 28 €</p>
+      </article>
+      <article class="svc svc--mint reveal">
+        <span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="6"/><path d="M24 20v12M18 26h12M18 14v-4h12v4"/></svg></span>
+        <h3>Cirugía</h3>
+        <p>Quirófano equipado, anestesia inhalatoria monitorizada y recuperación en sala climatizada con cámara para que puedas verle.</p>
+        <p class="svc__price">presupuesto cerrado</p>
+      </article>
+      <article class="svc svc--peach reveal">
+        <span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="35" r="6"/><circle cx="35" cy="35" r="6"/><path d="M17 31L36 8M31 31L12 8"/></svg></span>
+        <h3>Peluquería canina y felina</h3>
+        <p>Baños con cosmética suave, cortes de raza y deslanado. Sin jaulas ni secadores ruidosos: a su ritmo.</p>
+        <p class="svc__price">desde 25 €</p>
+      </article>
+      <article class="svc svc--lav reveal">
+        <span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 8l18 14"/><path d="M10 19v21h28V19"/><path d="M19 40V29h10v11"/></svg></span>
+        <h3>Hotel y guardería</h3>
+        <p>Habitaciones amplias, paseos tres veces al día y vigilancia veterinaria. Recibirás fotos cada tarde, prometido.</p>
+        <p class="svc__price">desde 22 € / noche</p>
+      </article>
+      <article class="svc svc--navy reveal">
+        <h3>¿No sabes qué necesita?</h3>
+        <p>Cuéntanos qué le pasa y te orientamos gratis por teléfono antes de pedir cita.</p>
+        <a class="btn btn--peach" href="#cita">Te ayudamos</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="section calc" id="calculadora" aria-labelledby="calc-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#EFE7FC"><use href="#wave-a"/></svg>
+    <div class="calc__wrap">
+      <div class="calc__intro reveal">
+        <p class="kicker">Calculadora divertida</p>
+        <h2 id="calc-title">¿Cuántos años tendría <span class="hl">en humano</span>?</h2>
+        <p>Eso de multiplicar por siete es un mito. Los perros y los gatos maduran muy rápido el primer año, y después cada tamaño envejece a su ritmo. Pruébalo:</p>
+      </div>
+
+      <form class="calc__card reveal" id="calcForm" onsubmit="return false">
+        <fieldset class="seg seg--species">
+          <legend>Tu mascota es un…</legend>
+          <label><input type="radio" name="species" value="dog" checked><span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dog"/></svg>Perro</span></label>
+          <label><input type="radio" name="species" value="cat"><span><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg>Gato</span></label>
+        </fieldset>
+
+        <fieldset class="seg seg--size" id="sizeField">
+          <legend>Tamaño</legend>
+          <label><input type="radio" name="size" value="small"><span>Pequeño<small>&lt; 10 kg</small></span></label>
+          <label><input type="radio" name="size" value="medium" checked><span>Mediano<small>10–25 kg</small></span></label>
+          <label><input type="radio" name="size" value="large"><span>Grande<small>25–45 kg</small></span></label>
+          <label><input type="radio" name="size" value="giant"><span>Gigante<small>&gt; 45 kg</small></span></label>
+        </fieldset>
+
+        <div class="range">
+          <label for="age">Edad real: <strong id="ageOut">4 años</strong></label>
+          <input type="range" id="age" min="0.5" max="20" step="0.5" value="4">
+          <div class="range__ticks" aria-hidden="true"><span>6 meses</span><span>10 años</span><span>20 años</span></div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result__pet" aria-hidden="true"><svg viewBox="0 0 120 120" id="resultPet"><use href="#dog"/></svg></div>
+          <div class="result__body">
+            <p class="result__label">Equivale a unos</p>
+            <p class="result__num"><span id="humanAge">32</span> <small>años humanos</small></p>
+            <p class="result__stage" id="stage">Adulto en plena forma</p>
+            <p class="result__tip" id="tip">Revisión anual, vacunas al día y mucho ejercicio. Es su mejor momento.</p>
+          </div>
+        </div>
+        <div class="lifebar" aria-hidden="true"><span class="lifebar__fill" id="lifeFill"></span><span class="lifebar__dot" id="lifeDot"></span></div>
+        <p class="calc__note">Cálculo orientativo basado en tablas veterinarias de envejecimiento. Cada animal es único: en consulta te lo afinamos.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="section team" id="equipo" aria-labelledby="team-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#FFF8F2"><use href="#wave-b"/></svg>
+    <div class="head reveal">
+      <p class="kicker">El equipo</p>
+      <h2 id="team-title">Manos expertas, <span class="hl">corazón de dueña</span></h2>
+      <p class="head__lead">Todas tenemos mascotas en casa. Sabemos lo que se siente al otro lado de la camilla.</p>
+    </div>
+    <div class="team__grid">
+      <article class="member reveal">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="60" fill="#FFD8BE"/>
+          <path d="M34 50 q-2 40 6 52 h40 q8 -12 6 -52 q-2 -28 -26 -28 q-24 0 -26 28z" fill="#5B3A29"/>
+          <path d="M18 120 q2 -34 42 -36 q40 2 42 36z" fill="#6CC5A0"/>
+          <rect x="52" y="72" width="16" height="16" rx="6" fill="#F2C3A0"/>
+          <ellipse cx="60" cy="58" rx="19" ry="22" fill="#F2C3A0"/>
+          <path d="M41 54 q4 -22 22 -20 q12 2 16 16 q-14 -2 -24 -10 q-4 8 -14 14z" fill="#5B3A29"/>
+          <circle cx="53" cy="60" r="2.2" fill="#2B2D42"/><circle cx="67" cy="60" r="2.2" fill="#2B2D42"/>
+          <path d="M54 68 q6 5 12 0" fill="none" stroke="#2B2D42" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 96 q-4 10 4 14 M74 96 q4 10 -4 14" fill="none" stroke="#2B2D42" stroke-width="2"/><circle cx="60" cy="112" r="4" fill="#2B2D42"/>
+        </svg>
+        <h3>Dra. Lucía Ferrer</h3>
+        <p class="member__role">Directora · Medicina interna</p>
+        <p class="member__fun">Vive con Tofu, un galgo rescatado que duerme 20 horas al día.</p>
+      </article>
+      <article class="member reveal">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="60" fill="#C9B6F2"/>
+          <path d="M18 120 q2 -34 42 -36 q40 2 42 36z" fill="#2B2D42"/>
+          <rect x="52" y="72" width="16" height="16" rx="6" fill="#C98E6B"/>
+          <ellipse cx="60" cy="58" rx="19" ry="22" fill="#C98E6B"/>
+          <path d="M40 54 q0 -26 20 -26 q20 0 20 26 q-4 -12 -20 -14 q-16 2 -20 14z" fill="#2B2D42"/>
+          <path d="M45 70 q15 18 30 0 q-2 14 -15 15 q-13 -1 -15 -15z" fill="#2B2D42"/>
+          <circle cx="53" cy="59" r="2.2" fill="#2B2D42"/><circle cx="67" cy="59" r="2.2" fill="#2B2D42"/>
+          <path d="M55 70 q5 3 10 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M48 92 v18 M72 92 v18" stroke="#B8E6D1" stroke-width="3"/>
+        </svg>
+        <h3>Dr. Andrés Molina</h3>
+        <p class="member__role">Cirugía y traumatología</p>
+        <p class="member__fun">Más de 2.000 operaciones y un gato, Pistacho, que le ignora.</p>
+      </article>
+      <article class="member reveal">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="60" fill="#B8E6D1"/>
+          <path d="M18 120 q2 -34 42 -36 q40 2 42 36z" fill="#FF8FA3"/>
+          <rect x="52" y="72" width="16" height="16" rx="6" fill="#8D5B3E"/>
+          <ellipse cx="60" cy="58" rx="19" ry="22" fill="#8D5B3E"/>
+          <g fill="#1F1A1C"><circle cx="44" cy="44" r="9"/><circle cx="54" cy="34" r="10"/><circle cx="67" cy="34" r="10"/><circle cx="77" cy="44" r="9"/><circle cx="40" cy="56" r="7"/><circle cx="80" cy="56" r="7"/></g>
+          <circle cx="53" cy="60" r="2.2" fill="#1F1A1C"/><circle cx="67" cy="60" r="2.2" fill="#1F1A1C"/>
+          <path d="M53 68 q7 6 14 0" fill="none" stroke="#1F1A1C" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 100 l8 -6 l8 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Noelia Ruiz</h3>
+        <p class="member__role">Peluquera canina y felina</p>
+        <p class="member__fun">Campeona de paciencia: deja a un caniche gigante como recién salido de pasarela.</p>
+      </article>
+      <article class="member reveal">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="60" fill="#FFE3B8"/>
+          <path d="M18 120 q2 -34 42 -36 q40 2 42 36z" fill="#C9B6F2"/>
+          <rect x="52" y="72" width="16" height="16" rx="6" fill="#F5CFB0"/>
+          <ellipse cx="60" cy="58" rx="19" ry="22" fill="#F5CFB0"/>
+          <path d="M41 52 q2 -22 19 -22 q17 0 19 22 q-8 -9 -19 -9 q-11 0 -19 9z" fill="#C7772F"/>
+          <circle cx="60" cy="26" r="9" fill="#C7772F"/>
+          <circle cx="53" cy="60" r="2.2" fill="#2B2D42"/><circle cx="67" cy="60" r="2.2" fill="#2B2D42"/>
+          <circle cx="52" cy="60" r="7" fill="none" stroke="#2B2D42" stroke-width="1.6"/><circle cx="68" cy="60" r="7" fill="none" stroke="#2B2D42" stroke-width="1.6"/><path d="M59 60 h2" stroke="#2B2D42" stroke-width="1.6"/>
+          <path d="M54 70 q6 5 12 0" fill="none" stroke="#2B2D42" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Marta Ortega</h3>
+        <p class="member__role">Auxiliar · Responsable del hotel</p>
+        <p class="member__fun">Se sabe el nombre, el pienso y la manía de cada huésped.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section class="section plans" id="planes" aria-labelledby="plans-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#E6F6EE"><use href="#wave-a"/></svg>
+    <div class="head reveal">
+      <p class="kicker">Planes de salud</p>
+      <h2 id="plans-title">Prevenir es quererle <span class="hl">(y ahorrar)</span></h2>
+      <div class="billing" role="group" aria-label="Periodo de pago">
+        <button class="is-active" data-billing="m" aria-pressed="true">Mensual</button>
+        <button data-billing="y" aria-pressed="false">Anual <em>-15 %</em></button>
+      </div>
+    </div>
+    <div class="plans__grid">
+      <article class="plan reveal">
+        <h3>Básico</h3>
+        <p class="plan__for">Para cachorros y adultos sanos</p>
+        <p class="plan__price"><strong data-m="12,90" data-y="10,97">12,90</strong> €<span>/mes</span></p>
+        <p class="plan__bill" data-m="Sin permanencia" data-y="131,58 € facturados al año">Sin permanencia</p>
+        <ul>
+          <li>Consultas ilimitadas</li>
+          <li>Vacunas anuales incluidas</li>
+          <li>Desparasitación interna 4 veces al año</li>
+          <li>10 % de descuento en peluquería</li>
+        </ul>
+        <a class="btn btn--outline" href="#cita">Elegir Básico</a>
+      </article>
+      <article class="plan plan--pop reveal">
+        <span class="plan__tag">El favorito</span>
+        <h3>Completo</h3>
+        <p class="plan__for">Todo lo que necesita en un año</p>
+        <p class="plan__price"><strong data-m="22,90" data-y="19,47">22,90</strong> €<span>/mes</span></p>
+        <p class="plan__bill" data-m="Sin permanencia" data-y="233,58 € facturados al año">Sin permanencia</p>
+        <ul>
+          <li>Todo lo del plan Básico</li>
+          <li>Analítica completa anual</li>
+          <li>Limpieza dental con ultrasonidos</li>
+          <li>2 baños de peluquería al año</li>
+          <li>20 % de descuento en cirugía</li>
+        </ul>
+        <a class="btn btn--navy" href="#cita">Elegir Completo</a>
+      </article>
+      <article class="plan reveal">
+        <h3>Senior</h3>
+        <p class="plan__for">Para mayores de 7 años</p>
+        <p class="plan__price"><strong data-m="34,90" data-y="29,67">34,90</strong> €<span>/mes</span></p>
+        <p class="plan__bill" data-m="Sin permanencia" data-y="356,00 € facturados al año">Sin permanencia</p>
+        <ul>
+          <li>Chequeo semestral con ecografía</li>
+          <li>2 analíticas al año</li>
+          <li>Control del dolor articular</li>
+          <li>Consulta de urgencias sin coste</li>
+          <li>25 % de descuento en cirugía</li>
+        </ul>
+        <a class="btn btn--outline" href="#cita">Elegir Senior</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section reviews" aria-labelledby="reviews-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#FFE9DA"><use href="#wave-b"/></svg>
+    <div class="head reveal">
+      <p class="kicker">Familias Huellitas</p>
+      <h2 id="reviews-title">Lo dicen ellos <span class="hl">(y sus colas)</span></h2>
+    </div>
+    <div class="slider reveal" id="slider" aria-roledescription="carrusel" aria-label="Opiniones de clientes">
+      <div class="slider__viewport">
+        <ul class="slider__track">
+          <li class="slide" aria-roledescription="opinión" aria-label="1 de 5">
+            <blockquote>«Coco llegó con una otitis horrible un domingo por la noche y nos atendieron en diez minutos. Nos explicaron todo con dibujos. Ya no vamos a otro sitio.»</blockquote>
+            <p class="slide__who"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dog"/></svg><span><strong>Marta y Coco</strong> · bichón maltés, 6 años</span></p>
+          </li>
+          <li class="slide" aria-roledescription="opinión" aria-label="2 de 5">
+            <blockquote>«Luna odia salir de casa, pero aquí la sacan del transportín con una paciencia infinita. Es la primera vez que vuelve de una vacuna sin esconderse.»</blockquote>
+            <p class="slide__who"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg><span><strong>Javier y Luna</strong> · gata europea, 3 años</span></p>
+          </li>
+          <li class="slide" aria-roledescription="opinión" aria-label="3 de 5">
+            <blockquote>«Operaron a Bruno de los ligamentos y nos mandaban vídeos de cómo despertaba. Presupuesto cerrado y ni un euro más. Ahora corre como un cachorro.»</blockquote>
+            <p class="slide__who"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dog"/></svg><span><strong>Elena y Bruno</strong> · labrador, 8 años</span></p>
+          </li>
+          <li class="slide" aria-roledescription="opinión" aria-label="4 de 5">
+            <blockquote>«Noelia es una artista. Mi caniche sale de la peluquería más contento que yo de la mía, y encima huele bien durante días.»</blockquote>
+            <p class="slide__who"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dog"/></svg><span><strong>Rosa y Lord</strong> · caniche gigante, 4 años</span></p>
+          </li>
+          <li class="slide" aria-roledescription="opinión" aria-label="5 de 5">
+            <blockquote>«Dejamos a Misi en el hotel durante las vacaciones y cada tarde nos llegaba una foto suya tomando el sol. Volvió más mimosa que nunca.»</blockquote>
+            <p class="slide__who"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#cat"/></svg><span><strong>Pablo y Misi</strong> · gata persa, 11 años</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="slider__ctrl">
+        <button class="slider__btn" data-dir="-1" aria-label="Opinión anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="slider__dots" role="group" aria-label="Elegir opinión"></div>
+        <button class="slider__btn" data-dir="1" aria-label="Opinión siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITA -->
+  <section class="section booking" id="cita" aria-labelledby="cita-title">
+    <svg class="wave wave--top" aria-hidden="true" style="color:#FFF8F2"><use href="#wave-a"/></svg>
+    <div class="booking__wrap">
+      <div class="booking__info reveal">
+        <p class="kicker">Pide cita</p>
+        <h2 id="cita-title">Reserva en un minuto, <span class="hl">sin llamadas</span></h2>
+        <p>Rellena el formulario y te confirmamos la hora por mensaje o correo en menos de dos horas (en horario de clínica).</p>
+        <dl class="hours">
+          <div><dt>Lunes a viernes</dt><dd>9:00 — 20:30</dd></div>
+          <div><dt>Sábados</dt><dd>10:00 — 14:00</dd></div>
+          <div><dt>Urgencias</dt><dd>24 h · 365 días</dd></div>
+        </dl>
+        <p class="booking__addr">Calle de los Almendros, 14 · 28000 Madrid<br>Parking gratuito para clientes en la puerta</p>
+      </div>
+
+      <form class="form reveal" id="citaForm" novalidate>
+        <div class="form__grid">
+          <div class="f"><label for="c-name">Tu nombre</label><input id="c-name" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="c-phone">Teléfono</label><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +]{9,15}"></div>
+          <div class="f"><label for="c-email">Correo electrónico</label><input id="c-email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="c-pet">Nombre de tu mascota</label><input id="c-pet" type="text" required></div>
+          <div class="f"><label for="c-species">Especie</label>
+            <select id="c-species" required><option value="">Elige una opción</option><option>Perro</option><option>Gato</option><option>Conejo</option><option>Hurón</option><option>Otro exótico</option></select></div>
+          <div class="f"><label for="c-service">Servicio</label>
+            <select id="c-service" required><option value="">Elige una opción</option><option>Consulta general</option><option>Vacunas y desparasitación</option><option>Valoración quirúrgica</option><option>Peluquería</option><option>Hotel y guardería</option></select></div>
+          <div class="f"><label for="c-date">Día preferido</label><input id="c-date" type="date" required></div>
+          <fieldset class="f chips"><legend>Franja</legend>
+            <label><input type="radio" name="slot" value="mañana" checked><span>Mañana</span></label>
+            <label><input type="radio" name="slot" value="tarde"><span>Tarde</span></label>
+          </fieldset>
+          <div class="f f--full"><label for="c-msg">¿Qué le pasa o qué necesitas? <small>(opcional)</small></label><textarea id="c-msg" rows="3" placeholder="Por ejemplo: se rasca mucho las orejas desde hace una semana"></textarea></div>
+          <label class="check f--full"><input type="checkbox" id="c-ok" required> He leído y acepto la política de privacidad.</label>
+        </div>
+        <button class="btn btn--navy btn--lg btn--block" type="submit">Solicitar cita</button>
+        <p class="form__err" role="alert"></p>
+      </form>
+      <div class="success" id="citaOk" hidden tabindex="-1">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#dog"/></svg>
+        <h3>¡Cita solicitada!</h3>
+        <p id="okText">Te escribimos en menos de dos horas para confirmarte la hora.</p>
+        <button class="btn btn--outline" id="okAgain">Pedir otra cita</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="wave wave--top" aria-hidden="true" style="color:#2B2D42"><use href="#wave-b"/></svg>
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <a class="logo logo--light" href="#top"><span class="logo__mark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#paw"/></svg></span><span>Huellitas</span></a>
+      <p>Clínica veterinaria y peluquería. Cuidamos de tu familia peluda desde 2009.</p>
+    </div>
+    <div>
+      <p class="footer__title">Visítanos</p>
+      <p>Calle de los Almendros, 14<br>28000 Madrid</p>
+    </div>
+    <div>
+      <p class="footer__title">Contacto</p>
+      <p><a href="tel:+34910000000">+34 910 00 00 00</a><br><a href="mailto:hola@huellitas.es">hola@huellitas.es</a><br>Urgencias: <a href="tel:+34600000000">+34 600 00 00 00</a></p>
+    </div>
+    <div>
+      <p class="footer__title">Síguenos</p>
+      <p class="footer__social"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>© 2027 Huellitas · Marca ficticia · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a></p>
+    <p class="credit">Concepto web diseñado por <a href="../../">Himmel</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

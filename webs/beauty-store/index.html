@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beauty Store — Mobile App Prototype</title>
+<meta name="description" content="Beauty Store mobile app: interactive prototype of the cart, popular, checkout, search, favorites and voucher screens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ce5152'/%3E%3Cpath d='M32 50s-15-9-19-18c-3-7 1-15 9-15 4.5 0 7.5 2.5 10 6 2.5-3.5 5.5-6 10-6 8 0 12 8 9 15-4 9-19 18-19 18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#ce5152;--coral-d:#b8403f;--green:#45664b;--sage:#5d775c;--blush:#eddbdb;--s:1}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Poppins",system-ui,sans-serif;color:#1d1d1d;background:#fff;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+img{display:block;max-width:100%}
+
+/* demo notice */
+.demo-bar{background:#17171a;color:#c9c9cc;font-size:12px;line-height:1.4;padding:7px 16px;text-align:center}
+.demo-bar a{color:#fff;font-weight:600;text-decoration:none;margin-left:8px;white-space:nowrap}
+.demo-bar a:hover{text-decoration:underline}
+
+/* page */
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:34px 32px 26px;max-width:2400px;margin:0 auto}
+.intro small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9b9b9b;font-weight:500}
+.intro h1{margin:6px 0 0;font-weight:400;font-size:clamp(26px,2.4vw,38px);color:var(--coral);line-height:1.1}
+.intro p{margin:8px 0 0;font-size:14px;color:#6f6f6f;max-width:560px;line-height:1.6}
+.reset{font-size:13px;font-weight:500;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:9px 18px;transition:background .2s,color .2s}
+.reset:hover{background:var(--green);color:#fff}
+.chips{display:none;gap:8px;overflow-x:auto;padding:0 12px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:#f5eeee;color:#6b4d4d;transition:background .2s,color .2s}
+.chips button.on{background:var(--coral);color:#fff}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 18px;padding:0 32px 50px;max-width:2400px;margin:0 auto}
+.gallery[data-cols="3"],.gallery[data-cols="2"]{gap:40px 28px}
+.slot{display:flex;flex-direction:column;align-items:center}
+.device{position:relative;width:calc(375px * var(--s));height:calc(812px * var(--s));border-radius:calc(46px * var(--s));overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e2e2e2,0 18px 44px rgba(120,70,70,.13);isolation:isolate}
+.caption{margin-top:14px;font-size:13px;color:#8b8b8b;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+.caption b{font-weight:500;color:#555}
+.caption button{font-size:12px;color:var(--coral);opacity:0;transition:opacity .2s}
+.slot:hover .caption button,.caption button:focus{opacity:1}
+.gallery[data-cols="1"]{padding:0 12px 34px}
+.gallery[data-cols="1"] .slot:not(.primary){display:none}
+.gallery[data-cols="1"] .caption{display:none}
+.credit{text-align:center;font-size:12px;color:#999;padding:16px;border-top:1px solid #f1eaea}
+.credit a{color:#444}
+
+/* ---------- app (375 x 812 units) ---------- */
+.screen{position:absolute;left:0;top:0;width:375px;height:812px;transform:scale(var(--s));transform-origin:0 0;background:#fff;overflow:hidden;font-family:"Poppins",sans-serif;color:#000;user-select:none;-webkit-tap-highlight-color:transparent}
+.notch{position:absolute;left:83px;top:-1px;width:209px;height:31px;border:1.5px solid #d9d9d9;border-top:0;border-radius:0 0 22px 22px;background:#fff;z-index:30}
+.notch::before{content:"";position:absolute;left:64px;top:13px;width:56px;height:5px;border-radius:3px;background:#dedede}
+.notch::after{content:"";position:absolute;left:132px;top:10px;width:11px;height:11px;border-radius:50%;background:#dedede}
+.status{position:absolute;left:0;right:0;top:0;height:44px;z-index:29;display:flex;justify-content:space-between;align-items:center;padding:4px 24px 0 34px;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.status .ic{display:flex;gap:5px;align-items:center}
+.hdr{position:absolute;top:45px;left:0;right:0;height:50px;z-index:20;display:flex;align-items:center;justify-content:center}
+.hdr h2{margin:0;font-weight:400;font-size:24px;color:var(--coral);letter-spacing:.005em}
+.back{position:absolute;left:28px;top:5px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.back:hover{background:#f6f0f0}
+.avatar{position:absolute;right:25px;top:0;width:50px;height:50px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #eee}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.body{position:absolute;top:100px;left:0;right:0;bottom:104px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:0 35px 30px}
+.body::-webkit-scrollbar{display:none}
+.body.cta{bottom:200px;padding-bottom:10px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:104px;background:#fff;z-index:22;box-shadow:0 -1px 0 #f2f2f2,0 -6px 18px rgba(0,0,0,.05);display:flex;justify-content:space-around;padding:30px 22px 0}
+.tab{position:relative;width:52px;height:46px;display:grid;place-items:center;color:#bdbdbd;transition:color .2s,transform .15s}
+.tab:hover{color:#9d9d9d}
+.tab:active{transform:scale(.92)}
+.tab.on{color:var(--green)}
+.badge{position:absolute;right:2px;top:-2px;min-width:19px;height:19px;border-radius:10px;background:var(--coral);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px;border:2px solid #fff;box-sizing:content-box;transform:translate(4px,-2px)}
+.badge.bump{animation:bump .4s ease}
+@keyframes bump{50%{transform:translate(4px,-2px) scale(1.35)}}
+.home-ind{position:absolute;left:120px;bottom:12px;width:135px;height:5px;border-radius:3px;background:#000;z-index:23}
+.fab{position:absolute;left:250px;top:657px;width:70px;height:70px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;z-index:24;box-shadow:0 8px 18px rgba(206,81,82,.35);transition:transform .2s,background .2s}
+.fab:hover{background:var(--coral-d);transform:scale(1.05)}
+.btn{position:absolute;left:35px;top:628px;width:305px;height:50px;border-radius:25px;background:var(--coral);color:#fff;font-size:22px;font-weight:700;letter-spacing:.005em;z-index:21;transition:background .2s,transform .15s;box-shadow:0 6px 14px rgba(206,81,82,.18)}
+.btn:hover{background:var(--coral-d)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:#e3c3c3;box-shadow:none;cursor:default}
+
+/* lists */
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:13px;padding-bottom:3px;border-bottom:1.2px solid #a8a8a8;font-size:24px;line-height:1.3}
+.sum span:first-child{color:var(--sage)}
+.sum span:last-child{color:var(--coral)}
+.sum.muted span:last-child{color:#a8a8a8}
+.items{list-style:none;margin:0;padding:0}
+.item{position:relative;display:flex;gap:15px;height:80px;margin-top:25px;cursor:pointer}
+.items.first .item:first-child{margin-top:29px}
+.tw{position:relative;flex:none;width:120px;height:80px}
+.thumb{position:relative;flex:none;width:120px;height:80px;border-radius:20px;overflow:hidden;background:var(--blush)}
+.thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.thumb.svg{display:grid;place-items:center}
+.thumb.svg svg{height:72px;width:auto}
+.thumb.jar img{object-fit:contain;transform:scale(1.1)}
+.new{position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;letter-spacing:-.02em;z-index:2}
+.trash{position:absolute;left:40px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;z-index:2;transition:transform .2s,background .2s}
+.trash:hover{transform:scale(1.08);background:var(--coral-d)}
+.info{min-width:0;flex:1;display:flex;flex-direction:column}
+.pname{font-size:24px;font-weight:300;color:var(--sage);line-height:1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psub{font-size:13px;margin-top:9px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;line-height:1}
+.prow .pr{color:var(--coral)}
+.star{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
+.qty{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:72px;height:20px;border-radius:10px;background:var(--coral);color:#fff;font-size:13px;font-weight:600;padding:0 3px}
+.qty button{width:20px;height:20px;line-height:20px;font-weight:700;border-radius:50%}
+.qty button:hover{background:rgba(255,255,255,.2)}
+.add-another{display:grid;place-items:center;width:100%;height:80px;margin-top:26px;border-radius:32px;border:1.6px dashed var(--coral);color:var(--coral);font-size:22px;font-weight:600;transition:background .2s}
+.add-another:hover{background:#fbf3f3}
+.empty{text-align:center;margin-top:70px;color:#8a8a8a;font-size:14px}
+.empty b{display:block;font-size:22px;font-weight:300;color:var(--sage);margin-bottom:6px}
+
+/* popular */
+.seg{display:flex;justify-content:center;gap:12px;margin-top:15px}
+.seg button{height:30px;padding:0 11px;border-radius:15px;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.seg button.on{background:var(--coral);color:#fff}
+.carousel{display:flex;gap:35px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -35px 0;padding:0 35px 0;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.card{position:relative;flex:none;width:210px;height:290px;scroll-snap-align:start;scroll-margin-left:35px;cursor:pointer;text-align:center}
+.card .blob{position:absolute;left:0;top:35px;width:210px;height:255px;color:var(--blush);transition:transform .35s}
+.card:hover .blob{transform:scale(1.03) rotate(-1deg)}
+.card .pic{position:relative;height:122px;display:flex;align-items:flex-end;justify-content:center}
+.card .pic img{width:234px;max-width:none;margin-left:20px}
+.card .pic svg{height:128px;width:auto}
+.card h3{position:relative;margin:30px 0 0;font-weight:300;font-size:24px;color:var(--sage);line-height:1.1}
+.card .csub{position:relative;font-size:13px;margin-top:9px}
+.card .crate{position:relative;font-size:13px;margin-top:20px}
+.card .cprice{position:relative;font-size:28px;font-weight:300;color:var(--coral);line-height:1.1;margin-top:2px}
+.list-pop{margin-top:3px}
+
+/* checkout */
+.voucher-in{position:relative;margin-top:15px;height:50px;border-radius:25px;border:1px solid #bdbdbd;display:flex;align-items:center;padding:0 52px 0 26px}
+.voucher-in input{flex:1;min-width:0;border:0;outline:0;font:italic 300 15px "Poppins",sans-serif;color:#333;background:none}
+.voucher-in input::placeholder{color:#a9a9a9}
+.round-go{position:absolute;right:6px;top:5px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;transition:transform .2s,background .2s}
+.round-go:hover{transform:scale(1.06);background:#36553c}
+.lines{list-style:none;margin:18px 0 0;padding:0}
+.line{display:flex;justify-content:space-between;align-items:flex-start;height:78px}
+.line .pname{margin-top:0;font-size:24px}
+.line .psub{margin-top:6px}
+.line .r{text-align:right;flex:none;margin-left:10px;font-size:13px;padding-top:9px}
+.line .r b{display:block;margin-top:13px;color:var(--coral);font-weight:600}
+.tot{border-top:1.2px solid #a8a8a8;border-bottom:1.2px solid #a8a8a8;padding:14px 0 10px;font-size:13px}
+.tot div{display:flex;justify-content:space-between;line-height:25px}
+.tot .disc{color:var(--green)}
+.grand{text-align:center;font-size:32px;color:var(--coral);margin-top:22px;line-height:1}
+.applied{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--green);background:#eef3ee;border-radius:12px;padding:6px 12px}
+.applied button{font-size:12px;color:#8a8a8a;text-decoration:underline}
+
+/* search */
+.search-in{position:relative;margin-top:15px;height:50px;border-radius:25px;border:1px solid #c9c9c9;display:flex;align-items:center;padding:0 52px 0 28px}
+.search-in input{flex:1;min-width:0;border:0;outline:0;font:400 15px "Poppins",sans-serif;color:#111;background:none}
+.res-title{margin:28px 0 0;font-size:22px;font-weight:400;color:#4f6d55;line-height:1}
+.res-title+.items .item:first-child{margin-top:22px}
+
+/* favorites */
+.favs{list-style:none;margin:0;padding:13px 0 0}
+.fav{position:relative;height:145px;border-radius:32px;overflow:hidden;margin-bottom:22px;cursor:pointer;background:#e9e5e3;transition:transform .3s,opacity .3s,height .35s,margin .35s}
+.fav:hover{transform:translateY(-2px)}
+.fav img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fav::after{content:"";position:absolute;inset:0;background:var(--ov,none)}
+.fav .t{position:absolute;right:20px;top:12px;left:20px;text-align:right;z-index:2}
+.fav h3{margin:0;font-size:26px;font-weight:300;line-height:1.15;white-space:nowrap}
+.fav .fs{font-size:13px;line-height:1.55;margin-top:6px;margin-left:auto;max-width:132px}
+.fav .fp{position:absolute;right:20px;bottom:12px;font-size:26px;font-weight:500;z-index:2}
+.fav.light{color:#fff}
+.fav.light .t,.fav.light .fp{text-shadow:0 1px 6px rgba(80,40,20,.35)}
+.heart{position:absolute;left:15px;bottom:13px;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;z-index:3;transition:transform .2s}
+.heart:hover{transform:scale(1.1)}
+.fav.out{opacity:0;transform:translateX(40px)}
+.fav.gone{height:0;margin-bottom:0}
+.fav .jarbg{position:absolute;left:-14px;top:18px;width:200px}
+
+/* voucher */
+.vlist{list-style:none;margin:0;padding:15px 0 0}
+.vcard{position:relative;height:125px;border-radius:30px;background:var(--blush);margin-bottom:25px;padding:14px 22px 0;text-align:right;transition:opacity .3s,transform .3s,box-shadow .3s}
+.vcard.on{box-shadow:0 0 0 2px var(--green)}
+.vcard h3{margin:0;font-size:28px;font-weight:300;line-height:1.1}
+.vcard .code{font-size:13px;margin-top:6px}
+.vcard .off{font-size:26px;font-weight:300;color:var(--coral);margin-top:6px;line-height:1.1}
+.vcard .acts{position:absolute;left:15px;bottom:15px;display:flex;gap:10px}
+.vcard .acts button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .2s}
+.vcard .acts button:hover{transform:scale(1.08)}
+.vcard .use{background:var(--green)}
+.vcard .del{background:var(--coral)}
+.vcard .tag{position:absolute;left:22px;top:16px;font-size:11px;font-weight:600;color:var(--green);text-align:left}
+
+/* product */
+.pd-hero{position:relative;height:250px;margin-top:6px;display:flex;align-items:center;justify-content:center}
+.pd-hero .blob{position:absolute;left:28px;top:30px;width:250px;height:210px;color:var(--blush)}
+.pd-hero img,.pd-hero svg,.pd-hero .ph{position:relative}
+.pd-hero img.jar{width:270px;max-width:none}
+.pd-hero .ph{width:250px;height:170px;border-radius:32px;overflow:hidden;box-shadow:0 10px 26px rgba(120,70,70,.15)}
+.pd-hero .ph img{width:100%;height:100%;object-fit:cover}
+.pd-hero svg.prod{height:200px;width:auto}
+.pd-fav{position:absolute;right:0;top:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--coral);box-shadow:0 4px 12px rgba(0,0,0,.1);z-index:2;transition:transform .2s,background .2s,color .2s}
+.pd-fav.on{background:var(--coral);color:#fff}
+.pd-fav:hover{transform:scale(1.08)}
+.pd-name{margin:10px 0 0;font-size:30px;font-weight:300;color:var(--sage);line-height:1.1}
+.pd-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.pd-row .psub{margin:0;font-size:14px}
+.pd-price{font-size:30px;color:var(--coral);font-weight:300}
+.pd-desc{font-size:13px;line-height:1.65;color:#6f6f6f;margin:12px 0 0}
+.pd-qty{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:13px}
+.pd-qty .qty{margin:0;width:90px;height:28px;border-radius:14px;font-size:15px}
+.pd-qty .qty button{width:26px;height:26px;line-height:26px}
+
+/* done */
+.done{text-align:center;padding-top:70px}
+.done .ok{width:96px;height:96px;border-radius:50%;margin:0 auto;background:#eef3ee;color:var(--green);display:grid;place-items:center;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.done h3{margin:26px 0 0;font-size:30px;font-weight:300;color:var(--coral)}
+.done p{margin:10px 0 0;font-size:14px;line-height:1.6;color:#6f6f6f}
+.done small{display:block;margin-top:18px;font-size:11.5px;color:#a3a3a3}
+
+/* in-phone overlays */
+.ptoast{position:absolute;left:50%;top:590px;transform:translate(-50%,10px);z-index:40;background:rgba(30,30,30,.88);color:#fff;font-size:13px;padding:9px 16px;border-radius:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ptoast.show{opacity:1;transform:translate(-50%,0)}
+.layer{position:absolute;inset:0;z-index:50;display:none}
+.layer.open{display:block}
+.layer .dim{position:absolute;inset:0;background:rgba(20,10,10,.45);animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.bsheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:26px 35px 46px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(100%)}}
+.bsheet h3{margin:0;font-size:22px;font-weight:400;color:var(--coral)}
+.bsheet p{margin:6px 0 16px;font-size:13px;color:#777}
+.bsheet .voucher-in{margin-top:0}
+.bsheet .btn{position:static;width:100%;margin-top:18px}
+.scan{position:absolute;inset:0;background:#1c1616;color:#fff;animation:fade .25s}
+.scan .vf{position:absolute;left:52px;top:200px;width:271px;height:271px}
+.scan .vf i{position:absolute;width:44px;height:44px;border:4px solid #fff}
+.scan .vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.scan .vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
+.scan .vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 18px}
+.scan .vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 18px 0}
+.scan .beam{position:absolute;left:16px;right:16px;top:16px;height:2px;background:linear-gradient(90deg,transparent,#ff8d8e,transparent);box-shadow:0 0 12px #ff8d8e;animation:beam 1.6s ease-in-out infinite alternate}
+@keyframes beam{to{top:251px}}
+.scan .vf img{position:absolute;left:18px;top:70px;width:234px;opacity:.85;filter:grayscale(.2)}
+.scan h3{position:absolute;left:0;right:0;top:120px;text-align:center;margin:0;font-weight:400;font-size:20px}
+.scan p{position:absolute;left:30px;right:30px;top:500px;text-align:center;margin:0;font-size:13px;color:#d9cfcf;line-height:1.6}
+.scan .x{position:absolute;right:24px;top:52px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;font-size:22px}
+.scan .found{position:absolute;left:35px;right:35px;top:560px;background:#fff;color:#000;border-radius:24px;padding:12px 14px;display:flex;gap:12px;align-items:center;animation:up .35s ease}
+.scan .found .tw,.scan .found .thumb{width:84px;height:56px;border-radius:14px}
+.scan .found>div{min-width:0;flex:1}
+.scan .found b{display:block;font-weight:400;font-size:17px;color:var(--sage);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan .found span{font-size:12px;color:#777;white-space:nowrap}
+.scan .found button{margin-left:auto;background:var(--coral);color:#fff;font-size:13px;font-weight:600;border-radius:16px;padding:7px 14px}
+.fadein{animation:fade .25s ease}
+
+@media (max-width:719px){
+  .intro{padding:22px 16px 16px}
+  .intro p{font-size:13px}
+  .chips{display:flex}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo de porfolio · Recreación del diseño realizado por Himmel. No es el sitio oficial de Beauty Store.<a href="../../">← Volver a Himmel</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gTube" x1="0" x2="1"><stop offset="0" stop-color="#d6d6d6"/><stop offset=".32" stop-color="#ffffff"/><stop offset=".7" stop-color="#f2f2f2"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
+    <linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#b07c4c"/><stop offset=".38" stop-color="#e4c69f"/><stop offset=".72" stop-color="#d1a979"/><stop offset="1" stop-color="#a26e3f"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#e9a9a7"/><stop offset=".3" stop-color="#f8dcda"/><stop offset=".65" stop-color="#f1c3c1"/><stop offset="1" stop-color="#d99694"/></linearGradient>
+    <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#9b7442"/><stop offset=".4" stop-color="#e8cf9e"/><stop offset=".7" stop-color="#c9a066"/><stop offset="1" stop-color="#8d6534"/></linearGradient>
+    <radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="intro">
+  <div>
+    <small>Mobile app · UI design</small>
+    <h1>Beauty Store</h1>
+    <p>Interactive prototype — every screen is live. Tap products, change quantities, apply a voucher, search or save favorites; the cart is shared between all the phones.</p>
+  </div>
+  <button class="reset" type="button" id="reset">↺ Reset demo</button>
+</header>
+<div class="chips" id="chips" role="tablist" aria-label="Screens"></div>
+<main class="gallery" id="gallery" data-cols="6"></main>
+<div class="credit">Diseño: <a href="../../">Himmel</a></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- icons ---------- */
+var I={
+  back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4l-8 8 8 8"/></svg>',
+  home:'<svg width="34" height="30" viewBox="0 0 34 30" fill="currentColor"><path d="M17 1.5L1 14.2l2.1 2.6L5.5 15v13.5h9V20h5v8.5h9V15l2.4 1.8 2.1-2.6-5.5-4.3V3.5h-4v3.2z"/></svg>',
+  search:'<svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.4 15.4L21.5 21.5"/></svg>',
+  heart:'<svg width="31" height="28" viewBox="0 0 24 22" fill="currentColor"><path d="M12 21.3S2.3 15.4.6 9.3C-.6 4.9 2 .7 6.4.7c2.5 0 4.3 1.4 5.6 3.3C13.3 2.1 15.1.7 17.6.7 22 .7 24.6 4.9 23.4 9.3 21.7 15.4 12 21.3 12 21.3z"/></svg>',
+  list:'<svg width="32" height="28" viewBox="0 0 32 28" fill="currentColor"><path d="M1.5 4.5l2.2-2.2 2.1 2.1 4.4-4.4 2.2 2.2-6.6 6.6zM1.5 14.5l2.2-2.2 2.1 2.1 4.4-4.4 2.2 2.2-6.6 6.6z"/><rect x="15" y="2.5" width="17" height="4" rx="1.5"/><rect x="15" y="12.5" width="17" height="4" rx="1.5"/><rect x="15" y="22" width="17" height="4" rx="1.5"/><circle cx="6" cy="24" r="3"/></svg>',
+  cart:'<svg width="34" height="30" viewBox="0 0 34 30" fill="currentColor"><path d="M0 2.2C0 1 1 0 2.2 0h3.1c1.3 0 2.4.9 2.7 2.2l.3 1.6h23.2c1.5 0 2.6 1.4 2.2 2.9l-2.6 9.6c-.3 1-1.2 1.7-2.2 1.7H11.2l.5 2.6h17.5a2.2 2.2 0 1 1 0 4.4H9.9c-1 0-1.9-.7-2.2-1.7L3.9 4.4H2.2C1 4.4 0 3.4 0 2.2z"/><circle cx="12" cy="27" r="3"/><circle cx="27" cy="27" r="3"/></svg>',
+  camera:'<svg width="30" height="27" viewBox="0 0 30 27" fill="currentColor"><path d="M10.6 1.3C11 .5 11.8 0 12.7 0h4.6c.9 0 1.7.5 2.1 1.3L20.6 4H26c2.2 0 4 1.8 4 4v15c0 2.2-1.8 4-4 4H4c-2.2 0-4-1.8-4-4V8c0-2.2 1.8-4 4-4h5.4zM15 22a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm0-3.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8z"/></svg>',
+  trash:'<svg width="17" height="20" viewBox="0 0 17 20" fill="currentColor"><path d="M5.3.6C5.5.2 5.9 0 6.3 0h4.4c.4 0 .8.2 1 .6L12.1 1.5H16a1 1 0 1 1 0 2H1a1 1 0 0 1 0-2h3.9zM1.8 5h13.4l-.8 13.3c-.1 1-.9 1.7-1.9 1.7H4.5c-1 0-1.8-.7-1.9-1.7zM5.2 7.5v9.5h1.5V7.5zm2.6 0v9.5h1.5V7.5zm2.5 0v9.5h1.5V7.5z"/></svg>',
+  arrow:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>',
+  ticket:'<svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor"><path d="M2 0h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm1 4v2h14V4zm0 5v2h6V9zm9 0v2h5V9z"/></svg>',
+  gift:'<svg width="20" height="19" viewBox="0 0 20 19" fill="currentColor"><path d="M6.2 0C4.6 0 3.4 1.2 3.4 2.7c0 .5.1.9.3 1.3H1.5C.7 4 0 4.7 0 5.5v2c0 .6.4 1 1 1h18c.6 0 1-.4 1-1v-2C20 4.7 19.3 4 18.5 4h-2.2c.2-.4.3-.8.3-1.3C16.6 1.2 15.4 0 13.8 0 12.2 0 10.9 1.2 10 2.5 9.1 1.2 7.8 0 6.2 0zm0 2c.9 0 1.8 1 2.5 2H6.2a1 1 0 0 1 0-2zm7.6 0a1 1 0 0 1 0 2h-2.5c.7-1 1.6-2 2.5-2zM1.5 10h7.5v9H3c-.8 0-1.5-.7-1.5-1.5zm9.5 0h7.5v7.5c0 .8-.7 1.5-1.5 1.5h-6z"/></svg>',
+  star:'<svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l3.2 6.8 7.3.9-5.4 5 1.4 7.3L12 17.8l-6.5 3.7 1.4-7.3-5.4-5 7.3-.9z"/></svg>',
+  check:'<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 7"/></svg>',
+  heartO:'<svg width="20" height="18" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20.3S2.8 14.8 1.5 9.3C.5 5.3 2.9 1.7 6.6 1.7c2.4 0 4.1 1.4 5.4 3.3 1.3-1.9 3-3.3 5.4-3.3 3.7 0 6.1 3.6 5.1 7.6C21.2 14.8 12 20.3 12 20.3z"/></svg>',
+  heartS:'<svg width="20" height="18" viewBox="0 0 24 22" fill="currentColor"><path d="M12 21.3S2.3 15.4.6 9.3C-.6 4.9 2 .7 6.4.7c2.5 0 4.3 1.4 5.6 3.3C13.3 2.1 15.1.7 17.6.7 22 .7 24.6 4.9 23.4 9.3 21.7 15.4 12 21.3 12 21.3z"/></svg>',
+  blob:'<svg class="blob" viewBox="0 0 210 255" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M24 9C62-6 134 2 176 20c30 13 34 52 31 94-3 44-4 85-26 112-21 26-66 32-105 26C38 246 6 226 2 180-2 136 4 107 3 72 2 42-3 20 24 9z"/></svg>',
+  blob2:'<svg class="blob" viewBox="0 0 250 210" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M30 12C80-4 170 0 215 18c30 12 37 48 33 86-4 40-6 70-34 90-26 18-80 18-122 14C50 204 10 190 3 150-3 112 2 92 5 64 8 38 8 19 30 12z"/></svg>'
+};
+var TUBE='<svg class="prod" viewBox="0 0 100 172" aria-hidden="true"><ellipse cx="50" cy="166" rx="40" ry="5" fill="url(#gShadow)"/><path d="M14 6h72l-5 101c-.3 5-4 8-9 8H28c-5 0-8.7-3-9-8z" fill="url(#gTube)" stroke="#d3d3d3" stroke-width=".8"/><rect x="13" y="3" width="74" height="9" rx="1.5" fill="#efefef" stroke="#d8d8d8" stroke-width=".8"/><path d="M17 5.5v4M22 5.5v4M27 5.5v4M32 5.5v4M37 5.5v4M42 5.5v4M47 5.5v4M52 5.5v4M57 5.5v4M62 5.5v4M67 5.5v4M72 5.5v4M77 5.5v4M82 5.5v4" stroke="#dadada" stroke-width=".8"/><rect x="30" y="115" width="40" height="50" rx="3" fill="url(#gWood)"/><path d="M35 117c1 14-1 30 1 46M44 117c-1 16 1 32-1 46M55 117c1 14 0 30 1 46M63 117c-1 15 1 31 0 46" stroke="#9c6b3d" stroke-opacity=".25" stroke-width=".8" fill="none"/><path d="M50 37.5l-3.2-3.4a2 2 0 0 1 3.2-2.3 2 2 0 0 1 3.2 2.3z" fill="none" stroke="#ce5152" stroke-width="1.3"/><path d="M33 34.5h8M59 34.5h8" stroke="#bbb" stroke-width=".7"/><text x="50" y="55" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="15" fill="#232323">Ladies</text><path d="M36 62h28M40 66.5h20" stroke="#9a9a9a" stroke-width=".9"/></svg>';
+var SERUM='<svg class="prod" viewBox="0 0 100 172" aria-hidden="true"><ellipse cx="50" cy="166" rx="38" ry="5" fill="url(#gShadow)"/><rect x="40" y="3" width="20" height="30" rx="10" fill="#3a2f2f"/><rect x="42.5" y="6" width="3" height="22" rx="1.5" fill="#fff" opacity=".18"/><rect x="33" y="31" width="34" height="21" rx="3" fill="url(#gGold)"/><path d="M37 34v15M45 34v15M55 34v15M63 34v15" stroke="#7b5a2c" stroke-opacity=".25" stroke-width=".8"/><rect x="19" y="50" width="62" height="114" rx="16" fill="url(#gGlass)" stroke="#d79a98" stroke-width=".8"/><rect x="26" y="58" width="5" height="96" rx="2.5" fill="#fff" opacity=".45"/><rect x="29" y="88" width="42" height="52" rx="4" fill="#fffafa"/><path d="M50 101l-3-3.2a1.9 1.9 0 0 1 3-2.2 1.9 1.9 0 0 1 3 2.2z" fill="none" stroke="#ce5152" stroke-width="1.2"/><text x="50" y="117" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="12" fill="#232323">Ladies</text><text x="50" y="128" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="5.4" letter-spacing="1.2" fill="#8a7070">ROSE SERUM</text><path d="M38 133h24" stroke="#c9b1b1" stroke-width=".7"/></svg>';
+
+/* ---------- data ---------- */
+var P={
+  'ladies-cream':{name:'Ladies Cream',sub:'Everyday Cream',rate:4.5,price:9.99,jar:1,desc:'A rich daily moisturiser with shea butter and rose water that keeps skin soft and hydrated from morning to night.',tags:'cream moisturizer face'},
+  'balm':{name:'Balm',sub:'Restoration Balm',rate:4.3,price:12.99,svg:TUBE,desc:'A nourishing balm that repairs dry, stressed skin overnight. Light texture, fast absorption, gentle on sensitive skin.',tags:'balm repair lips hands'},
+  'serum':{name:'Rose Serum',sub:'Hydrating Serum',rate:4.7,price:16.99,svg:SERUM,desc:'Concentrated rose and hyaluronic serum for an instant glow. Apply 3–4 drops before your cream.',tags:'serum glow rose'},
+  'palette':{name:'Glow Palette',sub:'Eyeshadow Set',rate:4.5,price:14.99,img:'img/p-palette.jpg',isNew:1,desc:'Twelve warm, blendable shades — from soft nudes to terracotta — in matte and shimmer finishes.',tags:'every day care makeup eyes palette'},
+  'brushes':{name:'Brush Kit',sub:'Everyday Makeup',rate:4.5,price:6.99,img:'img/p-brushes.jpg',isNew:1,desc:'Soft vegan bristles for foundation, powder, contour and eyes, with a travel pouch included.',tags:'every day care makeup tools brushes'},
+  'vegan':{name:'Vegan Set',sub:'Everyday Cream',rate:4.5,price:8.99,img:'img/p-vegan.jpg',isNew:1,desc:'A cruelty-free routine set: cleanser, toner and a light everyday cream made with plant oils.',tags:'every day care vegan skincare cream'},
+  'colors':{name:'Color Kit',sub:'Essentials Set',rate:4.6,price:14.99,img:'img/p-colors.jpg',isNew:1,desc:'Powder, blush, lipstick and brushes — the essentials for a complete look in one kit.',tags:'every day care makeup kit lipstick'},
+  'camilli':{name:'Camilli Beauty Kit',sub:'Full Combo Beauty Kit (7 elements)',rate:4.8,price:18.99,img:'img/f-camilli.jpg',light:1,desc:'Seven travel-size essentials by Camilli, from cleanser to finishing oil, in a gift-ready box.',tags:'kit gift skincare'},
+  'venus':{name:'Venus HD',sub:'Deep Cleansing Foam (70 fl.)',rate:4.4,price:9.99,img:'img/f-venus.jpg',desc:'A gentle foaming cleanser for sensitive and oily skin that removes makeup without drying.',tags:'cleanser foam face'},
+  'lotus':{name:'Night Lotus',sub:'Restoration Balm (35 fl.)',rate:4.6,price:5.99,img:'img/f-lotus.jpg',desc:'An overnight balm with lotus extract that restores the skin barrier while you sleep.',tags:'every day care night balm cream'}
+};
+var CAROUSEL=['ladies-cream','balm','serum'];
+var SELECTION=['palette','brushes','vegan'];
+var ALL=['palette','brushes','vegan','colors','lotus','venus','camilli','ladies-cream','balm','serum'];
+var SEARCH_ORDER=['palette','brushes','vegan','colors','lotus','venus','camilli','ladies-cream','balm','serum'];
+var TITLES={cart:'Cart',popular:'Popular',checkout:'Checkout',search:'Search',favorites:'Favorites',voucher:'Voucher',product:'Details',done:'Thank you'};
+var TABS=[['popular','home','Home'],['search','search','Search'],['favorites','heart','Favorites'],['voucher','list','Vouchers'],['cart','cart','Cart']];
+var START=['cart','popular','checkout','search','favorites','voucher'];
+var DELIVERY=15;
+
+function initial(){return{
+  cart:[{id:'palette',q:1},{id:'brushes',q:1},{id:'vegan',q:2}],
+  favs:['ladies-cream','camilli','venus','lotus'],
+  vouchers:[{n:'Voucher 1',code:'DX-324786',label:'-50%',pct:50},{n:'Voucher 2',code:'DX-518203',label:'-15%',pct:15},{n:'Voucher 3',code:'DX-770914',label:'Extra item*',gift:1}],
+  applied:null,order:1024,nextV:4};}
+var st=initial();
+
+var $=function(s,r){return (r||document).querySelector(s);};
+var money=function(n){return '$'+n.toFixed(2);};
+function count(){return st.cart.length;}
+function subtotal(){return st.cart.reduce(function(a,c){return a+P[c.id].price*c.q;},0);}
+function voucher(code){return st.vouchers.filter(function(v){return v.code.toLowerCase()===String(code||'').trim().toLowerCase();})[0];}
+function discount(){var v=voucher(st.applied);return v&&v.pct?Math.round(subtotal()*v.pct)/100:0;}
+function stars(p){return p.rate+' '+I.star;}
+
+function thumb(id,extra){var p=P[id];extra=extra||'';
+  var inner=p.img?'<div class="thumb"><img src="'+p.img+'" alt=""></div>':p.jar?'<div class="thumb jar"><img src="img/jar.png" alt=""></div>':'<div class="thumb svg">'+p.svg+'</div>';
+  return '<div class="tw">'+inner+extra+'</div>';}
+function row(id,opt){opt=opt||{};var p=P[id];
+  return '<li class="item" data-go="product" data-id="'+id+'">'+thumb(id,(opt.isNew&&p.isNew?'<span class="new">NEW</span>':'')+(opt.trash?'<button class="trash" data-act="remove" data-id="'+id+'" aria-label="Remove '+p.name+'">'+I.trash+'</button>':''))+
+  '<div class="info"><div class="pname">'+p.name+'</div><div class="psub">'+p.sub+'</div><div class="prow"><span>'+stars(p)+'</span><span class="pr">'+money(p.price)+'</span>'+
+  (opt.q?'<span class="qty" data-act="noop"><button data-act="dec" data-id="'+id+'" aria-label="Less">-</button><span>'+opt.q+'</span><button data-act="inc" data-id="'+id+'" aria-label="More">+</button></span>':'')+'</div></div></li>';}
+
+/* ---------- screens ---------- */
+var R={
+  cart:function(ph){
+    if(!st.cart.length)return '<div class="body cta"><div class="sum"><span>0 items</span><span>$0.00</span></div><div class="empty"><b>Your cart is empty</b>Find something you love in Popular.</div><button class="add-another" data-go="popular">Add an item</button></div><button class="btn" disabled>Checkout</button>';
+    return '<div class="body cta"><div class="sum"><span>'+count()+' item'+(count()>1?'s':'')+'</span><span>'+money(subtotal())+'</span></div><ul class="items first">'+
+      st.cart.map(function(c){return row(c.id,{trash:1,q:c.q});}).join('')+'</ul><button class="add-another" data-go="popular">Add another item</button></div>'+
+      '<button class="btn" data-go="checkout">Checkout</button>';},
+  popular:function(ph){var list=ph.seg==='all'?ALL:SELECTION;
+    return '<div class="body"><div class="seg"><button class="'+(ph.seg!=='all'?'on':'')+'" data-act="seg" data-v="sel">Selection</button><button class="'+(ph.seg==='all'?'on':'')+'" data-act="seg" data-v="all">All</button></div>'+
+      '<div class="carousel">'+CAROUSEL.map(function(id){var p=P[id];return '<div class="card" data-go="product" data-id="'+id+'">'+I.blob+
+        '<div class="pic">'+(p.jar?'<img src="img/jar.png" alt="">':p.svg)+'</div><h3>'+p.name+'</h3><div class="csub">'+p.sub+'</div><div class="crate">'+stars(p)+'</div><div class="cprice">'+money(p.price)+'</div></div>';}).join('')+'</div>'+
+      '<ul class="items list-pop">'+list.map(function(id){return row(id,{isNew:1});}).join('')+'</ul></div><button class="fab" data-act="scan" aria-label="Search with the camera">'+I.camera+'</button>';},
+  checkout:function(ph){
+    if(!st.cart.length)return '<div class="body cta"><div class="sum muted"><span>0 items</span><span>$0.00</span></div><div class="empty"><b>Nothing to check out</b>Your cart is empty.</div><button class="add-another" data-go="popular">Go shopping</button></div><button class="btn" disabled>Proceed</button>';
+    var v=voucher(st.applied),d=discount(),total=subtotal()-d+DELIVERY;
+    return '<div class="body cta"><div class="sum muted"><span>'+count()+' item'+(count()>1?'s':'')+'</span><span>'+money(subtotal())+'</span></div>'+
+      '<form class="voucher-in" data-form="voucher"><input name="code" placeholder="Add voucher" aria-label="Voucher code" autocomplete="off" value="'+(v?v.code:'')+'"><button class="round-go" aria-label="Apply voucher">'+I.ticket+'</button></form>'+
+      (v?'<div class="applied"><span>'+v.n+' applied · '+v.label+'</span><button type="button" data-act="unapply">Remove</button></div>':'')+
+      '<ul class="lines">'+st.cart.map(function(c){var p=P[c.id];return '<li class="line" data-go="product" data-id="'+c.id+'"><div style="min-width:0"><div class="pname">'+p.name+'</div><div class="psub">'+p.sub+'</div></div><div class="r">'+money(p.price)+' x '+c.q+'<b>'+money(p.price*c.q)+'</b></div></li>';}).join('')+'</ul>'+
+      '<div class="tot"><div><span>TOTAL Discount</span><span class="'+(d?'disc':'')+'">'+(d?'-'+money(d):'$0.00')+'</span></div>'+(v&&v.gift?'<div><span>Extra item</span><span class="disc">Free gift</span></div>':'')+'<div><span>Delivery</span><span>'+money(DELIVERY)+'</span></div></div>'+
+      '<div class="grand">'+money(total)+'</div></div><button class="btn" data-act="proceed">Proceed</button>';},
+  search:function(ph){
+    return '<div class="body"><form class="search-in" data-form="search"><input name="q" value="'+esc(ph.q)+'" placeholder="Search products" aria-label="Search products" autocomplete="off"><button class="round-go" aria-label="Search">'+I.arrow+'</button></form>'+
+      '<h3 class="res-title">Search results</h3><ul class="items results">'+results(ph.q)+'</ul></div><button class="fab" data-act="scan" aria-label="Search with the camera">'+I.camera+'</button>';},
+  favorites:function(ph){
+    if(!st.favs.length)return '<div class="body"><div class="empty"><b>No favorites yet</b>Tap the heart on any product to save it here.</div><button class="add-another" data-go="popular">Discover products</button></div><button class="fab" data-act="scan" aria-label="Search with the camera">'+I.camera+'</button>';
+    return '<div class="body"><ul class="favs">'+st.favs.map(function(id){var p=P[id];
+      var bg=p.jar?'<img class="jarbg" src="img/jar.png" alt="">':'<img class="ph" src="'+p.img+'" alt="">';
+      var ov=p.jar?'none':(p.light?'linear-gradient(90deg,rgba(0,0,0,0) 28%,rgba(120,72,42,.5) 70%)':'linear-gradient(90deg,rgba(240,236,234,0) 30%,rgba(240,236,234,.78) 62%)');
+      return '<li class="fav'+(p.light?' light':'')+'" data-go="product" data-id="'+id+'" style="--ov:'+ov+';'+(p.jar?'background:var(--blush)':'')+'">'+bg+
+        '<div class="t"><h3>'+p.name.replace('Camilli Beauty Kit','Camilli Beauty Kit')+'</h3><div class="fs">'+p.sub+'</div></div><div class="fp">'+money(p.price)+'</div>'+
+        '<button class="heart" data-act="unfav" data-id="'+id+'" aria-label="Remove from favorites">'+I.heartS+'</button></li>';}).join('')+'</ul></div><button class="fab" data-act="scan" aria-label="Search with the camera">'+I.camera+'</button>';},
+  voucher:function(ph){
+    return '<div class="body cta"><ul class="vlist">'+(st.vouchers.length?st.vouchers.map(function(v){var on=st.applied===v.code;
+      return '<li class="vcard'+(on?' on':'')+'">'+(on?'<span class="tag">✓ Applied</span>':'')+'<h3>'+v.n+'</h3><div class="code">'+v.code+'</div><div class="off">'+v.label+'</div><div class="acts"><button class="use" data-act="use" data-code="'+v.code+'" aria-label="Use '+v.n+'">'+I.gift+'</button><button class="del" data-act="delv" data-code="'+v.code+'" aria-label="Delete '+v.n+'">'+I.trash+'</button></div></li>';}).join(''):'<div class="empty"><b>No vouchers</b>Add a voucher code to save on your order.</div>')+
+      '</ul></div><button class="btn" data-act="addv">Add Voucher</button>';},
+  product:function(ph,par){var id=par.id,p=P[id],fav=st.favs.indexOf(id)>-1,q=ph.pq||1,inCart=st.cart.some(function(c){return c.id===id;});
+    var pic=p.jar?'<img class="jar" src="img/jar.png" alt="">':(p.img?'<div class="ph"><img src="'+p.img+'" alt=""></div>':p.svg);
+    return '<div class="body cta"><div class="pd-hero">'+I.blob2+pic+'<button class="pd-fav'+(fav?' on':'')+'" data-act="fav" data-id="'+id+'" aria-label="'+(fav?'Remove from':'Add to')+' favorites">'+(fav?I.heartS:I.heartO)+'</button></div>'+
+      '<h3 class="pd-name">'+p.name+'</h3><div class="pd-row"><div class="psub">'+p.sub+'</div><div class="pd-price">'+money(p.price)+'</div></div>'+
+      '<div class="prow" style="margin-top:2px">'+stars(p)+' <span style="color:#8a8a8a">· 128 reviews</span></div><p class="pd-desc">'+p.desc+'</p>'+
+      '<div class="pd-qty"><span class="qty" data-act="noop"><button data-act="pdec" aria-label="Less">-</button><span>'+q+'</span><button data-act="pinc" aria-label="More">+</button></span><span>Total <b style="color:var(--coral);font-weight:600">'+money(p.price*q)+'</b></span></div></div>'+
+      '<button class="btn" data-act="add" data-id="'+id+'">'+(inCart?'Add more to cart':'Add to cart')+'</button>';},
+  done:function(ph,par){
+    return '<div class="body"><div class="done"><div class="ok">'+I.check+'</div><h3>Thank you!</h3><p>Your order <b>#BS-'+par.order+'</b> is confirmed<br>and will arrive in 2–3 days.</p><small>Prototype: no payment was taken and nothing was sent.</small></div></div><button class="btn" data-go="popular" data-reset="1">Back to shop</button>';}
+};
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function results(q){var k=String(q||'').toLowerCase().replace(/\s+/g,'');
+  var list=SEARCH_ORDER.filter(function(id){var p=P[id];return !k||(p.name+p.sub+p.tags).toLowerCase().replace(/\s+/g,'').indexOf(k)>-1;});
+  if(!list.length)return '<li class="empty"><b>No results</b>Try “cream”, “kit” or “serum”.</li>';
+  return list.map(function(id){return row(id,{isNew:1});}).join('');}
+
+/* ---------- phones ---------- */
+var phones=[],gallery=$('#gallery');
+function statusBar(){return '<div class="status"><span>9:41</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="5" y="5" width="3" height="6" rx=".8"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8"/><rect x="15" y="0" width="3" height="11" rx=".8"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="#000"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.3A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .7 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.4l1.3-1.3A6.6 6.6 0 0 0 8 3.9a6.6 6.6 0 0 0-4.7 2l1.3 1.3c.9-.9 2.1-1.4 3.4-1.4zM8 11l2-2a2.8 2.8 0 0 0-4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.8" fill="#000"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="#000" opacity=".4"/></svg></span></div>';}
+
+function makePhone(start,i){
+  var slot=document.createElement('section');slot.className='slot'+(start==='popular'?' primary':'');
+  slot.innerHTML='<div class="device"><div class="screen" aria-label="Beauty Store app — '+TITLES[start]+' screen"><div class="notch"></div>'+statusBar()+
+    '<header class="hdr"><button class="back" data-act="back" aria-label="Back">'+I.back+'</button><h2></h2><button class="avatar" data-act="avatar" aria-label="Profile"><img src="img/avatar.jpg" alt=""></button></header>'+
+    '<div class="view"></div><nav class="tabbar">'+TABS.map(function(t){return '<button class="tab" data-tab="'+t[0]+'" aria-label="'+t[2]+'">'+I[t[1]]+(t[0]==='cart'?'<span class="badge"></span>':'')+'</button>';}).join('')+
+    '</nav><div class="home-ind"></div><div class="ptoast" role="status" aria-live="polite"></div><div class="layer"></div></div></div><p class="caption"><b></b><button type="button" data-restart>↺ restart</button></p>';
+  gallery.appendChild(slot);
+  var ph={i:i,start:start,slot:slot,el:$('.screen',slot),stack:[{s:start,p:{}}],seg:'sel',q:'Every Day Care',pq:1};
+  ph.el.addEventListener('click',function(e){onClick(ph,e);});
+  ph.el.addEventListener('submit',function(e){onSubmit(ph,e);});
+  ph.el.addEventListener('input',function(e){if(e.target.name==='q'){ph.q=e.target.value;$('.results',ph.el).innerHTML=results(ph.q);}});
+  $('[data-restart]',slot).addEventListener('click',function(){ph.stack=[{s:start,p:{}}];ph.pq=1;render(ph,true);});
+  phones.push(ph);render(ph,true);ph.ready=true;return ph;}
+
+function cur(ph){return ph.stack[ph.stack.length-1];}
+function render(ph,fresh){
+  var c=cur(ph),view=$('.view',ph.el),body=$('.body',view),car=$('.carousel',view);
+  var keep=!fresh&&body?{y:body.scrollTop,x:car?car.scrollLeft:0}:null;
+  view.innerHTML=R[c.s](ph,c.p);
+  view.classList.remove('fadein');if(fresh&&ph.ready){void view.offsetWidth;view.classList.add('fadein');}
+  if(keep){var b=$('.body',view),k=$('.carousel',view);if(b)b.scrollTop=keep.y;if(k)k.scrollLeft=keep.x;}
+  $('.hdr h2',ph.el).textContent=TITLES[c.s];
+  var tab=c.s==='checkout'?'cart':c.s;
+  ph.el.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-tab')===tab);});
+  var b=$('.badge',ph.el);b.textContent=count();b.style.display=count()?'':'none';
+  $('.caption b',ph.slot).textContent=c.s==='product'?P[c.p.id].name:TITLES[c.s];
+  if(ph.slot.classList.contains('primary'))syncChips(c.s);
+}
+function renderAll(except){phones.forEach(function(ph){render(ph,false);});}
+function go(ph,s,p,reset){ph.pq=1;if(reset)ph.stack=[{s:s,p:p||{}}];else ph.stack.push({s:s,p:p||{}});closeLayer(ph);render(ph,true);}
+function back(ph){if(ph.stack.length>1){ph.stack.pop();ph.pq=1;render(ph,true);}else if(cur(ph).s!=='popular'){go(ph,'popular',{},true);}}
+function toast(ph,msg){var t=$('.ptoast',ph.el);t.textContent=msg;t.classList.add('show');clearTimeout(ph.tt);ph.tt=setTimeout(function(){t.classList.remove('show');},1900);}
+function bump(){phones.forEach(function(ph){var b=$('.badge',ph.el);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');});}
+function closeLayer(ph){var l=$('.layer',ph.el);l.classList.remove('open');l.innerHTML='';clearTimeout(ph.scanT);}
+
+function onClick(ph,e){
+  var t=e.target.closest('[data-act],[data-go],[data-tab]');if(!t||!ph.el.contains(t))return;
+  if(t.hasAttribute('data-tab')){go(ph,t.getAttribute('data-tab'),{},true);return;}
+  var act=t.getAttribute('data-act'),id=t.getAttribute('data-id');
+  if(!act){var g=t.getAttribute('data-go');if(t.hasAttribute('data-reset'))go(ph,g,{},true);else go(ph,g,id?{id:id}:{});return;}
+  e.stopPropagation();
+  switch(act){
+    case 'back':back(ph);break;
+    case 'avatar':toast(ph,'Hi Laura! Profile isn’t part of this prototype');break;
+    case 'seg':ph.seg=t.getAttribute('data-v');render(ph,false);break;
+    case 'inc':case 'dec':st.cart.forEach(function(c){if(c.id===id)c.q=Math.max(1,c.q+(act==='inc'?1:-1));});renderAll();break;
+    case 'remove':st.cart=st.cart.filter(function(c){return c.id!==id;});renderAll();bump();toast(ph,'Removed from cart');break;
+    case 'pinc':ph.pq=Math.min(9,(ph.pq||1)+1);render(ph,false);break;
+    case 'pdec':ph.pq=Math.max(1,(ph.pq||1)-1);render(ph,false);break;
+    case 'add':var q=ph.pq||1,f=st.cart.filter(function(c){return c.id===id;})[0];if(f)f.q+=q;else st.cart.push({id:id,q:q});
+      ph.pq=1;renderAll();bump();toast(ph,'Added to cart ✓');break;
+    case 'fav':var k=st.favs.indexOf(id);if(k>-1)st.favs.splice(k,1);else st.favs.unshift(id);renderAll();toast(ph,k>-1?'Removed from favorites':'Saved to favorites ♥');break;
+    case 'unfav':var li=t.closest('.fav');li.classList.add('out');setTimeout(function(){li.classList.add('gone');},180);
+      setTimeout(function(){st.favs=st.favs.filter(function(x){return x!==id;});renderAll();},420);break;
+    case 'unapply':st.applied=null;renderAll();break;
+    case 'proceed':var order=st.order++;st.cart=[];st.applied=null;renderAll();bump();go(ph,'done',{order:order},true);break;
+    case 'use':st.applied=t.getAttribute('data-code');renderAll();toast(ph,'Voucher applied');setTimeout(function(){go(ph,'checkout',{},true);},450);break;
+    case 'delv':var code=t.getAttribute('data-code'),card=t.closest('.vcard');card.style.opacity=0;card.style.transform='translateX(-30px)';
+      setTimeout(function(){st.vouchers=st.vouchers.filter(function(v){return v.code!==code;});if(st.applied===code)st.applied=null;renderAll();},260);break;
+    case 'addv':openAddVoucher(ph);break;
+    case 'scan':openScan(ph);break;
+    case 'close':closeLayer(ph);break;
+  }
+}
+function onSubmit(ph,e){e.preventDefault();var f=e.target,kind=f.getAttribute('data-form');
+  if(kind==='search'){var inp=f.q;inp.blur();ph.q=inp.value;$('.results',ph.el).innerHTML=results(ph.q);}
+  if(kind==='voucher'){var v=voucher(f.code.value);if(v){st.applied=v.code;renderAll();toast(ph,v.n+' applied');}else{toast(ph,f.code.value.trim()?'Invalid voucher code':'Enter a code, e.g. DX-324786');}}
+  if(kind==='newv'){var c=f.code.value.trim().toUpperCase();if(!/^[A-Z]{2}-?\d{4,}$/.test(c)){toast(ph,'Use a code like DX-123456');return;}
+    if(c.indexOf('-')<0)c=c.slice(0,2)+'-'+c.slice(2);if(voucher(c)){toast(ph,'You already have this voucher');return;}
+    st.vouchers.push({n:'Voucher '+st.nextV++,code:c,label:'-10%',pct:10});closeLayer(ph);renderAll();toast(ph,'Voucher added');}
+}
+function openAddVoucher(ph){var l=$('.layer',ph.el);l.innerHTML='<div class="dim" data-act="close"></div><form class="bsheet" data-form="newv"><h3>Add a voucher</h3><p>Enter the code from your email or gift card (demo: any code like DX-123456).</p><div class="voucher-in"><input name="code" placeholder="Voucher code" aria-label="Voucher code" autocomplete="off"></div><button class="btn" type="submit">Add Voucher</button></form>';
+  l.classList.add('open');setTimeout(function(){var i=$('input',l);if(i)i.focus({preventScroll:true});},60);}
+function openScan(ph){var l=$('.layer',ph.el);
+  l.innerHTML='<div class="scan"><button class="x" data-act="close" aria-label="Close camera">×</button><h3>Scan a product</h3><div class="vf"><i></i><i></i><i></i><i></i><img src="img/jar.png" alt=""><div class="beam"></div></div><p>Point the camera at a product or its barcode.<br>(Simulated in this prototype — no camera access.)</p></div>';
+  l.classList.add('open');
+  ph.scanT=setTimeout(function(){var s=$('.scan',l);if(!s)return;var d=document.createElement('div');d.className='found';
+    d.innerHTML=thumb('ladies-cream')+'<div><b>Ladies Cream</b><span>Match found · '+money(P['ladies-cream'].price)+'</span></div><button data-go="product" data-id="ladies-cream">View</button>';s.appendChild(d);},1700);}
+
+/* ---------- layout ---------- */
+function layout(){
+  var W=document.documentElement.clientWidth,cols=W>=1600?6:W>=1080?3:W>=720?2:1;
+  var gap=cols===6?18:28,pad=cols===1?24:64,avail=Math.min(W-pad,cols===6?2400:cols===3?1320:900);
+  var s=(avail-2-gap*(cols-1))/cols/375;
+  if(cols===1)s=Math.min((W-24)/375,1.2);else s=Math.min(s,1);
+  document.documentElement.style.setProperty('--s',s.toFixed(4));gallery.setAttribute('data-cols',cols);}
+window.addEventListener('resize',layout);
+
+/* chips for the single-phone (mobile) view */
+var chips=$('#chips'),primary;
+chips.innerHTML=['popular','cart','checkout','search','favorites','voucher'].map(function(s){return '<button type="button" data-s="'+s+'">'+TITLES[s]+'</button>';}).join('');
+chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&primary)go(primary,b.getAttribute('data-s'),{},true);});
+function syncChips(s){chips.querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-s')===s;b.classList.toggle('on',on);if(on&&chips.offsetParent)chips.scrollTo({left:b.offsetLeft-chips.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});});}
+
+$('#reset').addEventListener('click',function(){st=initial();phones.forEach(function(ph){ph.stack=[{s:ph.start,p:{}}];ph.seg='sel';ph.q='Every Day Care';ph.pq=1;closeLayer(ph);render(ph,true);});});
+
+layout();
+START.forEach(function(s,i){var ph=makePhone(s,i);if(s==='popular')primary=ph;});
+})();
+</script>
+</body>
+</html>

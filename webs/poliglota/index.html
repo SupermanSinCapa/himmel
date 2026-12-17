@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Políglota — Academia de idiomas online</title>
+<meta name="description" content="Políglota, academia de idiomas online: inglés, alemán, francés, italiano y chino en grupos de máximo seis alumnos con profesores nativos. Haz el test de nivel y prueba una clase gratis.">
+<meta name="theme-color" content="#F5EFE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5EFE0'/%3E%3Ccircle cx='36' cy='27' r='21' fill='%23E63946'/%3E%3Cpath d='M8 60 16 34 34 44Z' fill='%231D3557'/%3E%3Crect x='42' y='44' width='14' height='14' fill='%23F4D35E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --cream:#F5EFE0; --paper:#ECE3CC; --red:#E63946; --blue:#1D3557; --yellow:#F4D35E; --ink:#141414; --steel:#457B9D;
+  --line:3px solid var(--ink);
+  --serif:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --pad:clamp(20px,4vw,56px);
+  --max:1360px;
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--ink);color:var(--cream);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.label{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px;line-height:1.3}
+.serif{font-family:var(--serif);font-weight:400}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 24px;border:3px solid var(--ink);background:var(--yellow);color:var(--ink);font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;font-size:14px;line-height:1.1;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn--blue{background:var(--blue);color:var(--cream)}
+.btn--ghost{background:var(--cream)}
+.btn .arr{width:18px;height:18px;flex:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:var(--cream);border-bottom:var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:29px;line-height:1;letter-spacing:-.01em}
+.brand svg{width:36px;height:36px}
+.nav__links{display:flex;gap:clamp(16px,2vw,30px)}
+.nav__links a{text-decoration:none;font-weight:700;font-size:13px;font-stretch:112%;text-transform:uppercase;letter-spacing:.06em;padding:6px 0;background:linear-gradient(var(--red),var(--red)) 0 100%/0 3px no-repeat;transition:background-size .3s var(--ease)}
+.nav__links a:hover{background-size:100% 3px}
+.nav__cta{padding:11px 18px;box-shadow:4px 4px 0 var(--ink);font-size:13px}
+.burger{display:none;width:48px;height:48px;border:3px solid var(--ink);background:var(--yellow);position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:3px;background:var(--ink);transition:transform .3s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{position:fixed;inset:77px 0 0 0;z-index:55;background:var(--blue);color:var(--cream);padding:28px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-110%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;overflow:auto}
+.mmenu.open{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.mmenu ul{display:grid;gap:4px}
+.mmenu a{font-family:var(--serif);font-size:clamp(34px,9vw,52px);text-decoration:none;line-height:1.15;display:flex;align-items:center;gap:14px}
+.mmenu a i{width:16px;height:16px;flex:none;display:inline-block}
+.mmenu .btn{align-self:flex-start;margin-top:28px;font-family:var(--sans);font-size:14px;line-height:1.1;display:inline-flex}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:var(--line);position:relative}
+.hero__grid{display:grid;grid-template-columns:7fr 5fr;min-height:calc(100vh - 77px);min-height:calc(100svh - 77px)}
+.hero__copy{padding:clamp(40px,6vw,88px) clamp(0px,3vw,48px) clamp(36px,4vw,56px) 0;display:flex;flex-direction:column;justify-content:center;border-right:var(--line)}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.kicker i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.4vw,118px);line-height:.94;letter-spacing:-.02em;max-width:11ch}
+.hero h1 em{color:var(--red);font-style:italic}
+.hero h1 .sq{display:inline-block;width:.62em;height:.62em;background:var(--blue);vertical-align:baseline;margin-left:.06em}
+.hero__lead{font-size:clamp(17px,1.35vw,20px);max-width:54ch;margin:28px 0 34px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:18px}
+.hero__stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,5vw,64px);border-top:var(--line)}
+.hero__stats div{padding:16px 16px 0 0}
+.hero__stats div+div{border-left:var(--line);padding-left:18px}
+.hero__stats dt{font-size:12px;font-weight:700;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em;line-height:1.3}
+.hero__stats dd{font-family:var(--serif);font-size:clamp(30px,3vw,46px);line-height:1.1;margin-top:6px}
+.hero__stats small{font-size:.5em}
+.hero__art{display:flex;align-items:center;justify-content:center;padding:clamp(28px,4vw,60px) 0 clamp(28px,4vw,60px) clamp(28px,4vw,60px)}
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;background:var(--ink);border:3px solid var(--ink);width:100%;max-width:520px;aspect-ratio:1;box-shadow:14px 14px 0 var(--ink)}
+.tile{position:relative;overflow:hidden;background:var(--cream);min-width:0;min-height:0}
+.tile>*{position:absolute;transition:transform .9s var(--ease)}
+.tile:hover>*{transform:rotate(90deg)}
+.t-blue{background:var(--blue)}.t-yellow{background:var(--yellow)}.t-red{background:var(--red)}.t-ink{background:var(--ink)}
+.s-circle{border-radius:50%}
+.t1 b{inset:15%;background:var(--yellow);border-radius:50%}
+.t2 b{left:0;bottom:0;width:100%;height:100%;background:var(--red);border-top-right-radius:100%;transform-origin:0 100%}
+.t2:hover b{transform:scale(.55)}
+.t3 b{left:12%;right:12%;top:16%;bottom:14%;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.t4 b{left:0;right:0;bottom:0;height:50%;background:var(--cream);border-radius:999px 999px 0 0}
+.t4:hover b{transform:translateY(-50%)}
+.t5{display:flex;align-items:center;justify-content:center;background:var(--ink)}
+.bubble{position:relative!important;inset:auto;width:80%;aspect-ratio:1;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.bubble::after{content:"";position:absolute;left:-2%;bottom:2%;width:34%;height:34%;background:var(--cream);clip-path:polygon(0 100%,30% 0,100% 55%)}
+.bubble span{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,40px);line-height:1;color:var(--ink);transition:opacity .35s,transform .35s;white-space:nowrap}
+.bubble span.out{opacity:0;transform:translateY(8px)}
+.t5:hover .bubble{transform:none}
+.t6 b{inset:24%;background:var(--blue);transform:rotate(45deg)}
+.t6:hover b{transform:rotate(135deg)}
+.t7 b{left:0;top:0;bottom:0;width:50%;background:var(--red);border-radius:0 999px 999px 0}
+.t7 b+b{left:50%;width:50%;background:var(--ink);border-radius:999px 0 0 999px;transform:scale(.45);transform-origin:100% 50%}
+.t7:hover b{transform:translateX(100%) scaleX(-1)}
+.t7:hover b+b{transform:translateX(-100%) scale(.45)}
+.t8{display:flex;flex-direction:column;justify-content:center;gap:12%;padding:0 16%}
+.t8 b{position:relative!important;height:10%;background:var(--cream);transform-origin:left}
+.t8 b:nth-child(2){width:70%}.t8 b:nth-child(3){width:40%;background:var(--yellow)}
+.t8:hover b{transform:scaleX(.4)}
+.t8:hover b:nth-child(3){transform:scaleX(2.2)}
+.t9 b{inset:18%;border-radius:50%;background:var(--ink)}
+.t9 b+b{inset:auto;width:22%;height:22%;right:22%;top:22%;background:var(--yellow);border-radius:50%;animation:orbit 9s linear infinite;transform-origin:-60% 160%}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.js .comp .tile{opacity:0;transform:scale(.6)}
+.comp.in .tile{opacity:1;transform:none;transition:opacity .5s,transform .7s var(--ease);transition-delay:calc(var(--i)*70ms)}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--cream);border-bottom:var(--line);overflow:hidden;white-space:nowrap}
+.marquee__track{display:inline-flex;align-items:center;gap:34px;padding:18px 0;animation:mq 38s linear infinite;will-change:transform}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1}
+.marquee i{width:18px;height:18px;flex:none;display:inline-block}
+.mi-c{background:var(--red);border-radius:50%}.mi-s{background:var(--yellow)}.mi-t{background:var(--steel);clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{border-bottom:var(--line);padding:clamp(72px,9vw,130px) 0}
+.sec__head{display:grid;grid-template-columns:3fr 9fr;gap:0 24px;margin-bottom:clamp(40px,5vw,64px);align-items:end}
+.sec__num{display:flex;flex-direction:column;gap:14px}
+.sec__num b{font-family:var(--serif);font-weight:400;font-size:clamp(64px,8vw,120px);line-height:.8}
+.sec__title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.015em}
+.sec__title em{font-style:italic;color:var(--red)}
+.sec__intro{grid-column:2;max-width:60ch;margin-top:20px;font-size:18px}
+
+/* ---------- languages ---------- */
+.lang-sec{--acc:#1D3557;--acc-ink:#F5EFE0;--s1:#F4D35E;--s2:#E63946;--s3:#F5EFE0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border:var(--line);border-bottom:0}
+.tab{display:flex;align-items:center;gap:12px;padding:20px 20px;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:.05em;font-size:14px;text-align:left;transition:background .35s,color .35s;position:relative}
+.tab+.tab{border-left:var(--line)}
+.tab i{width:20px;height:20px;flex:none;background:var(--ink);display:inline-block;transition:background .35s,transform .5s var(--ease)}
+.tab:hover i{transform:rotate(90deg)}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--acc-ink)}
+.tab[aria-selected="true"] i{background:var(--s1)}
+.i-c{border-radius:50%}.i-t{clip-path:polygon(50% 0,100% 100%,0 100%)}.i-h{border-radius:999px 999px 0 0;height:10px!important;margin-top:10px}.i-q{border-top-right-radius:100%}
+.lang{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:var(--line)}
+.poster{background:var(--acc);color:var(--acc-ink);position:relative;overflow:hidden;min-height:540px;border-right:var(--line);transition:background .6s var(--ease)}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster svg *{transform-box:fill-box;transform-origin:center;transition:transform 1s var(--ease),fill .6s}
+.p1{fill:var(--s1)}.p2{fill:var(--s2)}.p3{fill:var(--s3)}.p4{fill:var(--cream)}
+.poster__hello{position:absolute;left:28px;top:22px;right:20px;font-family:var(--serif);font-size:clamp(64px,7.6vw,124px);line-height:1;letter-spacing:-.02em;z-index:2;transition:opacity .3s,transform .4s var(--ease)}
+.poster__chip{position:absolute;left:28px;bottom:26px;z-index:2;background:var(--cream);color:var(--ink);border:3px solid var(--ink);padding:10px 14px;display:flex;gap:12px;align-items:baseline}
+.poster__chip b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.poster__chip span{font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em}
+.lang[data-lang="en"] .p1{transform:translate(70px,-10px) scale(.95)}
+.lang[data-lang="en"] .p2{transform:translate(-120px,190px) scale(.62)}
+.lang[data-lang="en"] .p3{transform:translate(120px,205px) scale(.6)}
+.lang[data-lang="en"] .p4{transform:translate(-110px,30px) scale(.55) rotate(180deg)}
+.lang[data-lang="de"] .p1{transform:translate(-110px,190px) scale(.55)}
+.lang[data-lang="de"] .p2{transform:translate(70px,40px) rotate(45deg) scale(1.05)}
+.lang[data-lang="de"] .p3{transform:translate(-130px,10px) scale(.48) rotate(180deg)}
+.lang[data-lang="de"] .p4{transform:translate(110px,200px) scale(.75)}
+.lang[data-lang="fr"] .p1{transform:translate(110px,210px) scale(.5)}
+.lang[data-lang="fr"] .p2{transform:translate(-130px,190px) scale(.5)}
+.lang[data-lang="fr"] .p3{transform:translate(10px,40px) scale(1.35)}
+.lang[data-lang="fr"] .p4{transform:translate(130px,-20px) scale(.55) rotate(90deg)}
+.lang[data-lang="it"] .p1{transform:translate(-50px,60px) scale(1.08)}
+.lang[data-lang="it"] .p2{transform:translate(120px,210px) scale(.55) rotate(20deg)}
+.lang[data-lang="it"] .p3{transform:translate(-120px,210px) scale(.5) rotate(-90deg)}
+.lang[data-lang="it"] .p4{transform:translate(100px,10px) scale(.9) rotate(-90deg)}
+.lang[data-lang="zh"] .p1{transform:translate(0,30px) scale(.78)}
+.lang[data-lang="zh"] .p2{transform:translate(-130px,200px) scale(.42)}
+.lang[data-lang="zh"] .p3{transform:translate(125px,195px) scale(.5) rotate(45deg)}
+.lang[data-lang="zh"] .p4{transform:translate(0,180px) scale(1.25) rotate(180deg)}
+.info{padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:28px;transition:opacity .3s}
+.swap .info,.swap .poster__hello{opacity:0}
+.swap .poster__hello{transform:translateY(14px)}
+.info__desc{font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:var(--line)}
+.facts div:nth-child(even){border-left:var(--line);padding-left:18px}
+.facts dt{font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.facts dd{font-size:16px}
+.word{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;background:var(--paper);border:var(--line);padding:18px 20px}
+.word__k{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.word__k i{width:10px;height:10px;background:var(--red);display:inline-block}
+.word__w{font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);line-height:1.1}
+.word__w small{font-family:var(--sans);font-size:14px;color:#4a4a4a;margin-left:4px;white-space:nowrap;display:inline-block}
+.word__m{grid-column:1;font-size:15px}
+.listen{grid-column:2;grid-row:2/4;width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--acc-ink);border:3px solid var(--ink);display:grid;place-items:center;transition:transform .2s,background .4s}
+.listen:hover{transform:scale(1.08)}
+.listen svg{width:20px;height:20px}
+.listen.speaking{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.next p{font-size:15px}
+.next strong{display:block;font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- test ---------- */
+.test-sec{background:var(--yellow)}
+.test{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+.test__side p{max-width:46ch;margin-top:20px}
+.field{display:grid;gap:8px;margin-top:30px;max-width:340px}
+.field label,.flabel{font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em}
+.select{appearance:none;-webkit-appearance:none;width:100%;padding:14px 46px 14px 16px;border:3px solid var(--ink);background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 6h14L10 15z' fill='%23141414'/%3E%3C/svg%3E") no-repeat right 14px center/14px;font-weight:600;border-radius:0}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);margin-top:36px;border:var(--line);background:var(--cream);max-width:440px}
+.scale span{padding:12px 0;text-align:center;font-weight:800;font-stretch:115%;font-size:14px;transition:background .4s,color .4s}
+.scale span+span{border-left:var(--line)}
+.scale span.on{background:var(--ink);color:var(--yellow)}
+.card{background:var(--cream);border:var(--line);box-shadow:14px 14px 0 var(--ink);min-height:470px;display:flex;flex-direction:column}
+.card__top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:var(--line);gap:16px}
+.steps{display:flex;gap:6px}
+.steps i{width:34px;height:10px;border:2px solid var(--ink);display:block;transition:background .3s}
+.steps i.done{background:var(--ink)}.steps i.cur{background:var(--red)}
+.card__body{padding:clamp(22px,3vw,40px);flex:1;display:flex;flex-direction:column}
+.q{font-family:var(--serif);font-size:clamp(28px,2.6vw,40px);line-height:1.08;margin-bottom:26px}
+.opts{display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:16px;text-align:left;padding:12px 16px 12px 12px;border:3px solid var(--ink);background:var(--cream);font-size:16px;line-height:1.35;transition:background .2s,transform .2s}
+.opt b{width:42px;height:42px;display:grid;place-items:center;border:3px solid var(--ink);font-weight:800;font-stretch:118%;transition:background .2s,border-radius .3s}
+.opt:hover{background:#fff;transform:translateX(6px)}
+.opt:hover b{background:var(--yellow);border-radius:50%}
+.opt.picked{background:var(--ink);color:var(--cream)}
+.opt.picked b{background:var(--red);border-color:var(--cream)}
+.card__foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px}
+.linkbtn{font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em;font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding:6px 0}
+.linkbtn[disabled]{opacity:.35;cursor:default}
+.result{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.result__lvl{width:clamp(130px,14vw,180px);aspect-ratio:1;border-radius:50%;background:var(--red);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:clamp(56px,6vw,84px);line-height:1;color:var(--ink);position:relative}
+.result__lvl::after{content:"";position:absolute;right:-10px;bottom:-6px;width:38%;height:38%;background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.result h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin:6px 0 10px}
+.course{grid-column:1/-1;border:var(--line);background:var(--paper);padding:20px 22px;display:grid;gap:8px}
+.course h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.course ul{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:600}
+.course li{display:flex;align-items:center;gap:8px}
+.course li::before{content:"";width:8px;height:8px;background:var(--ink)}
+.result__cta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.fade-in{animation:fin .5s var(--ease) both}
+@keyframes fin{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- method ---------- */
+.method{display:grid;grid-template-columns:repeat(4,1fr);border:var(--line)}
+.step{padding:clamp(24px,2.6vw,36px);min-height:420px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.step+.step{border-left:var(--line)}
+.step:nth-child(2){background:var(--blue);color:var(--cream)}
+.step:nth-child(3){background:var(--yellow)}
+.step:nth-child(4){background:var(--ink);color:var(--cream)}
+.step__n{font-family:var(--serif);font-size:clamp(70px,7vw,110px);line-height:.85}
+.step__shape{width:72px;height:72px;margin:28px 0 auto;transition:transform .9s var(--ease)}
+.step:hover .step__shape{transform:rotate(180deg) scale(1.1)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:36px 0 12px}
+.step p{font-size:16px}
+.proof{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,60px);align-items:center;border:var(--line);border-top:0;padding:clamp(24px,3vw,40px)}
+.proof b{font-family:var(--serif);font-weight:400;font-size:clamp(80px,10vw,160px);line-height:.8;color:var(--red)}
+.proof p{font-size:clamp(18px,1.7vw,24px);max-width:38ch;line-height:1.35}
+.proof .bars{display:flex;align-items:flex-end;gap:6px;height:90px}
+.proof .bars i{width:22px;background:var(--ink);display:block;height:var(--h);transform-origin:bottom}
+.js .proof .bars i{transform:scaleY(0);transition:transform .9s var(--ease);transition-delay:calc(var(--d)*90ms)}
+.proof.in .bars i{transform:none}
+.proof .bars i:last-child{background:var(--red)}
+
+/* ---------- teachers ---------- */
+.teachers{display:grid;grid-template-columns:repeat(5,1fr);border:var(--line)}
+.teacher+.teacher{border-left:var(--line)}
+.portrait{aspect-ratio:4/5;position:relative;overflow:hidden;border-bottom:var(--line)}
+.portrait>*{position:absolute;transition:transform .8s var(--ease)}
+.portrait .head{width:44%;aspect-ratio:1;border-radius:50%;left:28%;top:20%}
+.portrait .body{width:76%;height:34%;left:12%;bottom:0;border-radius:999px 999px 0 0}
+.portrait .acc{width:30%;aspect-ratio:1}
+.teacher:hover .head{transform:translateY(-8px)}
+.teacher:hover .acc{transform:rotate(90deg) scale(1.15)}
+.teacher figcaption{padding:18px 18px 22px}
+.teacher h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.teacher .role{font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 10px;display:flex;align-items:center;gap:8px}
+.teacher .role i{width:10px;height:10px;display:inline-block}
+.teacher p{font-size:15px;line-height:1.45}
+
+/* ---------- plans ---------- */
+.plans-sec{background:var(--paper)}
+.toggle{display:inline-flex;border:var(--line);background:var(--cream);margin-bottom:36px}
+.toggle button{padding:12px 20px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.05em;font-size:13px;transition:background .25s,color .25s}
+.toggle button+button{border-left:var(--line)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.toggle em{font-style:normal;background:var(--red);color:#fff;padding:2px 6px;margin-left:6px}
+.toggle button[aria-pressed="true"] em{background:var(--yellow);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:var(--line);background:var(--cream)}
+.plan{padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;position:relative}
+.plan+.plan{border-left:var(--line)}
+.plan--hot{background:var(--yellow)}
+.badge{position:absolute;top:-30px;right:24px;width:92px;height:92px;border-radius:50%;background:var(--red);border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;line-height:1.15;transform:rotate(-12deg);color:var(--ink)}
+.plan h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1}
+.plan .for{font-size:15px;margin:10px 0 26px;min-height:3em}
+.price{display:flex;align-items:baseline;gap:6px;border-top:var(--line);border-bottom:var(--line);padding:16px 0;margin-bottom:24px}
+.price b{font-family:var(--serif);font-weight:400;font-size:clamp(56px,5vw,76px);line-height:.9;transition:opacity .25s,transform .25s}
+.price b.flip{opacity:0;transform:translateY(-10px)}
+.price span{font-size:14px;font-weight:700}
+.plan ul{display:grid;gap:12px;margin-bottom:32px;font-size:15.5px}
+.plan li{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:start;line-height:1.4}
+.plan li::before{content:"";width:12px;height:12px;margin-top:5px;background:var(--blue)}
+.plan--hot li::before{background:var(--red);border-radius:50%}
+.plan .btn{margin-top:auto;width:100%}
+.plans-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;font-weight:600}
+.plans-note span{display:flex;align-items:center;gap:8px}
+.plans-note span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+
+/* ---------- testimonials ---------- */
+.voices{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+.rating{margin-top:36px;display:flex;align-items:center;gap:22px;border-top:var(--line);padding-top:24px}
+.rating b{font-family:var(--serif);font-weight:400;font-size:96px;line-height:.8}
+.rating .stars{display:flex;gap:5px;margin-bottom:8px}
+.rating .stars i{width:16px;height:16px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.rating p{font-size:14px;font-weight:600}
+.chat{border:var(--line);background:var(--paper);box-shadow:14px 14px 0 var(--blue)}
+.chat__top{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:var(--line);background:var(--cream)}
+.chat__top .av{width:40px;height:40px}
+.chat__top strong{display:block;font-size:15px}
+.chat__top span{font-size:13px;color:#444}
+.chat__body{padding:24px clamp(14px,2.4vw,28px) 28px;display:flex;flex-direction:column;gap:16px;min-height:560px}
+.msg{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:end;max-width:86%}
+.msg .av{width:40px;height:40px;position:relative;overflow:hidden;border:2px solid var(--ink)}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:800;font-stretch:118%;font-size:13px}
+.msg .bub{background:var(--cream);border:3px solid var(--ink);padding:12px 16px;border-radius:22px 22px 22px 0;font-size:16px;line-height:1.45}
+.msg .who{display:block;font-size:12px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.msg time{display:block;font-size:12px;color:#555;margin-top:6px;text-align:right}
+.msg--me{align-self:flex-end;grid-template-columns:1fr 40px}
+.msg--me .bub{background:var(--blue);color:var(--cream);border-radius:22px 22px 0 22px;order:-1}
+.msg--me time{color:#c9d3e6}
+.typing{align-self:flex-start;display:flex;gap:6px;padding:14px 18px;background:var(--cream);border:3px solid var(--ink);border-radius:22px 22px 22px 0;margin-left:52px}
+.typing i{width:8px;height:8px;background:var(--ink);border-radius:50%;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s;background:var(--red)}.typing i:nth-child(3){animation-delay:.3s;background:var(--blue)}
+@keyframes dot{30%{transform:translateY(-5px)}}
+.js .chat .msg{opacity:0;transform:translateY(16px) scale(.96)}
+.chat .msg.show{opacity:1;transform:none;transition:opacity .45s,transform .5s var(--ease)}
+.typing[hidden]{display:none}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--red);border-bottom:var(--line);position:relative;overflow:hidden}
+.cta__in{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(72px,9vw,120px) var(--pad);max-width:var(--max);margin:0 auto;position:relative;z-index:1}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.6vw,104px);line-height:.95;letter-spacing:-.02em;color:var(--ink)}
+.cta h2 em{color:var(--cream)}
+.cta__lead{font-size:19px;margin-top:22px;max-width:44ch;color:var(--ink);font-weight:500}
+.cta__deco{position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;background:var(--yellow);opacity:.95}
+.cta__deco2{position:absolute;left:38%;bottom:-60px;width:180px;height:180px;background:var(--blue);transform:rotate(18deg)}
+.form{background:var(--cream);border:var(--line);box-shadow:12px 12px 0 var(--ink);padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.form h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}
+.form .field{margin:0;max-width:none}
+.input{width:100%;padding:14px 16px;border:3px solid var(--ink);background:#fff;border-radius:0}
+.input:focus,.select:focus{outline:3px solid var(--blue);outline-offset:2px}
+.form small{font-size:13px;color:#444}
+.ok{display:none;align-items:flex-start;gap:16px}
+.ok i{width:48px;height:48px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);flex:none;display:grid;place-items:center}
+.ok i svg{width:22px;height:22px}
+.form.sent .ok{display:flex}
+.form.sent .fbody{display:none}
+.fbody{display:grid;gap:16px}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:var(--cream);padding:clamp(60px,7vw,100px) 0 30px}
+.foot__big{font-family:var(--serif);font-size:clamp(72px,17vw,280px);line-height:.8;letter-spacing:-.03em;display:flex;align-items:flex-end;gap:.1em;border-bottom:3px solid var(--cream);padding-bottom:24px;margin-bottom:44px}
+.foot__big span{display:inline-flex;gap:.06em;align-items:flex-end;margin-bottom:.08em}
+.foot__big i{display:inline-block;width:.22em;height:.22em}
+.foot__grid{display:grid;grid-template-columns:4fr 2fr 2fr 3fr;gap:32px}
+.foot h4{font-size:12px;font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;color:var(--yellow)}
+.foot ul{display:grid;gap:8px}
+.foot a{text-decoration:none;opacity:.9}
+.foot a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.foot p{max-width:40ch;opacity:.9}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:2px solid var(--cream);display:grid;place-items:center;opacity:1;transition:background .2s,color .2s}
+.social a:hover{background:var(--cream);color:var(--ink);text-decoration:none}
+.social svg{width:18px;height:18px}
+.foot__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(245,239,224,.3);font-size:13px;opacity:.85}
+.credit a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav__links{display:none}
+  .burger{display:block}
+  .teachers{grid-template-columns:repeat(3,1fr)}
+  .teacher:nth-child(4){border-left:0}
+  .teacher:nth-child(n+4){border-top:var(--line)}
+  .method{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){border-left:0}
+  .step:nth-child(n+3){border-top:var(--line)}
+}
+@media (max-width:960px){
+  .hero__grid{grid-template-columns:1fr;min-height:0}
+  .hero__copy{border-right:0;padding-right:0;padding-bottom:20px}
+  .hero__art{padding:20px 14px 56px 0;justify-content:flex-start}
+  .comp{max-width:560px}
+  .sec__head{grid-template-columns:1fr;gap:18px}
+  .sec__intro{grid-column:1}
+  .lang{grid-template-columns:minmax(0,1fr)}
+  .poster{border-right:0;border-bottom:var(--line);min-height:440px}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab{flex-direction:column;align-items:flex-start;padding:14px 12px;font-size:12px;gap:10px}
+  .test,.voices{grid-template-columns:minmax(0,1fr)}
+  .plans{grid-template-columns:1fr}
+  .plan+.plan{border-left:0;border-top:var(--line)}
+  .plan .for{min-height:0}
+  .cta__in{grid-template-columns:minmax(0,1fr)}
+  .foot__grid{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:auto 1fr}
+  .proof .bars{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav__cta{display:none}
+  .hero__stats{grid-template-columns:1fr 1fr}
+  .hero__stats div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:var(--line);margin-top:16px}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab{padding:12px 6px;font-size:10px;letter-spacing:.02em;align-items:center;text-align:center;font-stretch:100%}
+  .tab i{width:16px;height:16px}
+  .poster{min-height:380px}
+  .poster__hello{left:20px;top:16px}
+  .poster__chip{left:20px;bottom:20px}
+  .facts{grid-template-columns:1fr}
+  .facts div:nth-child(even){border-left:0;padding-left:0}
+  .method{grid-template-columns:1fr}
+  .step{min-height:0}
+  .step+.step{border-left:0;border-top:var(--line)}
+  .step__shape{margin:22px 0 0}
+  .teachers{grid-template-columns:1fr 1fr}
+  .teacher:nth-child(n){border-left:0;border-top:0}
+  .teacher:nth-child(even){border-left:var(--line)}
+  .teacher:nth-child(n+3){border-top:var(--line)}
+  .teacher:last-child{grid-column:1/-1}
+  .teacher:last-child .portrait{aspect-ratio:16/9}
+  .teacher figcaption{padding:14px}
+  .teacher h3{font-size:20px}
+  .result{grid-template-columns:1fr}
+  .card__foot .label{display:none}
+  .card{box-shadow:8px 8px 0 var(--ink)}
+  .msg{max-width:100%}
+  .chat{box-shadow:8px 8px 0 var(--blue)}
+  .chat__body{min-height:0}
+  .proof{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr}
+  .cta__deco{width:320px;height:320px;right:-140px;top:-120px}
+  .badge{top:-22px;right:16px;width:80px;height:80px;font-size:11px}
+  .toggle button{padding:12px 14px;font-size:12px}
+  .comp{box-shadow:8px 8px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .marquee__track{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#inicio" aria-label="Políglota, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="23" cy="17" r="14" fill="#E63946"/><path d="M3 39 9 21 21 28Z" fill="#1D3557"/><rect x="29" y="29" width="9" height="9" fill="#F4D35E" stroke="#141414" stroke-width="2"/></svg>
+      Políglota
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#idiomas">Idiomas</a></li>
+        <li><a href="#test">Test de nivel</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#profesores">Profesores</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:14px;align-items:center">
+      <a class="btn nav__cta" href="#prueba">Clase gratis</a>
+      <button class="burger" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <ul>
+    <li><a href="#idiomas"><i style="background:#E63946;border-radius:50%"></i>Idiomas</a></li>
+    <li><a href="#test"><i style="background:#F4D35E"></i>Test de nivel</a></li>
+    <li><a href="#metodo"><i style="background:#F5EFE0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Método</a></li>
+    <li><a href="#profesores"><i style="background:#E63946"></i>Profesores</a></li>
+    <li><a href="#planes"><i style="background:#F4D35E;border-radius:50%"></i>Planes</a></li>
+    <li><a href="#opiniones"><i style="background:#F5EFE0"></i>Opiniones</a></li>
+  </ul>
+  <a class="btn" href="#prueba">Reservar clase gratis</a>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="label kicker"><i></i>Academia de idiomas online · desde 2014</p>
+      <h1>Habla el <em>mundo</em> con método<span class="sq" aria-hidden="true"></span></h1>
+      <p class="hero__lead">Clases en directo en grupos de máximo seis personas, profesores nativos certificados y un plan que se adapta a tu nivel y a tu agenda. Inglés, alemán, francés, italiano y chino.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#test">Haz el test de nivel <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h12M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        <a class="btn btn--ghost" href="#planes">Ver planes</a>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>Alumnos este curso</dt><dd>12.400</dd></div>
+        <div><dt>Valoración media</dt><dd>4,9<small>/5</small></dd></div>
+        <div><dt>Aprueban su examen oficial</dt><dd>94 %</dd></div>
+      </dl>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="comp" id="comp">
+        <div class="tile t1 t-blue" style="--i:0"><b></b></div>
+        <div class="tile t2" style="--i:1"><b></b></div>
+        <div class="tile t3 t-yellow" style="--i:2"><b></b></div>
+        <div class="tile t4 t-red" style="--i:3"><b></b></div>
+        <div class="tile t5" style="--i:4"><div class="bubble"><span id="hello">Hola</span></div></div>
+        <div class="tile t6" style="--i:5"><b></b></div>
+        <div class="tile t7 t-yellow" style="--i:6"><b></b><b></b></div>
+        <div class="tile t8 t-blue" style="--i:7"><b></b><b></b><b></b></div>
+        <div class="tile t9" style="--i:8"><b></b><b></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Hello</span><i class="mi-c"></i><span>Hallo</span><i class="mi-s"></i><span>Bonjour</span><i class="mi-t"></i><span>Ciao</span><i class="mi-c"></i><span>你好</span><i class="mi-s"></i><span>Nice to meet you</span><i class="mi-t"></i><span>Freut mich</span><i class="mi-c"></i><span>Enchanté</span><i class="mi-s"></i><span>Piacere</span><i class="mi-t"></i><span>很高兴认识你</span><i class="mi-c"></i>
+    <span>Hello</span><i class="mi-c"></i><span>Hallo</span><i class="mi-s"></i><span>Bonjour</span><i class="mi-t"></i><span>Ciao</span><i class="mi-c"></i><span>你好</span><i class="mi-s"></i><span>Nice to meet you</span><i class="mi-t"></i><span>Freut mich</span><i class="mi-c"></i><span>Enchanté</span><i class="mi-s"></i><span>Piacere</span><i class="mi-t"></i><span>很高兴认识你</span><i class="mi-c"></i>
+  </div>
+</div>
+
+<!-- LANGUAGES -->
+<section class="sec lang-sec" id="idiomas">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <div class="sec__num"><span class="label">Idiomas</span><b>01</b></div>
+      <div>
+        <h2 class="sec__title">Cinco idiomas.<br>Un mismo <em>método</em>.</h2>
+        <p class="sec__intro">Elige un idioma y mira cómo lo enseñamos: niveles, certificaciones oficiales que preparamos y el próximo grupo con plazas libres.</p>
+      </div>
+    </header>
+
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="Elige idioma">
+        <button class="tab" role="tab" id="tab-en" data-lang="en" aria-selected="true" aria-controls="lang" tabindex="0"><i class="i-c"></i>Inglés</button>
+        <button class="tab" role="tab" id="tab-de" data-lang="de" aria-selected="false" aria-controls="lang" tabindex="-1"><i></i>Alemán</button>
+        <button class="tab" role="tab" id="tab-fr" data-lang="fr" aria-selected="false" aria-controls="lang" tabindex="-1"><i class="i-t"></i>Francés</button>
+        <button class="tab" role="tab" id="tab-it" data-lang="it" aria-selected="false" aria-controls="lang" tabindex="-1"><i class="i-h"></i>Italiano</button>
+        <button class="tab" role="tab" id="tab-zh" data-lang="zh" aria-selected="false" aria-controls="lang" tabindex="-1"><i class="i-q"></i>Chino</button>
+      </div>
+      <div class="lang" id="lang" role="tabpanel" aria-labelledby="tab-en" data-lang="en" tabindex="0">
+        <div class="poster">
+          <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle class="p1" cx="200" cy="260" r="150"/>
+            <rect class="p2" x="110" y="170" width="180" height="180"/>
+            <polygon class="p3" points="200,150 310,350 90,350"/>
+            <path class="p4" d="M90 300a110 110 0 0 1 220 0Z"/>
+          </svg>
+          <p class="poster__hello" data-k="hello" lang="en">Hello.</p>
+          <div class="poster__chip"><b data-k="students">6.240</b><span>alumnos activos</span></div>
+        </div>
+        <div class="info">
+          <p class="info__desc" data-k="desc">El idioma que más puertas abre. Del inglés para sobrevivir en un aeropuerto al de negociar un contrato en Londres: preparamos Cambridge, IELTS y TOEFL con un simulacro real cada mes.</p>
+          <dl class="facts">
+            <div><dt>Niveles</dt><dd data-k="levels">A1 → C2</dd></div>
+            <div><dt>Certificaciones</dt><dd data-k="cert">Cambridge · IELTS · TOEFL</dd></div>
+            <div><dt>Horarios</dt><dd data-k="hours">Lunes a sábado, de 7:00 a 22:30</dd></div>
+            <div><dt>Profesorado</dt><dd data-k="teachers">14 nativos · Reino Unido, EE. UU. e Irlanda</dd></div>
+          </dl>
+          <div class="word">
+            <p class="word__k label"><i></i>Palabra de la semana</p>
+            <p class="word__w"><span data-k="word" lang="en">serendipity</span> <small data-k="ipa">/ˌser.ənˈdɪp.ə.ti/</small></p>
+            <p class="word__m" data-k="mean">Hallazgo afortunado que aparece cuando no lo buscabas.</p>
+            <button class="listen" type="button" aria-label="Escuchar pronunciación"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M14.5 6.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <div class="next">
+            <p><strong>Próximo grupo</strong><span data-k="next">B1 · lunes 11 de enero · 19:00 — quedan 3 plazas</span></p>
+            <a class="btn btn--blue" href="#prueba" data-k="ctaLabel">Probar inglés gratis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEST -->
+<section class="sec test-sec" id="test">
+  <div class="wrap test">
+    <div class="test__side rv">
+      <div class="sec__num"><span class="label">Test de nivel</span><b>02</b></div>
+      <h2 class="sec__title" style="margin-top:22px">¿Qué nivel tienes <em style="color:var(--ink)">de verdad</em>?</h2>
+      <p>Tres preguntas, treinta segundos. Es una autoevaluación orientativa basada en el Marco Común Europeo (MCER); en tu clase de prueba un profesor la confirma con una conversación de 15 minutos.</p>
+      <div class="field">
+        <label for="tlang">Idioma que quieres evaluar</label>
+        <select class="select" id="tlang">
+          <option value="en">Inglés</option><option value="de">Alemán</option><option value="fr">Francés</option><option value="it">Italiano</option><option value="zh">Chino</option>
+        </select>
+      </div>
+      <div class="scale" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+    </div>
+    <div class="card rv" id="quiz" aria-live="polite">
+      <div class="card__top"><span class="label" id="qcount">Pregunta 1 de 3</span><div class="steps" aria-hidden="true"><i class="cur"></i><i></i><i></i></div></div>
+      <div class="card__body" id="qbody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec" id="metodo">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <div class="sec__num"><span class="label">Metodología</span><b>03</b></div>
+      <div>
+        <h2 class="sec__title">Menos teoría en la pizarra.<br>Más <em>conversación</em> real.</h2>
+        <p class="sec__intro">Un sistema en cuatro piezas que encajan como una buena composición: diagnóstico, clase en directo, práctica diaria y examen. Nada sobra, nada falta.</p>
+      </div>
+    </header>
+    <div class="method rv">
+      <article class="step">
+        <span class="step__n">01</span>
+        <svg class="step__shape" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#E63946"/><circle cx="36" cy="36" r="12" fill="#141414"/></svg>
+        <h3>Diagnóstico</h3>
+        <p>Test y entrevista de 15 minutos con un profesor. Sabrás tu nivel real y cuántas semanas necesitas para subir al siguiente.</p>
+      </article>
+      <article class="step">
+        <span class="step__n">02</span>
+        <svg class="step__shape" viewBox="0 0 72 72" aria-hidden="true"><rect x="4" y="4" width="64" height="64" fill="#F4D35E"/><rect x="24" y="24" width="24" height="24" fill="#E63946"/></svg>
+        <h3>Clase en directo</h3>
+        <p>Grupos de máximo seis alumnos. Tú hablas el 40 % del tiempo de clase; el profesor guía, corrige y te empuja un poco más allá.</p>
+      </article>
+      <article class="step">
+        <span class="step__n">03</span>
+        <svg class="step__shape" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,2 70,68 2,68" fill="#1D3557"/><circle cx="36" cy="48" r="10" fill="#F5EFE0"/></svg>
+        <h3>Práctica diaria</h3>
+        <p>Microlecciones de diez minutos en la app, repetición espaciada del vocabulario de tu clase y correcciones de pronunciación por voz.</p>
+      </article>
+      <article class="step">
+        <span class="step__n">04</span>
+        <svg class="step__shape" viewBox="0 0 72 72" aria-hidden="true"><path d="M2 54a34 34 0 0 1 68 0Z" fill="#F4D35E"/><rect x="2" y="58" width="68" height="10" fill="#E63946"/></svg>
+        <h3>Certificación</h3>
+        <p>Simulacros mensuales en condiciones de examen y acompañamiento hasta el título oficial: Cambridge, Goethe, DELF, CELI o HSK.</p>
+      </article>
+    </div>
+    <div class="proof rv" id="proof">
+      <b>14</b>
+      <p>semanas: lo que tarda de media un alumno del plan Intensivo en subir un nivel completo del MCER.</p>
+      <div class="bars" aria-hidden="true"><i style="--h:100%;--d:0"></i><i style="--h:82%;--d:1"></i><i style="--h:66%;--d:2"></i><i style="--h:52%;--d:3"></i><i style="--h:38%;--d:4"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section class="sec" id="profesores" style="background:var(--cream)">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <div class="sec__num"><span class="label">Profesores</span><b>04</b></div>
+      <div>
+        <h2 class="sec__title">Nativos, titulados<br>y con <em>oficio</em>.</h2>
+        <p class="sec__intro">Solo entra en Políglota uno de cada doce candidatos. Todos tienen titulación específica para enseñar su idioma a extranjeros y al menos cinco años de aula.</p>
+      </div>
+    </header>
+    <div class="teachers rv">
+      <figure class="teacher">
+        <div class="portrait" style="background:#1D3557" aria-hidden="true"><span class="head" style="background:#F4D35E"></span><span class="body" style="background:#F5EFE0"></span><span class="acc" style="background:#E63946;right:10%;top:8%;border-radius:50%"></span></div>
+        <figcaption><h3>Hannah Whitcombe</h3><p class="role"><i style="background:#1D3557;border-radius:50%"></i>Inglés · Mánchester</p><p>CELTA y examinadora oral de Cambridge. Especialista en inglés para entrevistas de trabajo.</p></figcaption>
+      </figure>
+      <figure class="teacher">
+        <div class="portrait" style="background:#F4D35E" aria-hidden="true"><span class="head" style="background:#141414;border-radius:0"></span><span class="body" style="background:#E63946"></span><span class="acc" style="background:#1D3557;left:8%;top:10%;clip-path:polygon(50% 0,100% 100%,0 100%)"></span></div>
+        <figcaption><h3>Jonas Kessler</h3><p class="role"><i style="background:#141414"></i>Alemán · Leipzig</p><p>Máster en alemán como lengua extranjera. Convierte los cuatro casos en un esquema que se entiende.</p></figcaption>
+      </figure>
+      <figure class="teacher">
+        <div class="portrait" style="background:#E63946" aria-hidden="true"><span class="head" style="background:#F5EFE0"></span><span class="body" style="background:#457B9D"></span><span class="acc" style="background:#F4D35E;right:8%;bottom:30%;"></span></div>
+        <figcaption><h3>Camille Roux</h3><p class="role"><i style="background:#457B9D;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Francés · Lyon</p><p>Profesora FLE y correctora DELF. Diez años preparando a sanitarios que se mudan a Francia.</p></figcaption>
+      </figure>
+      <figure class="teacher">
+        <div class="portrait" style="background:#F5EFE0;box-shadow:inset 0 0 0 0 #000" aria-hidden="true"><span class="head" style="background:#E63946"></span><span class="body" style="background:#F4D35E"></span><span class="acc" style="background:#141414;left:10%;top:10%;border-radius:0 999px 999px 0;width:16%;aspect-ratio:1/2"></span></div>
+        <figcaption><h3>Giulia Marchetti</h3><p class="role"><i style="background:#F4D35E;border:2px solid #141414;border-radius:999px 999px 0 0"></i>Italiano · Bolonia</p><p>Certificación DITALS II. Sus clases sobre cine italiano tienen lista de espera cada trimestre.</p></figcaption>
+      </figure>
+      <figure class="teacher">
+        <div class="portrait" style="background:#141414" aria-hidden="true"><span class="head" style="background:#E63946"></span><span class="body" style="background:#F4D35E;border-radius:0"></span><span class="acc" style="background:#F5EFE0;right:10%;top:10%;border-top-right-radius:100%"></span></div>
+        <figcaption><h3>Li Wen</h3><p class="role"><i style="background:#E63946;border-top-right-radius:100%"></i>Chino · Chengdú</p><p>Certificada CTCSOL para enseñar mandarín. Tonos y caracteres con trucos visuales que no se olvidan.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="sec plans-sec" id="planes">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <div class="sec__num"><span class="label">Planes</span><b>05</b></div>
+      <div>
+        <h2 class="sec__title">Precio claro.<br>Sin <em>permanencia</em>.</h2>
+        <p class="sec__intro">Todos los planes incluyen la app, materiales y tutor por chat. Cambia de plan o pausa tu suscripción cuando quieras desde tu área de alumno.</p>
+      </div>
+    </header>
+    <div class="toggle rv" role="group" aria-label="Periodo de facturación">
+      <button type="button" data-bill="m" aria-pressed="true">Mensual</button>
+      <button type="button" data-bill="q" aria-pressed="false">Trimestral <em>−15 %</em></button>
+    </div>
+    <div class="plans rv">
+      <article class="plan">
+        <h3>Flexible</h3>
+        <p class="for">Para mantener el idioma activo o empezar sin prisa.</p>
+        <p class="price"><b data-m="59" data-q="50">59</b><span>€ / mes</span></p>
+        <ul>
+          <li>4 clases en grupo al mes (55 min)</li>
+          <li>App con ejercicios y vocabulario de tu clase</li>
+          <li>Tutor por chat en menos de 24 h</li>
+          <li>Cambia de horario sin coste</li>
+        </ul>
+        <a class="btn btn--ghost" href="#prueba">Empezar con Flexible</a>
+      </article>
+      <article class="plan plan--hot">
+        <span class="badge">Más<br>elegido</span>
+        <h3>Intensivo</h3>
+        <p class="for">Para subir un nivel en un trimestre o preparar un examen oficial.</p>
+        <p class="price"><b data-m="119" data-q="101">119</b><span>€ / mes</span></p>
+        <ul>
+          <li>12 clases en grupo al mes</li>
+          <li>2 sesiones de conversación individuales</li>
+          <li>Simulacro de examen oficial cada mes</li>
+          <li>Informe de progreso y certificado Políglota</li>
+        </ul>
+        <a class="btn btn--blue" href="#prueba">Empezar con Intensivo</a>
+      </article>
+      <article class="plan">
+        <h3>Privado</h3>
+        <p class="for">Para objetivos concretos: negocios, mudanza, entrevistas.</p>
+        <p class="price"><b data-m="229" data-q="195">229</b><span>€ / mes</span></p>
+        <ul>
+          <li>8 clases individuales de 50 minutos</li>
+          <li>Programa a medida de tu sector</li>
+          <li>Profesor fijo y prioridad de horario</li>
+          <li>Revisión de correos y presentaciones reales</li>
+        </ul>
+        <a class="btn btn--ghost" href="#prueba">Empezar con Privado</a>
+      </article>
+    </div>
+    <p class="plans-note rv"><span>Primera clase gratis</span><span>Precios con IVA incluido</span><span>Formación bonificable por FUNDAE para empresas</span></p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="opiniones">
+  <div class="wrap voices">
+    <div class="rv">
+      <div class="sec__num"><span class="label">Opiniones</span><b>06</b></div>
+      <h2 class="sec__title" style="margin-top:22px">Lo que se cuenta <em>en el grupo</em>.</h2>
+      <p style="margin-top:20px;max-width:44ch">Mensajes reales de nuestra comunidad de alumnos (con su permiso, y sin faltas de ortografía corregidas por nosotros).</p>
+      <div class="rating">
+        <b>4,9</b>
+        <div><div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Media de 3.214 reseñas verificadas<br>de alumnos en el último año</p></div>
+      </div>
+    </div>
+    <div class="chat rv" id="chat">
+      <div class="chat__top">
+        <span class="av" style="background:#E63946;border:2px solid #141414" aria-hidden="true"></span>
+        <div><strong>Comunidad Políglota</strong><span>2.418 miembros · 41 en línea</span></div>
+      </div>
+      <div class="chat__body">
+        <div class="msg"><span class="av" style="background:#F4D35E" aria-hidden="true">MG</span><div class="bub"><span class="who">Marta · Valencia</span>¡Aprobado el B2 First con 176 puntos! Hace un año no me atrevía ni a pedir un café en Londres.<time>09:41</time></div></div>
+        <div class="msg msg--me"><div class="bub"><span class="who">Hannah · profe de inglés</span>Lo sabía desde tu último simulacro. Ese writing era de sobresaliente. ¡A por el C1!<time>09:44</time></div><span class="av" style="background:#1D3557;color:#F5EFE0" aria-hidden="true">HW</span></div>
+        <div class="msg"><span class="av" style="background:#E63946" aria-hidden="true">JR</span><div class="bub"><span class="who">Javier · Bilbao</span>Me han ofrecido el traslado a Stuttgart. Las clases de alemán a las 7:00, antes de entrar a la oficina, fueron la clave.<time>10:02</time></div></div>
+        <div class="msg"><span class="av" style="background:#457B9D;color:#fff" aria-hidden="true">LM</span><div class="bub"><span class="who">Lucía · Sevilla</span>Lo mejor son los grupos pequeños. En mi academia de antes éramos dieciocho y no abría la boca en toda la clase.<time>10:15</time></div></div>
+        <div class="msg"><span class="av" style="background:#F5EFE0" aria-hidden="true">PA</span><div class="bub"><span class="who">Pablo y Ana · Zaragoza</span>Luna de miel en Bolonia pidiendo todo en italiano. El camarero nos preguntó si éramos de Milán. Lo tomamos como un cumplido.<time>10:31</time></div></div>
+        <div class="typing" id="typing" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="prueba">
+  <span class="cta__deco" aria-hidden="true"></span><span class="cta__deco2" aria-hidden="true"></span>
+  <div class="cta__in">
+    <div class="rv">
+      <p class="label" style="margin-bottom:22px">Clase de prueba · 55 minutos · sin tarjeta</p>
+      <h2>Tu primera clase es <em>gratis</em>.</h2>
+      <p class="cta__lead">Elige idioma y te proponemos tres horarios esta misma semana. Si no te convence, no pasa nada: no te pediremos nada más.</p>
+    </div>
+    <form class="form rv" id="trial" novalidate>
+      <div class="fbody">
+        <h3>Reserva tu plaza</h3>
+        <div class="field"><label for="fname">Nombre</label><input class="input" id="fname" name="nombre" autocomplete="given-name" required placeholder="Tu nombre"></div>
+        <div class="field"><label for="fmail">Correo electrónico</label><input class="input" id="fmail" name="email" type="email" autocomplete="email" required placeholder="tu@correo.es"></div>
+        <div class="field"><label for="flang">Idioma</label>
+          <select class="select" id="flang" name="idioma"><option value="en">Inglés</option><option value="de">Alemán</option><option value="fr">Francés</option><option value="it">Italiano</option><option value="zh">Chino</option></select>
+        </div>
+        <button class="btn btn--blue" type="submit">Quiero mi clase gratis</button>
+        <small id="ferr" role="alert"></small>
+        <small>Usaremos tu correo solo para enviarte los horarios disponibles.</small>
+      </div>
+      <div class="ok" role="status">
+        <i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="#141414" stroke-width="3"/></svg></i>
+        <div><h3 id="okTitle">¡Hecho!</h3><p id="okText" style="margin-top:8px">Te hemos enviado tres horarios disponibles. Revisa tu bandeja de entrada (y la de spam, por si acaso).</p></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__big" aria-hidden="true">Políglota<span><i style="background:#E63946;border-radius:50%"></i><i style="background:#F4D35E"></i><i style="background:#457B9D;clip-path:polygon(50% 0,100% 100%,0 100%)"></i></span></div>
+    <div class="foot__grid">
+      <div>
+        <p>Academia de idiomas online con clases en directo, grupos reducidos y profesores nativos. Enseñamos desde 2014 a más de 60.000 alumnos de toda España.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10 9h3v1.5c.6-1 1.8-1.8 3.5-1.8 2.8 0 3.5 1.8 3.5 4.3v6h-3v-5.3c0-1.3-.3-2.4-1.7-2.4s-2.3 1-2.3 2.6V19h-3z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 3c.5 2.6 2.2 4.2 5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Idiomas</h4><ul><li><a href="#idiomas">Inglés</a></li><li><a href="#idiomas">Alemán</a></li><li><a href="#idiomas">Francés</a></li><li><a href="#idiomas">Italiano</a></li><li><a href="#idiomas">Chino</a></li></ul></div>
+      <div><h4>Academia</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#profesores">Profesores</a></li><li><a href="#planes">Planes</a></li><li><a href="#">Empresas</a></li><li><a href="#">Trabaja con nosotros</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:hola@poliglota.es">hola@poliglota.es</a></li><li><a href="tel:+34910000000">+34 910 00 00 00</a></li><li>Lunes a viernes, 8:00–21:00</li><li>Atención en español, inglés y alemán</li></ul></div>
+    </div>
+    <div class="foot__bar">
+      <span>© 2026 Políglota Academia Online S.L. · <a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      <span class="credit">Concepto web diseñado por <a href="../../">Himmel</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* mobile menu */
+  const burger = $('.burger'), mmenu = $('#mmenu');
+  const setMenu = open => {
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    mmenu.classList.toggle('open', open);
+    mmenu.setAttribute('aria-hidden', !open);
+    document.body.classList.toggle('lock', open);
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  $$('#mmenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mmenu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+  matchMedia('(min-width:1181px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* reveal */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv, #comp, #proof').forEach(el => io.observe(el));
+
+  /* hero greeting cycle */
+  const hello = $('#hello');
+  const words = [['Hola','es'],['Hello','en'],['Hallo','de'],['Bonjour','fr'],['Ciao','it'],['你好','zh']];
+  let wi = 0;
+  if (!reduce) setInterval(() => {
+    hello.classList.add('out');
+    setTimeout(() => { wi = (wi + 1) % words.length; hello.textContent = words[wi][0]; hello.lang = words[wi][1]; hello.classList.remove('out'); }, 350);
+  }, 2200);
+
+  /* languages */
+  const LANGS = {
+    en: { name:'Inglés', hello:'Hello.', voice:'en-GB', acc:'#1D3557', ink:'#F5EFE0', s1:'#F4D35E', s2:'#E63946', s3:'#F5EFE0', students:'6.240',
+      desc:'El idioma que más puertas abre. Del inglés para sobrevivir en un aeropuerto al de negociar un contrato en Londres: preparamos Cambridge, IELTS y TOEFL con un simulacro real cada mes.',
+      levels:'A1 → C2', cert:'Cambridge · IELTS · TOEFL', hours:'Lunes a sábado, de 7:00 a 22:30', teachers:'14 nativos · Reino Unido, EE. UU. e Irlanda',
+      word:'serendipity', ipa:'/ˌser.ənˈdɪp.ə.ti/', mean:'Hallazgo afortunado que aparece cuando no lo buscabas.', next:'B1 · lunes 11 de enero · 19:00 — quedan 3 plazas', b2:'B2 First', c1:'C1 Advanced' },
+    de: { name:'Alemán', hello:'Hallo.', voice:'de-DE', acc:'#141414', ink:'#F5EFE0', s1:'#E63946', s2:'#F4D35E', s3:'#457B9D', students:'2.130',
+      desc:'Para quien quiere trabajar en Alemania, Austria o Suiza, o simplemente dejar de temer a los casos. Gramática con esquemas visuales y preparación del Goethe-Zertifikat y telc.',
+      levels:'A1 → C1', cert:'Goethe-Zertifikat · telc · TestDaF', hours:'Lunes a viernes, de 7:00 a 22:00', teachers:'7 nativos · Berlín, Múnich y Viena',
+      word:'Fernweh', ipa:'/ˈfɛʁnveː/', mean:'Nostalgia de lugares en los que todavía no has estado.', next:'A2 · martes 12 de enero · 7:30 — quedan 2 plazas', b2:'Goethe B2', c1:'Goethe C1' },
+    fr: { name:'Francés', hello:'Bonjour.', voice:'fr-FR', acc:'#457B9D', ink:'#FFFFFF', s1:'#F4D35E', s2:'#141414', s3:'#E63946', students:'1.870',
+      desc:'Lengua de diplomacia, cocina y medicina. Trabajamos la pronunciación desde la primera clase y preparamos los diplomas DELF y DALF con correctoras oficiales.',
+      levels:'A1 → C2', cert:'DELF · DALF · TCF', hours:'Lunes a sábado, de 8:00 a 22:00', teachers:'6 nativos · París, Lyon y Bruselas',
+      word:'flâner', ipa:'/flɑ.ne/', mean:'Pasear sin rumbo fijo, por el puro placer de mirar la ciudad.', next:'B2 · miércoles 13 de enero · 20:00 — quedan 4 plazas', b2:'DELF B2', c1:'DALF C1' },
+    it: { name:'Italiano', hello:'Ciao.', voice:'it-IT', acc:'#F4D35E', ink:'#141414', s1:'#E63946', s2:'#1D3557', s3:'#141414', students:'1.260',
+      desc:'El idioma más agradecido para un hispanohablante: en tres meses mantienes conversaciones reales. Cultura, cine y gastronomía como hilo conductor, y preparación CILS y CELI.',
+      levels:'A1 → C1', cert:'CILS · CELI · PLIDA', hours:'Lunes a jueves, de 9:00 a 21:30', teachers:'5 nativos · Bolonia, Roma y Nápoles',
+      word:'sprezzatura', ipa:'/sprett.tsaˈtuː.ra/', mean:'Elegancia que parece no costar ningún esfuerzo.', next:'A1 · jueves 14 de enero · 18:30 — quedan 5 plazas', b2:'CELI 3', c1:'CELI 4' },
+    zh: { name:'Chino', hello:'你好。', voice:'zh-CN', acc:'#E63946', ink:'#141414', s1:'#F4D35E', s2:'#141414', s3:'#1D3557', students:'900',
+      desc:'Mandarín estándar con pinyin desde el primer día y caracteres a tu ritmo, con tarjetas visuales. Preparamos HSK 1–5 y HSKK, y cuidamos los tonos clase a clase.',
+      levels:'HSK 1 → HSK 5', cert:'HSK · HSKK · YCT', hours:'Lunes a viernes, de 10:00 a 22:00', teachers:'4 nativos · Pekín, Chengdú y Taipéi',
+      word:'加油 · jiāyóu', ipa:'/tɕjá.jǒu/', mean:'«¡Ánimo!». Literalmente, «echa gasolina».', next:'HSK 1 · lunes 18 de enero · 19:30 — quedan 4 plazas', b2:'HSK 4', c1:'HSK 5' }
+  };
+  const langSec = $('.lang-sec'), panel = $('#lang'), tabs = $$('.tab');
+  let current = 'en', swapT;
+  const fill = code => {
+    const d = LANGS[code];
+    $$('[data-k]', panel).forEach(el => {
+      const k = el.dataset.k;
+      if (k === 'ctaLabel') el.textContent = 'Probar ' + d.name.toLowerCase() + ' gratis';
+      else if (d[k] != null) el.textContent = d[k];
+    });
+    $('[data-k="hello"]', panel).lang = code === 'zh' ? 'zh' : code;
+    $('[data-k="word"]', panel).lang = code === 'zh' ? 'zh' : code;
+  };
+  const selectLang = (code, focus) => {
+    if (!LANGS[code]) return;
+    const d = LANGS[code];
+    current = code;
+    tabs.forEach(t => { const on = t.dataset.lang === code; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    panel.setAttribute('aria-labelledby', 'tab-' + code);
+    ['acc','ink','s1','s2','s3'].forEach(k => langSec.style.setProperty('--' + (k === 'ink' ? 'acc-ink' : k), d[k]));
+    panel.dataset.lang = code;
+    clearTimeout(swapT);
+    if (reduce) { fill(code); }
+    else { panel.classList.add('swap'); swapT = setTimeout(() => { fill(code); panel.classList.remove('swap'); }, 300); }
+    if ($('#tlang').value !== code) $('#tlang').value = code;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectLang(t.dataset.lang));
+    t.addEventListener('keydown', e => {
+      let n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectLang(tabs[n].dataset.lang, true); }
+    });
+  });
+
+  /* pronunciation */
+  const listen = $('.listen');
+  if (!('speechSynthesis' in window)) listen.hidden = true;
+  listen.addEventListener('click', () => {
+    const d = LANGS[current];
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(d.word.split(' · ')[0]);
+      u.lang = d.voice; u.rate = .85;
+      u.onend = u.onerror = () => listen.classList.remove('speaking');
+      listen.classList.add('speaking');
+      speechSynthesis.speak(u);
+      setTimeout(() => listen.classList.remove('speaking'), 4000);
+    } catch (err) { listen.classList.remove('speaking'); }
+  });
+
+  /* level test */
+  const QUESTIONS = [
+    { q:'¿Cómo te desenvuelves en una conversación?', o:['Me presento y digo frases sueltas.','Me apaño en un viaje: pedir, preguntar y entender respuestas cortas.','Charlo de temas cotidianos sin preparar lo que voy a decir.','Debato, matizo opiniones y hasta hago bromas.'] },
+    { q:'¿Qué puedes leer sin abrir el diccionario?', o:['Carteles, menús y poco más.','Mensajes y correos sencillos.','Noticias y artículos de opinión.','Informes técnicos, ensayos o una novela.'] },
+    { q:'Pones una serie en versión original. ¿Qué pasa?', o:['Necesito subtítulos en español.','La sigo con subtítulos en el idioma original.','Entiendo la trama sin subtítulos.','Pillo los chistes, los dobles sentidos y los acentos.'] }
+  ];
+  const LEVELS = [
+    { lvl:'A1', name:'Acceso', course:'Primeros pasos', meta:['2 clases / semana','10 semanas','Grupo de 6'], text:'Construirás la base: presentarte, preguntar y entender lo esencial en situaciones cotidianas.' },
+    { lvl:'A2', name:'Plataforma', course:'Base sólida', meta:['2 clases / semana','12 semanas','Grupo de 6'], text:'Ya te defiendes. Ahora toca ganar seguridad, ampliar vocabulario y hablar sin traducir mentalmente.' },
+    { lvl:'B1', name:'Umbral', course:'Conversación con soltura', meta:['3 clases / semana','12 semanas','1 sesión 1:1 al mes'], text:'Te comunicas, pero con frenos. Trabajaremos fluidez, conectores y los errores que ya se te han fosilizado.' },
+    { lvl:'B2', name:'Avanzado', course:'Intermedio alto + examen', meta:['3 clases / semana','14 semanas','Simulacro mensual'], text:'Es el nivel que piden las empresas. Pulimos precisión y te preparamos para certificarlo.' },
+    { lvl:'C1', name:'Dominio operativo', course:'Matices y dominio', meta:['2 clases + 1 tutoría 1:1','16 semanas','Simulacro mensual'], text:'Hablas con soltura. Nos centramos en registro, matices e idiomática para sonar natural en cualquier contexto.' }
+  ];
+  const qbody = $('#qbody'), qcount = $('#qcount'), stepsEls = $$('.steps i'), scaleEls = $$('.scale span');
+  let step = 0, answers = [];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const renderQ = () => {
+    const Q = QUESTIONS[step];
+    qcount.textContent = `Pregunta ${step + 1} de 3`;
+    stepsEls.forEach((s, i) => { s.className = i < step ? 'done' : i === step ? 'cur' : ''; });
+    qbody.innerHTML = `<div class="fade-in"><p class="q">${esc(Q.q)}</p><div class="opts" role="group" aria-label="${esc(Q.q)}">${Q.o.map((o, i) => `<button type="button" class="opt${answers[step] === i ? ' picked' : ''}" data-v="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div></div>
+      <div class="card__foot"><button type="button" class="linkbtn" id="qback" ${step === 0 ? 'disabled' : ''}>← Anterior</button><span class="label">MCER · autoevaluación</span></div>`;
+    $$('.opt', qbody).forEach(b => b.addEventListener('click', () => {
+      answers[step] = +b.dataset.v;
+      $$('.opt', qbody).forEach(x => x.classList.toggle('picked', x === b));
+      setTimeout(() => { if (step < 2) { step++; renderQ(); $('.opt', qbody).focus({ preventScroll: true }); } else renderResult(); }, reduce ? 0 : 260);
+    }));
+    $('#qback').addEventListener('click', () => { if (step > 0) { step--; renderQ(); } });
+  };
+  const renderResult = () => {
+    const score = answers.reduce((a, b) => a + b, 0);
+    const idx = Math.min(4, Math.floor(score / 2));
+    const L = LEVELS[idx], lang = LANGS[$('#tlang').value];
+    const cert = idx === 3 ? ` · Preparación ${lang.b2}` : idx === 4 ? ` · Preparación ${lang.c1}` : '';
+    qcount.textContent = 'Resultado';
+    stepsEls.forEach(s => s.className = 'done');
+    scaleEls.forEach((s, i) => s.classList.toggle('on', i === idx));
+    qbody.innerHTML = `<div class="result fade-in">
+      <div class="result__lvl">${L.lvl}</div>
+      <div><p class="label">Tu nivel estimado de ${lang.name.toLowerCase()}</p><h3>${L.lvl} · ${L.name}</h3><p>${L.text}</p></div>
+      <div class="course"><p class="label">Curso recomendado</p><h4>${lang.name} ${L.lvl} · ${L.course}</h4><ul>${L.meta.map(m => `<li>${m}</li>`).join('')}</ul><p style="font-size:14px">Plan sugerido: ${idx >= 2 ? 'Intensivo' : 'Flexible'}${cert}</p></div>
+      <div class="result__cta"><a class="btn btn--blue" href="#prueba" id="rbook">Reservar clase de prueba</a><button type="button" class="linkbtn" id="redo">Repetir test</button></div>
+    </div>`;
+    $('#redo').addEventListener('click', () => { step = 0; answers = []; scaleEls.forEach(s => s.classList.remove('on')); renderQ(); });
+    $('#rbook').addEventListener('click', () => { $('#flang').value = $('#tlang').value; });
+  };
+  $('#tlang').addEventListener('change', e => {
+    selectLang(e.target.value);
+    if (qcount.textContent === 'Resultado') renderResult();
+  });
+  renderQ();
+
+  /* billing toggle */
+  const billBtns = $$('[data-bill]');
+  billBtns.forEach(b => b.addEventListener('click', () => {
+    const mode = b.dataset.bill;
+    billBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.price b').forEach(p => {
+      p.classList.add('flip');
+      setTimeout(() => { p.textContent = p.dataset[mode]; p.classList.remove('flip'); }, reduce ? 0 : 220);
+    });
+    $$('.price span').forEach(s => s.textContent = mode === 'q' ? '€ / mes · pago trimestral' : '€ / mes');
+  }));
+
+  /* chat sequence */
+  const chat = $('#chat'), msgs = $$('.msg', chat), typing = $('#typing');
+  const playChat = () => {
+    if (reduce) { msgs.forEach(m => m.classList.add('show')); return; }
+    let i = 0;
+    const next = () => {
+      if (i >= msgs.length) { typing.hidden = true; return; }
+      const m = msgs[i];
+      if (!m.classList.contains('msg--me') && i > 0) {
+        typing.hidden = false; m.parentNode.insertBefore(typing, m);
+        setTimeout(() => { typing.hidden = true; m.classList.add("show"); i++; setTimeout(next, 380); }, 650);
+      } else { m.classList.add('show'); i++; setTimeout(next, 600); }
+    };
+    next();
+  };
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { playChat(); cio.disconnect(); } }), { threshold: .3 });
+  cio.observe(chat);
+
+  /* trial form */
+  const form = $('#trial');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#fname').value.trim(), mail = $('#fmail').value.trim(), err = $('#ferr');
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+      err.textContent = !name ? 'Escribe tu nombre, por favor.' : 'Revisa el correo electrónico: parece incompleto.';
+      (!name ? $('#fname') : $('#fmail')).focus();
+      return;
+    }
+    err.textContent = '';
+    const lang = LANGS[$('#flang').value].name.toLowerCase();
+    $('#okTitle').textContent = `¡Hecho, ${name.split(' ')[0]}!`;
+    $('#okText').textContent = `Te enviaremos a ${mail} tres horarios para tu clase de ${lang} de esta semana. Revisa también la carpeta de spam, por si acaso.`;
+    form.classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>

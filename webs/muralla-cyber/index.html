@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muralla — Ciberseguridad para empresas</title>
+<meta name="description" content="Muralla protege a pymes y empresas medianas en España: pentesting, SOC 24/7, formación anti-phishing y adecuación al ENS y NIS2. Solicita tu auditoría gratuita.">
+<meta name="theme-color" content="#05080A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080A'/%3E%3Cpath d='M5 26V11h4v4h3.5v-4h7v4H23v-4h4v15z' fill='%2339FF88'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a href="#top" class="logo" aria-label="Muralla, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V10h5v5h4.5v-5h7v5H24v-5h5v17z" fill="currentColor"/></svg>
+      <span>MURALLA<i class="cursor">_</i></span>
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Principal">
+      <a href="#amenazas">Amenazas</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#casos">Casos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#auditoria" class="btn btn--sm">Auditoría gratuita <span aria-hidden="true">→</span></a>
+    </nav>
+    <span class="nav__status" aria-hidden="true"><b class="dot"></b>SOC online</span>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span>[01]</span> Ciberseguridad ofensiva + defensiva · Madrid</p>
+        <h1 class="hero__title">Encontramos tus brechas <em data-scramble>antes que ellos.</em></h1>
+        <p class="hero__lead">Pentesting, SOC 24/7 y formación para pymes y empresas medianas en España. Detectamos, contenemos y lo documentamos con informes que entiende tu dirección… y tu auditor.</p>
+        <div class="hero__cta">
+          <a href="#auditoria" class="btn">Solicitar auditoría gratuita <span aria-hidden="true">→</span></a>
+          <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+        </div>
+        <ul class="hero__trust" aria-label="Credenciales">
+          <li>OSCP · OSCE · CISSP</li>
+          <li>ENS categoría alta</li>
+          <li>Preparados para NIS2</li>
+        </ul>
+      </div>
+
+      <div class="term" aria-label="Simulación de un análisis de seguridad" role="img">
+        <div class="term__bar">
+          <i></i><i></i><i></i>
+          <span>muralla@soc-mad-01: ~</span>
+          <span class="term__live"><b class="dot dot--red"></b>REC</span>
+        </div>
+        <pre class="term__body" id="termBody" aria-hidden="true"></pre>
+        <div class="term__foot" aria-hidden="true">
+          <span>CPU <b id="cpu">12</b>%</span>
+          <span>PAQ/s <b id="pps">48.210</b></span>
+          <span>TLS 1.3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>▲ Phishing generado con IA <b>+212&nbsp;%</b> interanual</span>
+        <span>▲ El 43&nbsp;% de los ciberataques en España apuntan a pymes</span>
+        <span>■ NIS2 · sanciones de hasta 10&nbsp;M€ o el 2&nbsp;% de la facturación</span>
+        <span>▲ Tiempo medio de rescate: <b>21 días</b> sin operar</span>
+        <span>■ ENS obligatorio para proveedores del sector público</span>
+        <span>▲ Phishing generado con IA <b>+212&nbsp;%</b> interanual</span>
+        <span>▲ El 43&nbsp;% de los ciberataques en España apuntan a pymes</span>
+        <span>■ NIS2 · sanciones de hasta 10&nbsp;M€ o el 2&nbsp;% de la facturación</span>
+        <span>▲ Tiempo medio de rescate: <b>21 días</b> sin operar</span>
+        <span>■ ENS obligatorio para proveedores del sector público</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREAT MAP -->
+  <section class="section map" id="amenazas">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span>[02]</span> Telemetría en vivo</p>
+        <h2 data-scramble>Ahora mismo alguien está llamando a tu puerta.</h2>
+        <p class="sec-head__lead">Nuestro SOC analiza millones de eventos al día. Cada línea que ves es un intento real de entrar en la red de un cliente, detenido en la muralla. (Datos simulados para esta demo.)</p>
+      </header>
+
+      <div class="map__grid reveal">
+        <div class="map__canvas">
+          <svg id="worldMap" viewBox="0 0 1000 500" role="img" aria-label="Mapa estilizado del mundo con ataques que llegan a Madrid y son bloqueados"></svg>
+          <div class="map__legend" aria-hidden="true">
+            <span><b class="dot dot--red"></b>Origen del ataque</span>
+            <span><b class="dot"></b>Nodo protegido</span>
+          </div>
+        </div>
+        <aside class="feed" aria-label="Registro de eventos">
+          <div class="feed__head">
+            <span>event.log</span>
+            <span class="feed__count">Bloqueados hoy <b id="blockedCount">12.408</b></span>
+          </div>
+          <ol class="feed__list" id="feed" aria-live="off"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span>[03]</span> Servicios</p>
+        <h2 data-scramble>Cuatro capas. Una sola muralla.</h2>
+      </header>
+
+      <div class="svc reveal">
+        <div class="svc__tabs" role="tablist" aria-label="Servicios">
+          <button role="tab" id="t-pen" aria-controls="p-pen" aria-selected="true"><span>01</span>pentesting.sh</button>
+          <button role="tab" id="t-soc" aria-controls="p-soc" aria-selected="false" tabindex="-1"><span>02</span>soc_24-7.svc</button>
+          <button role="tab" id="t-for" aria-controls="p-for" aria-selected="false" tabindex="-1"><span>03</span>anti_phishing.edu</button>
+          <button role="tab" id="t-cum" aria-controls="p-cum" aria-selected="false" tabindex="-1"><span>04</span>ens_nis2.cfg</button>
+        </div>
+
+        <div class="svc__panel" role="tabpanel" id="p-pen" aria-labelledby="t-pen">
+          <div>
+            <h3>Pentesting y Red Team</h3>
+            <p>Atacamos tu empresa como lo haría un grupo criminal, pero con contrato, alcance pactado y un informe al final. Web, API, red interna, Wi-Fi, nube y la planta de oficinas si hace falta.</p>
+            <ul class="ticks">
+              <li>Metodología OWASP y PTES, sin escáneres en piloto automático</li>
+              <li>Informe ejecutivo + técnico con pruebas reproducibles</li>
+              <li>Re-test gratuito de las vulnerabilidades corregidas</li>
+            </ul>
+          </div>
+          <dl class="spec">
+            <div><dt>Duración</dt><dd>2–4 semanas</dd></div>
+            <div><dt>Entregable</dt><dd>Informe + sesión de cierre</dd></div>
+            <div><dt>Desde</dt><dd>4.900 €</dd></div>
+          </dl>
+        </div>
+        <div class="svc__panel" role="tabpanel" id="p-soc" aria-labelledby="t-soc" hidden>
+          <div>
+            <h3>SOC gestionado 24/7</h3>
+            <p>Un equipo de analistas en Madrid vigilando tus endpoints, correo, nube y firewall todos los días del año. Cuando algo se mueve, lo aislamos primero y te llamamos después.</p>
+            <ul class="ticks">
+              <li>EDR/XDR desplegado y afinado en menos de 10 días</li>
+              <li>Respuesta a incidentes incluida, sin horas extra</li>
+              <li>Informe mensual en lenguaje de comité de dirección</li>
+            </ul>
+          </div>
+          <dl class="spec">
+            <div><dt>Detección media</dt><dd>4,7 minutos</dd></div>
+            <div><dt>Cobertura</dt><dd>365 días · 24 h</dd></div>
+            <div><dt>Desde</dt><dd>14 € / equipo / mes</dd></div>
+          </dl>
+        </div>
+        <div class="svc__panel" role="tabpanel" id="p-for" aria-labelledby="t-for" hidden>
+          <div>
+            <h3>Formación anti-phishing</h3>
+            <p>El 82&nbsp;% de las brechas empiezan con una persona. Simulamos campañas realistas adaptadas a tu sector y convertimos cada clic en una microlección de tres minutos, no en una bronca.</p>
+            <ul class="ticks">
+              <li>Campañas mensuales con plantillas propias en castellano, catalán y euskera</li>
+              <li>Ranking por departamentos y evolución trimestral</li>
+              <li>Taller presencial para dirección y administración</li>
+            </ul>
+          </div>
+          <dl class="spec">
+            <div><dt>Reducción de clics</dt><dd>−87 % en 6 meses</dd></div>
+            <div><dt>Formato</dt><dd>Online + presencial</dd></div>
+            <div><dt>Desde</dt><dd>3 € / empleado / mes</dd></div>
+          </dl>
+        </div>
+        <div class="svc__panel" role="tabpanel" id="p-cum" aria-labelledby="t-cum" hidden>
+          <div>
+            <h3>Cumplimiento ENS · NIS2 · ISO 27001</h3>
+            <p>Te llevamos de “no sabemos por dónde empezar” a la certificación: análisis de brecha, políticas, registros, evidencias y acompañamiento el día de la auditoría.</p>
+            <ul class="ticks">
+              <li>Gap analysis frente al ENS (RD 311/2022) y la directiva NIS2</li>
+              <li>Documentación lista para auditar, sin plantillas genéricas</li>
+              <li>Delegado de seguridad externo si no tienes uno propio</li>
+            </ul>
+          </div>
+          <dl class="spec">
+            <div><dt>Plazo medio</dt><dd>12–16 semanas</dd></div>
+            <div><dt>Éxito en auditoría</dt><dd>100 % a la primera</dd></div>
+            <div><dt>Desde</dt><dd>7.500 €</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="section metrics" aria-label="Cifras">
+    <div class="wrap metrics__grid">
+      <div class="metric reveal"><b><span data-count="320" data-prefix="+">0</span></b><p>empresas protegidas en España y Portugal</p></div>
+      <div class="metric reveal"><b><span data-count="4.7" data-decimals="1">0</span><small>min</small></b><p>tiempo medio de detección (MTTD)</p></div>
+      <div class="metric reveal"><b><span data-count="99.98" data-decimals="2">0</span><small>%</small></b><p>amenazas contenidas sin interrupción de negocio</p></div>
+      <div class="metric reveal"><b><span data-count="1840" data-prefix="+">0</span></b><p>vulnerabilidades críticas reportadas el último año</p></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span>[04]</span> Método</p>
+        <h2 data-scramble>Del primer escaneo a la tranquilidad.</h2>
+      </header>
+      <ol class="steps">
+        <li class="reveal"><span class="steps__n">00:00</span><h3>Reconocimiento</h3><p>Mapeamos lo que ve un atacante desde fuera: dominios, servicios expuestos, credenciales filtradas y proveedores.</p></li>
+        <li class="reveal"><span class="steps__n">72:00</span><h3>Explotación controlada</h3><p>Intentamos entrar de verdad, dentro de un alcance firmado y sin tocar producción sin tu permiso.</p></li>
+        <li class="reveal"><span class="steps__n">+7 d</span><h3>Informe y plan</h3><p>Priorizamos por impacto en negocio, no por puntuación CVSS. Sabrás qué arreglar el lunes.</p></li>
+        <li class="reveal"><span class="steps__n">∞</span><h3>Vigilancia continua</h3><p>El SOC toma el relevo y la muralla se mantiene en pie mientras tu equipo se dedica a lo suyo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section" id="casos">
+    <div class="wrap">
+      <header class="sec-head sec-head--row reveal">
+        <div>
+          <p class="eyebrow"><span>[05]</span> Casos</p>
+          <h2 data-scramble>Incidentes que no llegaron a titular.</h2>
+        </div>
+        <p class="sec-head__lead">Nombres de clientes anonimizados por contrato. Las cifras, no.</p>
+      </header>
+      <div class="cases">
+        <article class="case reveal">
+          <header><span class="tag">Logística · 420 empleados</span><span class="tag tag--red">Ransomware</span></header>
+          <p class="case__big">38<small>min</small></p>
+          <p class="case__lbl">desde el primer cifrado hasta el aislamiento total</p>
+          <p>Un operador de transporte de Zaragoza recibió un ataque un sábado a las 03:12. El SOC aisló 6 equipos, bloqueó la cuenta comprometida y el lunes la flota salió a su hora.</p>
+          <footer>Transportes Galerna <span>— caso #0219</span></footer>
+        </article>
+        <article class="case reveal">
+          <header><span class="tag">Sanidad privada · 11 clínicas</span><span class="tag tag--amber">Phishing</span></header>
+          <p class="case__big">−87<small>%</small></p>
+          <p class="case__lbl">clics en correos maliciosos en seis meses</p>
+          <p>Con 300 personas en recepción y administración, el correo era la puerta abierta. Campañas mensuales y microformación convirtieron al personal en la primera línea de defensa.</p>
+          <footer>Grupo Clínico Albor <span>— caso #0247</span></footer>
+        </article>
+        <article class="case reveal">
+          <header><span class="tag">Fintech · pagos B2B</span><span class="tag tag--cyan">NIS2</span></header>
+          <p class="case__big">14<small>sem</small></p>
+          <p class="case__lbl">para superar la auditoría NIS2 e ISO 27001</p>
+          <p>Necesitaban demostrar cumplimiento para cerrar una ronda de inversión. Gap analysis, 41 controles implantados y cero no conformidades mayores.</p>
+          <footer>Pagaluz <span>— caso #0261</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT FORM -->
+  <section class="section audit" id="auditoria">
+    <div class="wrap audit__grid">
+      <div class="audit__copy reveal">
+        <p class="eyebrow"><span>[06]</span> Auditoría gratuita</p>
+        <h2 data-scramble>¿Qué ve un atacante cuando mira tu empresa?</h2>
+        <p>En 5 días laborables te enviamos un análisis externo, sin instalar nada y sin compromiso. Solo necesitamos tu dominio.</p>
+        <ul class="ticks">
+          <li>Escaneo de la superficie de ataque expuesta a Internet</li>
+          <li>Búsqueda de credenciales corporativas filtradas</li>
+          <li>Revisión de SPF, DKIM y DMARC de tu correo</li>
+          <li>Informe ejecutivo de 6 páginas + llamada de 30 minutos</li>
+        </ul>
+        <p class="audit__note">Plazas limitadas: realizamos 20 auditorías gratuitas al mes.</p>
+      </div>
+
+      <form class="form reveal" id="auditForm" novalidate>
+        <div class="form__bar"><i></i><i></i><i></i><span>nueva_auditoria.form</span></div>
+        <div class="form__body">
+          <div class="field">
+            <label for="f-name">nombre</label>
+            <input id="f-name" name="nombre" type="text" autocomplete="name" required placeholder="Lucía Ferrer">
+          </div>
+          <div class="field">
+            <label for="f-company">empresa</label>
+            <input id="f-company" name="empresa" type="text" autocomplete="organization" required placeholder="Tu empresa S.L.">
+          </div>
+          <div class="field">
+            <label for="f-email">email corporativo</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="lucia@tuempresa.es">
+          </div>
+          <div class="field">
+            <label for="f-domain">dominio principal</label>
+            <input id="f-domain" name="dominio" type="text" required placeholder="tuempresa.es">
+          </div>
+          <div class="field field--full">
+            <label for="f-size">nº de empleados</label>
+            <select id="f-size" name="empleados">
+              <option>1 – 25</option>
+              <option selected>26 – 100</option>
+              <option>101 – 500</option>
+              <option>Más de 500</option>
+            </select>
+          </div>
+          <fieldset class="field field--full chips">
+            <legend>¿qué te preocupa?</legend>
+            <label><input type="checkbox" name="p" value="ransomware" checked><span>Ransomware</span></label>
+            <label><input type="checkbox" name="p" value="phishing"><span>Phishing</span></label>
+            <label><input type="checkbox" name="p" value="ens"><span>ENS / NIS2</span></label>
+            <label><input type="checkbox" name="p" value="web"><span>Web y apps</span></label>
+          </fieldset>
+          <label class="consent field--full"><input type="checkbox" required id="f-ok"> Acepto que Muralla me contacte para esta auditoría.</label>
+          <button type="submit" class="btn btn--block field--full">Ejecutar solicitud <span aria-hidden="true">↵</span></button>
+          <p class="form__err field--full" id="formErr" role="alert"></p>
+        </div>
+        <div class="form__ok" id="formOk" hidden tabindex="-1">
+          <pre><span class="g">[✓]</span> Solicitud registrada
+<span class="g">[✓]</span> Ticket <b id="ticket">MRL-0000</b> asignado
+<span class="c">[i]</span> Un analista te escribirá en menos de 24 h laborables.
+
+STATUS: <span class="g">EN COLA</span><span class="cursor">▌</span></pre>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span>[07]</span> Preguntas frecuentes</p>
+        <h2 data-scramble>man muralla</h2>
+      </header>
+      <div class="faq__list reveal">
+        <details>
+          <summary>¿Somos demasiado pequeños para que nos ataquen?</summary>
+          <p>No. Los ataques automatizados no eligen por tamaño, eligen por facilidad. Las pymes suelen tener menos defensas y menos capacidad de aguantar semanas sin operar, por eso son el objetivo favorito del ransomware.</p>
+        </details>
+        <details>
+          <summary>¿El pentesting puede tumbar nuestros sistemas?</summary>
+          <p>Trabajamos con un alcance firmado, ventanas horarias pactadas y pruebas no destructivas por defecto. Cualquier acción con riesgo de impacto se consulta antes con tu responsable técnico.</p>
+        </details>
+        <details>
+          <summary>¿Qué es NIS2 y me afecta?</summary>
+          <p>Es la directiva europea que amplía las obligaciones de ciberseguridad a miles de empresas de sectores como transporte, sanidad, alimentación, industria o servicios digitales. Si facturas más de 10 M€ o tienes más de 50 empleados en esos sectores, probablemente sí. Te lo confirmamos en la auditoría.</p>
+        </details>
+        <details>
+          <summary>¿Necesitamos un equipo de IT propio para contratar el SOC?</summary>
+          <p>No. Muchos clientes tienen un único técnico o un proveedor externo. Nos coordinamos con quien haya y asumimos la vigilancia, la respuesta y la parte de seguridad que no les da tiempo a cubrir.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si ya estamos sufriendo un incidente?</summary>
+          <p>Llama a la línea de incidentes 24 h. Activamos respuesta de emergencia aunque no seas cliente, contenemos el ataque y te ayudamos con la notificación a la AEPD y al INCIBE-CERT si corresponde.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__in reveal">
+      <p class="cta-band__k">$ ./proteger --empresa=la-tuya</p>
+      <a href="#auditoria" class="btn">Empezar ahora <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V10h5v5h4.5v-5h7v5H24v-5h5v17z" fill="currentColor"/></svg><span>MURALLA</span></a>
+      <p>Ciberseguridad para empresas que prefieren no salir en las noticias.</p>
+      <p class="footer__hot"><b class="dot dot--red"></b> Línea de incidentes 24 h · <a href="tel:+34900000000">+34 900 000 000</a></p>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul><li><a href="#servicios">Pentesting</a></li><li><a href="#servicios">SOC 24/7</a></li><li><a href="#servicios">Anti-phishing</a></li><li><a href="#servicios">ENS · NIS2</a></li></ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul><li><a href="mailto:hola@murallacyber.es">hola@murallacyber.es</a></li><li><a href="tel:+34910000000">+34 910 00 00 00</a></li><li>Calle de Ejemplo 00, Madrid</li></ul>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <ul><li><a href="#">LinkedIn</a></li><li><a href="#">Mastodon</a></li><li><a href="#">GitHub</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <span>© 2026 Muralla Ciberseguridad S.L. · Marca ficticia</span>
+    <span class="credit">Concepto web diseñado por <a href="../../">Himmel</a></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

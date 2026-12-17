@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himmel — Estudio de diseño web, SaaS, TMS, diseño gráfico y publicidad</title>
+  <meta name="description" content="Himmel es un estudio digital que diseña y desarrolla webs, software SaaS, sistemas de gestión de transporte (TMS), identidad visual y campañas de publicidad.">
+  <meta name="theme-color" content="#111111">
+  <script>
+    document.documentElement.classList.add('js');
+    // If main.js never runs, show the content without animations
+    setTimeout(function () { if (!window.himmelReady) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Himmel — Diseño web, SaaS, TMS, branding y publicidad">
+  <meta property="og:description" content="Webs, software a medida y marcas que comunican con claridad. Estudio digital con base en León, España.">
+  <meta property="og:image" content="https://supermansincapa.github.io/himmel/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='32' cy='34' r='14' fill='none' stroke='%239BC4E8' stroke-width='4'/%3E%3Cpath d='M10 40h44' stroke='%23F5F2EC' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <nav id="nav" aria-label="Principal">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Himmel — inicio">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 25h30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Himmel</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about" class="nav-link">Estudio</a></li>
+        <li><a href="#services" class="nav-link">Servicios</a></li>
+        <li><a href="#full-portfolio" class="nav-link">Proyectos</a></li>
+        <li><a href="#process" class="nav-link">Proceso</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Hablemos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section id="hero">
+      <div class="hero-sky" aria-hidden="true">
+        <span class="sky-orb sky-orb-1"></span>
+        <span class="sky-orb sky-orb-2"></span>
+        <span class="sky-horizon"></span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="hero-label reveal" data-delay="0">Estudio digital — Diseño · Software · Publicidad</p>
+          <h1 class="hero-name reveal" data-delay="200">Himmel</h1>
+          <p class="hero-title reveal" data-delay="400">Diseño Web <span class="sep">/</span> Desarrollo SaaS <span class="sep">/</span> TMS <span class="sep">/</span> Diseño Gráfico <span class="sep">/</span> Publicidad</p>
+          <p class="hero-sub reveal" data-delay="600">Diseñamos y desarrollamos <span class="rotator" id="rotator" aria-live="polite">webs que convierten</span><br>con enfoque estratégico, estético y funcional.</p>
+          <p class="hero-manifesto reveal" data-delay="800">"Del primer boceto al producto en producción, sin perder la claridad por el camino."</p>
+          <div class="hero-cta reveal" data-delay="1000">
+            <a href="#full-portfolio" class="btn btn-solid">Ver proyectos</a>
+            <a href="#contact" class="btn btn-outline">Pide presupuesto</a>
+          </div>
+        </div>
+        <div class="hero-meta reveal" data-delay="1200">
+          <div class="meta-item"><span class="meta-label">Base en</span><span class="meta-value">León, España</span></div>
+          <div class="meta-item"><span class="meta-label">Trabajamos</span><span class="meta-value">En remoto, para todo el mundo</span></div>
+          <div class="meta-item"><span class="meta-label">Disponibilidad</span><span class="meta-value"><span class="status-dot" aria-hidden="true"></span>Aceptando proyectos</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll reveal" data-delay="1400"><span>Desliza</span><div class="scroll-line"></div></div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Diseño web</span><i>✦</i><span>Desarrollo SaaS</span><i>✦</i><span>TMS</span><i>✦</i><span>Branding</span><i>✦</i><span>Diseño gráfico</span><i>✦</i><span>Publicidad</span><i>✦</i><span>UX / UI</span><i>✦</i><span>Visualización 3D</span><i>✦</i>
+        <span>Diseño web</span><i>✦</i><span>Desarrollo SaaS</span><i>✦</i><span>TMS</span><i>✦</i><span>Branding</span><i>✦</i><span>Diseño gráfico</span><i>✦</i><span>Publicidad</span><i>✦</i><span>UX / UI</span><i>✦</i><span>Visualización 3D</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <span class="section-label">El estudio</span>
+        </div>
+        <div class="about-grid">
+          <div class="about-stats reveal-up">
+            <div class="stat"><span class="stat-num" data-count="8">0</span><span class="stat-label">años diseñando marcas, webs y producto digital</span></div>
+            <div class="stat"><span class="stat-num" data-count="30" data-suffix="+">0</span><span class="stat-label">marcas y clientes acompañados</span></div>
+            <div class="stat"><span class="stat-num" data-count="58" id="statProjects">0</span><span class="stat-label">proyectos en este porfolio</span></div>
+            <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">disciplinas bajo un mismo equipo</span></div>
+          </div>
+          <div class="about-text reveal-up" data-delay="150">
+            <h2 class="about-heading">Un estudio multidisciplinar donde diseño, tecnología y estrategia trabajan como un solo equipo.</h2>
+            <p>En Himmel unimos diseño web, desarrollo de software a medida, sistemas de gestión de transporte, identidad visual y publicidad. Así una marca, su web, su producto digital y sus campañas hablan el mismo idioma —y nadie tiene que coordinar cinco proveedores distintos.</p>
+            <p>Trabajamos con empresas de logística, despachos profesionales, comercios online, hostelería y marcas personales. Nos interesan las soluciones limpias, funcionales y memorables, con atención al detalle y pensamiento estratégico: sistemas coherentes, no piezas aisladas, que comuniquen con claridad y perduren en el tiempo.</p>
+            <div class="about-creds">
+              <span class="creds-title">Dirección creativa — Xander Acosta</span>
+              <div class="cred"><span class="cred-year">2024—2025</span><span class="cred-school">TECH — Máster en Animación 3D, Realidad Virtual y Experiencias Interactivas</span></div>
+              <div class="cred"><span class="cred-year">2022—2024</span><span class="cred-school">ESDESIGN / VIU — Máster en Diseño de Interiores</span></div>
+              <div class="cred"><span class="cred-year">2016—2021</span><span class="cred-school">ISDi — Grado en Diseño Industrial y de Producto</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <span class="section-label">Servicios</span>
+        </div>
+        <div class="services-intro reveal-up">
+          <h2 class="services-heading">Cinco disciplinas, un mismo criterio: que funcione, que se entienda y que se recuerde.</h2>
+        </div>
+        <div class="services-list" id="servicesList">
+          <article class="service reveal-up" data-delay="0">
+            <button class="service-head" aria-expanded="false">
+              <span class="service-num">01</span>
+              <span class="service-title">Diseño Web</span>
+              <span class="service-short">Webs y landings que convierten</span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <p>Webs corporativas, landing pages y tiendas online rápidas, accesibles y pensadas para convertir visitas en clientes. Diseñamos la experiencia completa: arquitectura, contenidos, interfaz y desarrollo.</p>
+                <ul class="service-tags"><li>Landing pages</li><li>Webs corporativas</li><li>eCommerce</li><li>UX / UI</li><li>SEO técnico</li><li>Mantenimiento</li></ul>
+                <a href="#full-portfolio" class="service-link" data-filter-link="web">Ver proyectos web →</a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal-up" data-delay="80">
+            <button class="service-head" aria-expanded="false">
+              <span class="service-num">02</span>
+              <span class="service-title">Desarrollo SaaS</span>
+              <span class="service-short">Software a medida, de la idea al producto</span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <p>Convertimos procesos de negocio en producto digital: prototipo, MVP y software en producción con paneles de gestión, roles de usuario, suscripciones e integraciones con las herramientas que ya usas.</p>
+                <ul class="service-tags"><li>Prototipos y MVP</li><li>Paneles de gestión</li><li>Apps web</li><li>APIs e integraciones</li><li>Suscripciones</li><li>Evolución continua</li></ul>
+                <a href="#full-portfolio" class="service-link" data-filter-link="web">Ver DM2GO y otros productos →</a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal-up" data-delay="160">
+            <button class="service-head" aria-expanded="false">
+              <span class="service-num">03</span>
+              <span class="service-title">TMS</span>
+              <span class="service-short">Gestión de transporte y logística</span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <p>Sistemas de gestión de transporte a medida: despacho de cargas, asignación de conductores, seguimiento de envíos en tiempo real, documentación y facturación en un único flujo de trabajo, con portal de tracking para tus clientes.</p>
+                <ul class="service-tags"><li>Despacho de cargas</li><li>Tracking de envíos</li><li>Gestión de flota</li><li>Documentación</li><li>Facturación</li><li>Portal de cliente</li></ul>
+                <a href="#full-portfolio" class="service-link" data-filter-link="web">Ver DM2GO y Dicom →</a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal-up" data-delay="240">
+            <button class="service-head" aria-expanded="false">
+              <span class="service-num">04</span>
+              <span class="service-title">Diseño Gráfico</span>
+              <span class="service-short">Branding, identidad y visualización 3D</span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <p>Identidades visuales completas: logotipo, sistema gráfico, papelería, packaging y editorial. Y cuando el proyecto lo pide, visualización 3D de espacios, stands y escenografías.</p>
+                <ul class="service-tags"><li>Logotipo</li><li>Manual de marca</li><li>Packaging</li><li>Editorial</li><li>Señalética</li><li>Visualización 3D</li></ul>
+                <a href="#full-portfolio" class="service-link" data-filter-link="branding">Ver proyectos de branding →</a>
+              </div>
+            </div>
+          </article>
+          <article class="service reveal-up" data-delay="320">
+            <button class="service-head" aria-expanded="false">
+              <span class="service-num">05</span>
+              <span class="service-title">Publicidad</span>
+              <span class="service-short">Campañas online y offline</span>
+              <span class="service-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-body">
+              <div class="service-body-inner">
+                <p>Creatividades y campañas que se ven y se recuerdan: piezas para redes sociales y anuncios, email marketing, cartelería, vinilos, gran formato y materiales para ferias y puntos de venta.</p>
+                <ul class="service-tags"><li>Social ads</li><li>Email marketing</li><li>Cartelería</li><li>Gran formato</li><li>Stands y ferias</li><li>Material PLV</li></ul>
+                <a href="#contact" class="service-link">Planifiquemos tu campaña →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE / SECTORS ========== -->
+    <section id="experience">
+      <div class="container">
+        <div class="experience-grid">
+          <div class="experience-headline reveal-up">
+            <span class="experience-label">Trayectoria</span>
+            <h2 class="experience-number">8</h2>
+            <p class="experience-years">años de experiencia<br>en diseño multidisciplinar</p>
+          </div>
+          <div class="experience-body reveal-up" data-delay="150">
+            <div class="experience-roles">
+              <div class="role">
+                <span class="role-title">Logística y transporte</span>
+                <span class="role-company">DM2GO · Dicom · Evoship</span>
+                <p class="role-desc">Software de despacho, portales de seguimiento de envíos y comunicación comercial para empresas de transporte.</p>
+              </div>
+              <div class="role">
+                <span class="role-title">Despachos y servicios profesionales</span>
+                <span class="role-company">Del Río Law Group · Dr. Maidiel Delgado · 90 Miles Executive Travel</span>
+                <p class="role-desc">Webs corporativas e identidades que transmiten confianza desde el primer vistazo.</p>
+              </div>
+              <div class="role">
+                <span class="role-title">eCommerce y retail</span>
+                <span class="role-company">Laptop Battery HQ · HQ Parfums · Beauty Store · Shopi Mobil</span>
+                <p class="role-desc">Tiendas online, fichas de producto, apps y email marketing orientados a la venta.</p>
+              </div>
+              <div class="role">
+                <span class="role-title">Hostelería, espacios y eventos</span>
+                <span class="role-company">Hotel de Campo · Restaurante Clásico · Stand FILH · GEventPO</span>
+                <p class="role-desc">Visualización 3D de interiores, stands y escenografías, y branding para eventos y restauración.</p>
+              </div>
+            </div>
+            <div class="experience-extra">
+              <div class="extra-block">
+                <span class="extra-label">Idiomas</span>
+                <span class="extra-value">Español — Nativo</span>
+                <span class="extra-value">Inglés — Profesional</span>
+              </div>
+              <div class="extra-block">
+                <span class="extra-label">Herramientas y tecnología</span>
+                <span class="extra-value">Figma · Adobe Illustrator · Photoshop</span>
+                <span class="extra-value">HTML · CSS · JavaScript · React · Drupal</span>
+                <span class="extra-value">Visualización 3D y renderizado</span>
+                <span class="extra-value">Flujos de diseño asistidos por IA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FULL PORTFOLIO ========== -->
+    <section id="full-portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <span class="section-label">Proyectos</span>
+        </div>
+        <div class="portfolio-intro reveal-up">
+          <h2 class="portfolio-heading">Todos los proyectos — <span class="portfolio-count" id="portfolioCount">0</span> trabajos entre web, branding y 3D.</h2>
+          <p class="portfolio-note" id="portfolioNote">Los proyectos web se abren como webs reales y navegables en una pestaña nueva.</p>
+        </div>
+        <div class="filter-bar reveal-up" data-delay="100" role="toolbar" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-btn" data-filter="web" aria-pressed="false">Diseño web</button>
+          <button class="filter-btn" data-filter="branding" aria-pressed="false">Branding</button>
+          <button class="filter-btn" data-filter="3d" aria-pressed="false">3D</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+        <div class="portfolio-more">
+          <button class="btn btn-outline" id="loadMore" hidden>Ver más proyectos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <span class="section-label">Proceso</span>
+        </div>
+        <div class="process-grid">
+          <div class="process-step reveal-up" data-delay="0">
+            <span class="process-num">01</span>
+            <h3 class="process-title">Descubrimiento</h3>
+            <p>Entendemos tu negocio, tus clientes y tus objetivos. Definimos alcance, prioridades y cómo vamos a medir el éxito.</p>
+          </div>
+          <div class="process-step reveal-up" data-delay="100">
+            <span class="process-num">02</span>
+            <h3 class="process-title">Diseño</h3>
+            <p>Arquitectura, prototipos e interfaz. Validamos contigo cada paso antes de escribir una sola línea de código.</p>
+          </div>
+          <div class="process-step reveal-up" data-delay="200">
+            <span class="process-num">03</span>
+            <h3 class="process-title">Desarrollo</h3>
+            <p>Construimos con tecnología sólida y entregas frecuentes, para que veas el avance real desde la primera semana.</p>
+          </div>
+          <div class="process-step reveal-up" data-delay="300">
+            <span class="process-num">04</span>
+            <h3 class="process-title">Lanzamiento y crecimiento</h3>
+            <p>Publicamos, medimos y seguimos mejorando: soporte, nuevas funcionalidades y campañas para hacer crecer el proyecto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== APPROACH ========== -->
+    <section id="approach">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <span class="section-label">Nuestro enfoque</span>
+        </div>
+        <div class="approach-list">
+          <div class="approach-item reveal-up" data-delay="0">
+            <span class="approach-num">i</span>
+            <h2 class="approach-text">Claridad antes que decoración.</h2>
+          </div>
+          <div class="approach-item reveal-up" data-delay="100">
+            <span class="approach-num">ii</span>
+            <h2 class="approach-text">Función antes que tendencia.</h2>
+          </div>
+          <div class="approach-item reveal-up" data-delay="200">
+            <span class="approach-num">iii</span>
+            <h2 class="approach-text">Sistemas antes que piezas aisladas.</h2>
+          </div>
+          <div class="approach-item reveal-up" data-delay="300">
+            <span class="approach-num">iv</span>
+            <h2 class="approach-text">Emoción a través de la precisión.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-inner reveal-up">
+            <span class="section-label">Contacto</span>
+            <h2 class="contact-heading">¿Tienes un proyecto en mente? Construyámoslo juntos.</h2>
+            <p class="contact-lead">Cuéntanos qué necesitas —una web, un software a medida, un TMS, una marca o una campaña— y te respondemos con una propuesta clara.</p>
+            <div class="contact-links">
+              <a href="mailto:xander4as@gmail.com?subject=Proyecto%20con%20Himmel" class="contact-email">xander4as@gmail.com</a>
+              <a href="tel:+34691797871" class="contact-line">+34 691 797 871</a>
+              <a href="https://wa.me/34691797871" class="contact-line" target="_blank" rel="noopener">WhatsApp ↗</a>
+              <span class="contact-line muted">León, España</span>
+            </div>
+          </div>
+          <form class="contact-form reveal-up" data-delay="150" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cf-name">Nombre</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Tu nombre">
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="tu@empresa.com">
+            </div>
+            <div class="field">
+              <span class="field-label" id="cf-service-label">¿Qué necesitas?</span>
+              <div class="chips" role="group" aria-labelledby="cf-service-label">
+                <label class="chip"><input type="checkbox" name="service" value="Diseño web"><span>Diseño web</span></label>
+                <label class="chip"><input type="checkbox" name="service" value="Desarrollo SaaS"><span>SaaS</span></label>
+                <label class="chip"><input type="checkbox" name="service" value="TMS"><span>TMS</span></label>
+                <label class="chip"><input type="checkbox" name="service" value="Diseño gráfico / branding"><span>Branding</span></label>
+                <label class="chip"><input type="checkbox" name="service" value="Publicidad"><span>Publicidad</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-msg">Cuéntanos tu proyecto</label>
+              <textarea id="cf-msg" name="message" rows="4" required placeholder="Objetivos, plazos, presupuesto aproximado…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-solid">Enviar mensaje</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de proyecto">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">&#10094;</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente">&#10095;</button>
+    <div class="lightbox-hint" id="lightboxHint">Scroll para zoom · Arrastra para mover · Doble clic para reiniciar</div>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg">
+      <div class="lightbox-caption">
+        <span class="lightbox-title" id="lightboxTitle"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Himmel</span>
+      <span>Diseño Web / SaaS / TMS / Diseño Gráfico / Publicidad</span>
+      <a href="#hero" class="footer-top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

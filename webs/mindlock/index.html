@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mindlock — Overcome Your Technology Addiction</title>
+<meta name="description" content="Mindlock is a timer padlock that locks away your phone and tablet so you can focus, get more done and reclaim your time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6e4e1'/%3E%3Cpath d='M22 30V20a10 10 0 0 1 20 0v10' fill='none' stroke='%23222' stroke-width='5'/%3E%3Crect x='14' y='28' width='36' height='28' rx='9' fill='%23222'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%2300b9ee'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@300;400;500;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500&text=Y&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e6e4e1; --ink:#1d1d1d; --text:#333; --muted:#555; --soft:#666; --line:#a9a9a9;
+  --blue:#00b9ee; --blue-dark:#0083a8; --blue-hover:#14c6fb;
+  --head:'Jura', 'Advent Pro', 'Trebuchet MS', sans-serif; /* Jura is subset to the capital Y only */
+  --body:'Source Sans 3', 'Myriad Pro', 'Segoe UI', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--body);color:var(--text);background:#fff;font-size:17px;line-height:1.3;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0 0 .55em}
+h1,h2,h3{font-family:var(--head);font-weight:300;color:var(--ink);margin:0;letter-spacing:.2px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px;box-sizing:content-box}
+.grey{background:var(--bg)}
+.center{text-align:center}
+.sec-title{font-size:52px;line-height:1.12;text-align:center}
+
+/* demo notice */
+.demo-bar{background:#1b1b1b;color:#cfcfcf;font:12px/1.5 var(--body);padding:7px 16px;text-align:center}
+.demo-bar a{color:#fff;margin-left:10px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);white-space:nowrap}
+.demo-bar a:hover{border-color:#fff}
+
+/* header */
+.site-head{background:#fff;height:53px;display:flex;align-items:center}
+.site-head .wrap{width:100%;display:flex;align-items:center;justify-content:space-between}
+.logo img{width:142px;height:auto}
+.head-cta{font:500 17px/1 var(--head);color:var(--muted);text-decoration:none;letter-spacing:.5px;display:flex;align-items:center;gap:8px;padding:6px 0}
+.head-cta:hover{color:var(--blue-dark)}
+
+/* buttons */
+.btn{display:inline-block;font-family:var(--head);font-weight:500;color:#fff;background:var(--blue);text-decoration:none;border:0;cursor:pointer;
+  border-radius:999px;box-shadow:0 3px 0 var(--blue-dark);transition:background .2s, transform .15s, box-shadow .15s;text-align:center;letter-spacing:.2px}
+.btn:hover{background:var(--blue-hover)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--blue-dark)}
+.btn:focus-visible{outline:3px solid #0b5e78;outline-offset:3px}
+.btn-sm{font-size:19px;line-height:25px;padding:1px 19px 2px;min-width:119px}
+.btn-lg{font-size:31px;line-height:43px;padding:0 30px 2px;min-width:280px}
+.btn-xl{font-size:31px;line-height:43px;padding:0 30px 2px;min-width:430px}
+
+/* hero */
+.hero{min-height:600px;padding:80px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,680px) 1fr;align-items:start}
+.hero h1{font-size:52px;line-height:1.1;text-align:center;padding:0 10px}
+.features{list-style:none;margin:58px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:100px;row-gap:14px}
+.features li{display:flex;align-items:center;gap:22px;font:300 26px/44px var(--head);color:var(--soft)}
+.features li:last-child{flex-basis:100%;justify-content:center}
+.features svg{width:44px;height:44px;flex:none;stroke:#777;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero-copy{margin:72px auto 0;max-width:650px;text-align:center;color:var(--text);line-height:1.27}
+.hero-product{display:flex;flex-direction:column;align-items:center;margin-top:-28px}
+.hero-product img{width:205px}
+.hero-product .btn{margin-top:4px}
+
+/* did you know */
+.facts{padding:78px 0 0;position:relative;overflow:hidden}
+.facts .sec-title{margin-bottom:52px}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px}
+.fact{position:relative;text-align:center;font-size:23px;line-height:29px;color:#3a3a3a;padding:0 6px 42px;min-height:180px}
+.fact strong{font-weight:600}
+.fact p{position:relative;z-index:1;margin:0 auto;max-width:222px}
+.fact-bg{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);width:200px;height:200px;stroke:#f3f3f3;stroke-width:9;fill:none;stroke-linecap:round;stroke-linejoin:round;z-index:0}
+
+/* solution */
+.solution{position:relative;overflow:hidden;padding:52px 0 64px}
+.solution .wrap{position:relative;z-index:1;text-align:right}
+.solution p{font-size:17.5px;line-height:22px;margin:0 0 8px;color:#333}
+.solution .big1{font:300 38px/1.2 var(--head);color:#555;margin:14px 0 6px}
+.solution .big2{font:300 52px/1.15 var(--head);color:var(--ink);padding-right:6px}
+.sol-art{position:absolute;left:max(20px, calc(50% - 510px));bottom:0;width:260px;height:350px;pointer-events:none}
+.sol-art svg{position:absolute;left:-2px;top:0;width:250px;height:240px;stroke:#efeeeb;stroke-width:17;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.sol-lock{position:absolute;left:-18px;bottom:0;width:205px;height:138px;overflow:hidden}
+.sol-lock img{position:absolute;left:0;top:-149px;width:205px;max-width:none}
+
+/* reclaim */
+.reclaim{padding:78px 0 58px}
+.reclaim .sec-title{margin-bottom:22px}
+.reclaim p{max-width:980px;margin:0 auto 9px;text-align:center;line-height:21px}
+
+/* how */
+.how{padding:76px 0 78px}
+.how .sec-title{margin-bottom:22px}
+.steps{list-style:none;margin:0 auto;padding:0 0 0 50px;max-width:970px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:62px 1fr;column-gap:50px;align-items:center;min-height:62px;margin-top:26px;font-size:23.5px;line-height:29px;color:var(--muted)}
+.steps li:first-child{margin-top:28px}
+.steps svg{width:62px;height:62px;stroke:#555;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.steps .n{display:inline-block;min-width:36px}
+
+/* benefits */
+.benefits{padding:82px 0 82px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 38px}
+.card{border:1px solid var(--line);border-radius:22px;padding:18px 20px 24px;text-align:center;color:var(--muted);background:#fff;transition:transform .25s, box-shadow .25s, border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.08);border-color:#8e8e8e}
+.card h3{font-size:33px;line-height:36px;color:var(--muted);margin:0 0 20px;min-height:72px;display:flex;align-items:center;justify-content:center}
+.card p{font-size:17.5px;line-height:21.5px;margin:0 0 9px}
+.cards .w3{width:302px;min-height:368px}
+.cards .w2{width:438px;min-height:296px}
+.cards .w2 h3{min-height:0;margin:8px 0 26px}
+.reassure{text-align:center;font-size:23px;color:#222;margin:46px 0 22px}
+
+/* new time */
+.newtime{padding:76px 0 64px}
+.newtime .lead{text-align:center;font-size:22px;color:#333;margin:30px 0 0}
+.bubbles{position:relative;max-width:1020px;height:360px;margin:20px auto 0}
+.bubble{position:absolute;width:240px;height:240px;margin:-120px 0 0 -120px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font:400 31px/44px var(--head);color:#606060;transition:color .25s}
+.bubble svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#a3a3a3;stroke-width:1.2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1), stroke .25s}
+.bubble:hover{color:#222}
+.bubble:hover svg{transform:rotate(40deg);stroke:var(--blue)}
+.bubble span{position:relative;max-width:205px}
+.newtime .bottom{text-align:center;font-size:22px;color:#333;margin:4px 0 0}
+
+/* offer */
+.offer{padding:82px 0 0}
+.offer .sec-title{margin-bottom:24px}
+.offer .intro{text-align:center;font-size:22px;line-height:29px;color:#333;max-width:990px;margin:0 auto 0}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:40px auto 0;max-width:980px}
+.price{border:1px solid var(--line);border-radius:18px;width:177px;height:76px;display:flex;align-items:center;justify-content:center;font:300 45px/1 var(--body);color:#555;letter-spacing:-.5px;flex:none}
+.price.old{position:relative}
+.price.old::after{content:"";position:absolute;left:22px;right:20px;top:50%;height:2px;background:#555;transform:rotate(-9deg)}
+.connector{flex:1;height:1px;background:#999;margin:0 9px}
+.coupon{flex:none;width:362px;height:52px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--blue);font:400 28px/1 'Helvetica Neue', Arial, var(--body);letter-spacing:.3px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;transition:border-color .2s, background .2s;position:relative}
+.coupon:hover{border-color:var(--blue);background:#f4fcff}
+.coupon:focus-visible{outline:3px solid #0b5e78;outline-offset:3px}
+.coupon .hint{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font:600 12px/1 var(--body);letter-spacing:1px;color:#888;text-transform:uppercase;white-space:nowrap}
+.offer .cta{text-align:center;margin-top:47px}
+.note{text-align:center;margin-top:20px;color:#555}
+.note b{display:block;font-weight:600;font-size:16px;letter-spacing:.3px;margin-bottom:9px}
+.note span{font-size:16.5px;color:#444}
+.rule{border:0;border-top:1px solid var(--line);margin:76px auto 0;max-width:980px}
+
+/* guarantee */
+.guarantee{padding:62px 0 76px}
+.guarantee .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.g-left{text-align:center;padding-right:30px}
+.g-left h2{font-size:52px;line-height:1.1}
+.g-badge{position:relative;width:360px;height:224px;margin:4px auto 6px}
+.g-badge svg{width:100%;height:100%;fill:none;stroke:#a5a5a5;stroke-width:1.3}
+.g-badge span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 54px/1 var(--body);color:#444;letter-spacing:-1px;padding-bottom:6px}
+.g-right{text-align:center;font-size:22.5px;line-height:29px;color:#222;max-width:430px;margin:0 auto}
+.g-right p{margin:0 0 29px}
+
+/* message */
+.message{padding:78px 0 84px}
+.message .sec-title{margin-bottom:40px}
+.letter{border:1px solid var(--line);border-radius:24px;padding:46px 40px 44px;text-align:center;color:var(--muted);font-size:22.5px;line-height:29px;position:relative}
+.letter .from{font-size:21px;margin-bottom:44px}
+.letter p{margin:0 0 29px}
+.letter strong{font-weight:600}
+.letter .sign{display:flex;justify-content:flex-end;padding-right:80px;margin-top:40px}
+.letter .sign img{width:190px}
+
+/* final */
+.final{position:relative;padding:0 0 0}
+.final .wrap{display:grid;grid-template-columns:300px 1fr;align-items:center;min-height:276px}
+.final-lock{position:relative;height:100%}
+.final-lock img{position:absolute;left:115px;bottom:0;width:190px;z-index:3}
+.final-cta{text-align:center;padding:60px 0 64px}
+.final-cta h2{font-size:52px;margin-bottom:22px}
+.site-foot{border-top:1px solid var(--line);max-width:980px;margin:0 auto;padding:44px 0 22px;text-align:center;font-size:14px;line-height:25px;color:#8a8a8a}
+.site-foot nav a{text-decoration:none;color:#8a8a8a}
+.site-foot nav a:hover{color:var(--blue-dark)}
+.site-foot nav i{font-style:normal;padding:0 4px;color:#aaa}
+.credit{text-align:center;font-size:12px;color:#999;padding:4px 16px 26px}
+.credit a{color:#777}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#1d1d1d;color:#fff;padding:13px 20px;border-radius:14px;font-size:15.5px;line-height:1.35;max-width:min(92vw,460px);box-shadow:0 10px 30px rgba(0,0,0,.25);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s, visibility .35s;z-index:50;opacity:0;visibility:hidden;display:flex;gap:12px;align-items:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast svg{flex:none;width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2.2}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1060px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 260px}
+  .features{column-gap:60px}
+  .cards .w3{width:calc((100% - 76px)/3)}
+  .cards .w2{width:calc((100% - 38px)/2);max-width:438px}
+  .bubbles{transform:scale(.9);transform-origin:top center;height:330px}
+  .btn-xl{min-width:0}
+}
+@media (max-width:900px){
+  .sec-title,.hero h1,.g-left h2,.final-cta h2{font-size:42px}
+  .hero{padding:48px 0 50px;min-height:0}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-product{margin:36px 0 0}
+  .hero-product img{width:150px}
+  .features{margin-top:36px}
+  .hero-copy{margin-top:40px}
+  .facts-grid{grid-template-columns:repeat(2,1fr);row-gap:10px}
+  .fact{min-height:170px}
+  .solution .wrap{text-align:center}
+  .solution .big2{padding:0}
+  .sol-art{opacity:.35;left:-40px}
+  .steps{padding:0}
+  .steps li{column-gap:28px;font-size:21px;line-height:27px}
+  .cards .w3,.cards .w2{width:100%;max-width:520px;min-height:0}
+  .card h3{min-height:0}
+  .bubbles{transform:none;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+  .bubble{position:relative;left:auto!important;top:auto!important;margin:0;width:210px;height:210px;font-size:26px;line-height:36px}
+  .price-row{flex-direction:column;gap:0}
+  .connector{flex:none;width:1px;height:28px;margin:6px 0}
+  .coupon{width:100%;max-width:362px}
+  .coupon .hint{display:none}
+  .guarantee .wrap{grid-template-columns:1fr}
+  .g-left{padding:0}
+  .final .wrap{grid-template-columns:1fr}
+  .final-lock{height:auto;display:flex;justify-content:center;margin-top:-150px}
+  .final-lock img{position:relative;left:auto;width:150px}
+  .final-cta{padding:26px 0 52px}
+  .message{padding-bottom:170px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .sec-title,.hero h1,.g-left h2,.final-cta h2{font-size:34px;line-height:1.12}
+  .features{flex-direction:column;align-items:center;row-gap:6px}
+  .features li{font-size:23px;justify-content:center;width:260px;justify-content:flex-start;gap:16px}
+  .features li:last-child{flex-basis:auto;justify-content:flex-start}
+  .facts{padding-top:56px}
+  .facts .sec-title{margin-bottom:30px}
+  .facts-grid{grid-template-columns:1fr}
+  .fact{font-size:21px;line-height:27px;min-height:0;padding-bottom:26px}
+  .fact-bg{width:150px;height:150px;bottom:-20px}
+  .solution .big1{font-size:29px}
+  .solution .big2{font-size:38px}
+  .solution p{font-size:16.5px}
+  .sol-art{display:none}
+  .reclaim,.how,.newtime,.message{padding-top:56px}
+  .steps li{grid-template-columns:44px 1fr;column-gap:18px;font-size:19px;line-height:25px;margin-top:22px}
+  .steps svg{width:44px;height:44px}
+  .card h3{font-size:30px}
+  .reassure{font-size:20px}
+  .bubble{width:158px;height:158px;font-size:20px;line-height:27px}
+  .bubble span{max-width:128px}
+  .offer .intro,.g-right,.letter{font-size:19px;line-height:26px}
+  .letter{padding:32px 20px 30px}
+  .letter .from{font-size:18px;margin-bottom:26px}
+  .letter .sign{justify-content:center;padding:0}
+  .btn-lg,.btn-xl{font-size:25px;line-height:40px;min-width:0;width:100%;max-width:340px;padding:0 18px 2px}
+  .g-badge{width:300px;height:186px}
+  .g-badge span{font-size:44px}
+  .price{width:160px;height:66px;font-size:38px}
+  .coupon{font-size:24px}
+  .final-cta h2{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo de porfolio · Recreación del diseño realizado por Himmel. No es el sitio oficial de Mindlock. <a href="../../">← Volver a Himmel</a></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Mindlock home"><img src="img/logo.png" alt="Mindlock" width="150" height="32"></a>
+    <a class="head-cta" href="#offer">Limited offer · $49.95
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero grey">
+    <div class="wrap">
+      <div>
+        <h1>Discover How You Can Overcome Your Technology Addiction With Mindlock</h1>
+        <ul class="features">
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6v7M22 31v7M6 22h7M31 22h7M10.7 10.7l5 5M28.3 28.3l5 5M33.3 10.7l-5 5M15.7 28.3l-5 5"/></svg>Eliminate Distraction</li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8.5 33.5a17 17 0 1 1 27 0z"/><path d="M22 28l6.5-11"/><circle cx="22" cy="28" r="2.2"/><path d="M12 20.5a11 11 0 0 1 6-6"/></svg>Boost Productivity</li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17" r="13"/><path d="M22 9.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z"/><path d="M14.5 27.5V41l7.5-4.5 7.5 4.5V27.5"/></svg>Improve Your Focus</li>
+        </ul>
+        <p class="hero-copy">It’s a fact: Smart phones and tablets are robbing you of precious hours of productivity every single day. From text messaging to browsing the Internet, Americans are losing more and more time as a result of our technology addiction.</p>
+      </div>
+      <div class="hero-product">
+        <img src="img/padlock.png" alt="Mindlock timer padlock showing 99.59.59 on its display" width="205" height="470">
+        <a class="btn btn-sm" href="#offer">Add to cart</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DID YOU KNOW -->
+  <section class="facts" aria-labelledby="facts-title">
+    <div class="wrap">
+      <h2 class="sec-title reveal" id="facts-title">Did you know</h2>
+      <div class="facts-grid">
+        <div class="fact reveal">
+          <svg class="fact-bg" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><path d="M100 46v56l34 22"/></svg>
+          <p>Americans spend an average of <strong>2 hours and 38 minutes</strong> per day on their mobile devices...</p>
+        </div>
+        <div class="fact reveal">
+          <svg class="fact-bg" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 18v14M52 150c12-14 14-30 14-58a34 34 0 0 1 68 0c0 28 2 44 14 58zM40 150h120M84 166a16 16 0 0 0 32 0"/></svg>
+          <p><strong>58 percent</strong> of U.S. smartphone owners check their device every hour...</p>
+        </div>
+        <div class="fact reveal">
+          <svg class="fact-bg" viewBox="0 0 200 200" aria-hidden="true"><path d="M58 190V128c-14-12-22-30-22-50a64 64 0 0 1 128 0c0 12-3 22-8 30l10 22h-14v26a10 10 0 0 1-10 10h-22v24"/><path d="M84 66a18 18 0 0 1 32 0M78 94h44"/></svg>
+          <p><strong>80%</strong> of university students believe that their tech obsession is interfering with their ability to learn...</p>
+        </div>
+        <div class="fact reveal">
+          <svg class="fact-bg" viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="34" width="152" height="150" rx="6"/><path d="M24 72h152M62 16v34M138 16v34M76 102l48 56M124 102l-48 56"/></svg>
+          <p>The average 18 to 24 year old receives <strong>3,853 text messages</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution grey">
+    <div class="sol-art" aria-hidden="true">
+      <svg viewBox="0 0 250 240"><path d="M9 228V9l228 104L22 222"/></svg>
+      <div class="sol-lock"><img src="img/padlock.png" alt=""></div>
+    </div>
+    <div class="wrap">
+      <p class="reveal">Research has proven that technology addiction can disrupt everything from your sleep patterns to your mood...and this can have a serious impact on your performance at work, school and in your private life.</p>
+      <p class="reveal">Mobile devices can be valuable and convenient tools, but they also have a very real potential for overuse…</p>
+      <p class="reveal">Common sense tells us that we can just turn off our devices…but if you’ve ever tried that you know it isn’t so easy!</p>
+      <p class="reveal">You need a fast and easy solution that guarantees you won’t revert to old habits and grab for your mobile device whenever the impulse strikes you…</p>
+      <p class="big1 reveal">You need a solution that helps you take control of your time…</p>
+      <p class="big2 reveal">Mindlock is that solution</p>
+    </div>
+  </section>
+
+  <!-- RECLAIM -->
+  <section class="reclaim" id="about">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Reclaim Your Time With Mindlock</h2>
+      <p class="reveal">It’s time to get your life back!</p>
+      <p class="reveal">Now there’s a device that helps you control your time by preventing technology from interfering with your life.</p>
+      <p class="reveal">The Mindlock timer keeps your mobile devices out of sight and out of mind, allowing you to easily overcome distraction, avoid procrastination and increase your focus!</p>
+      <p class="reveal">Mindlock physically locks away your mobile devices so you can focus on the important things in life and get more done with your time.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how grey" id="how">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Here’s How Mindlock Works</h2>
+      <ol class="steps">
+        <li class="reveal"><svg viewBox="0 0 62 62" aria-hidden="true"><rect x="16" y="3" width="30" height="56" rx="6"/><path d="M28 9h6"/><circle cx="31" cy="52" r="1.3" fill="#555"/></svg>
+          <span><span class="n">1.</span> Simply place your smartphone, tablet or any other distracting device in your Mindlock bag…</span></li>
+        <li class="reveal"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="33" cy="34" r="24"/><path d="M33 20v15h12"/><path d="M4.5 20.5A22 22 0 0 1 17 4"/></svg>
+          <span><span class="n">2.</span> Set the timer on your Mindlock padlock for as long as you need (MAX 99 Hours and 59 Minutes)</span></li>
+        <li class="reveal"><svg viewBox="0 0 62 62" aria-hidden="true"><path d="M31 54S4 37.5 4 20.5A13.5 13.5 0 0 1 31 14a13.5 13.5 0 0 1 27 6.5C58 37.5 31 54 31 54z"/></svg>
+          <span><span class="n">3.</span> Spend your time how you like—without being distracted by technology…</span></li>
+        <li class="reveal"><svg viewBox="0 0 62 62" aria-hidden="true"><rect x="3" y="27" width="13" height="30" rx="2"/><path d="M16 30l10-12c3-4 4-9 4-14 6 0 9 6 7 14l-2 6h16a5 5 0 0 1 5 6l-4 21a6 6 0 0 1-6 5H16"/></svg>
+          <span><span class="n">4.</span> Watch as your productivity soars and you get more accomplished every single day!</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits" id="benefits">
+    <div class="wrap">
+      <div class="cards">
+        <article class="card w3 reveal">
+          <h3>Boost Your Productivity</h3>
+          <p>Mindlock helps eliminate distractions so you can achieve your goals. Now you can get more accomplished and prevent work tasks from stacking up and overwhelming you. Now, without technology holding you back, you’ll be able to boost your productivity at work, in school and at home.</p>
+        </article>
+        <article class="card w3 reveal">
+          <h3>Get In The Zone</h3>
+          <p>Mindlock helps re-train your brain to focus on one task at a time. Without text message pings and the compulsive urge to check your phone every few minutes, you’ll be able to increase your ability to focus, improve your concentration and boost your memory.</p>
+          <p>With Mindlock you can finally get in the flow and increase your depth of concentration!</p>
+        </article>
+        <article class="card w3 reveal">
+          <h3>Make Technology Work For You</h3>
+          <p style="margin-top:28px">Don’t be a slave to your mobile device for one more second! Now YOU control how you spend your time because Mindlock gives you the chance to rediscover forgotten hobbies and do the things that matter the most to you.</p>
+        </article>
+        <article class="card w2 reveal">
+          <h3>Ree-Connect</h3>
+          <p>Mindlock also helps you make time for your family and friends. Mobile distractions like texting, status updates and emails are preventing us from connecting with the people we care about the most.</p>
+          <p>Every second is precious and Mindlock allows you to set aside time to cherish the ones that you choose. Now you can sit down uninterrupted for a meal, have a meaningful conversation and spend more quality time without being distracted by pings and tweets.</p>
+        </article>
+        <article class="card w2 reveal">
+          <h3>Perfect For Students</h3>
+          <p>Have your grades been slipping? Or do you have a child who is struggling with attention problems? Mindlock helps students improve their study time by eliminating distractions.</p>
+          <p>With Mindlock, you can train the mind to focus so you can achieve your academic goals. When you stop the cycle of technology addiction, your grades are guaranteed to improve.</p>
+        </article>
+      </div>
+      <p class="reassure reveal">Don’t worry: when you’re finished, your tech devices will be safely waiting for you.</p>
+      <div class="center"><a class="btn btn-lg" href="#offer">Add to Cart</a></div>
+    </div>
+  </section>
+
+  <!-- YOUR NEW TIME -->
+  <section class="newtime grey" id="ideas">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Your New Time?</h2>
+      <p class="lead reveal">Here are just a few ideas to get you started:</p>
+      <div class="bubbles">
+        <div class="bubble" style="left:11.8%;top:126px"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="119" stroke-dasharray="250 40 120 60 210 68" transform="rotate(-20 120 120)"/></svg><span>Learn a musical instrument</span></div>
+        <div class="bubble" style="left:31.6%;top:212px"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="117" stroke-dasharray="80 70 200 44 250 90" transform="rotate(200 120 120)"/></svg><span>Take an uninterrupted vacation</span></div>
+        <div class="bubble" style="left:51.8%;top:126px"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="117" stroke-dasharray="300 150 150 135" transform="rotate(-40 120 120)"/></svg><span>Learn a foreign language</span></div>
+        <div class="bubble" style="left:70.3%;top:234px"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="117" stroke-dasharray="270 60 80 130 120 75" transform="rotate(215 120 120)"/></svg><span>Learn how to cook, paint or sculpt</span></div>
+        <div class="bubble" style="left:88.2%;top:132px"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="119" stroke-dasharray="200 120 20 50 280 80" transform="rotate(-70 120 120)"/></svg><span>Improve your fitness</span></div>
+      </div>
+      <p class="bottom reveal">The bottom line is that with Mindlock, now you have the time!</p>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="offer" id="offer">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Our Limited Time Offer</h2>
+      <p class="intro reveal">Mindlock normally retails for $79.95, but if you enter the following coupon code now, you can get it today for just $49.95!</p>
+      <div class="price-row reveal">
+        <div class="price old" aria-label="Regular price $79.95">$79.95</div>
+        <span class="connector" aria-hidden="true"></span>
+        <button class="coupon" type="button" id="coupon" data-code="FOCUS30" aria-label="Coupon code FOCUS30, click to copy">FOCUS30<span class="hint">Click to copy</span></button>
+        <span class="connector" aria-hidden="true"></span>
+        <div class="price" aria-label="Offer price $49.95">$49.95</div>
+      </div>
+      <div class="cta"><button class="btn btn-lg" type="button" data-add>Add to Cart</button></div>
+      <div class="note reveal"><b>PLEASE NOTE</b><span>This is a limited time offer that won’t be available for long. To instantly save $30 off the retail price, you must act fast!</span></div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section class="guarantee" id="guarantee">
+    <div class="wrap">
+      <div class="g-left reveal">
+        <h2>Our Unconditional</h2>
+        <div class="g-badge">
+          <svg viewBox="0 0 360 224" aria-hidden="true">
+            <circle cx="180" cy="112" r="105"/>
+            <path d="M88 52a118 118 0 0 0 0 120M272 52a118 118 0 0 1 0 120"/>
+            <path d="M66 46a138 138 0 0 0 0 132M294 46a138 138 0 0 1 0 132"/>
+            <path d="M44 56a158 158 0 0 0 0 112M316 56a158 158 0 0 1 0 112"/>
+          </svg>
+          <span>30-Day</span>
+        </div>
+        <h2>Money Back Guarantee</h2>
+      </div>
+      <div class="g-right reveal">
+        <p>We’re so confident that you’re going to love Mindlock and the time you recover that we’re offering you a chance to try it RISK FREE.</p>
+        <p>Order your Mindlock today and try it for up to 30 days. You’ll immediately find that you have more time, more focus and your productivity will skyrocket. However, if—for any reason—you decide that Mindlock isn’t right for you, simply send it back and we’ll issue you a complete refund. No hassles and no hard feelings!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER MESSAGE -->
+  <section class="message grey" id="message">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Reclaim Your Time &amp; Get More Accomplished<br> With Mindlock Today</h2>
+      <div class="letter reveal">
+        <p class="from">A Special Message From Jeff Sada, Founder Of Mindlock</p>
+        <p>I’ve spent my career looking for ways to control my time and get more done with each day and that’s one reason why I’m super excited to introduce you to Mindlock. This device is literally a GOLD MINE in personal productivity, and I guarantee that once you try it for yourself you’ll see what I mean!</p>
+        <p>Mindlock is designed to help you reclaim your time AND your life. If you have any questions, you can contact me personally at <strong>jeff@Mindlock.com</strong></p>
+        <div class="sign"><img src="img/signature.png" alt="Signature" width="190" height="80"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-lock"><img src="img/padlock.png" alt="Mindlock padlock" width="205" height="470"></div>
+      <div class="final-cta">
+        <h2 class="reveal">For Just $49.95!</h2>
+        <a class="btn btn-xl" href="#offer">Click HERE To Get Mindlock</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="site-foot">
+    <div>© 2014 Mindlock · All rights reserved</div>
+    <nav aria-label="Footer"><a href="#message">Contact</a><i>|</i><a href="#how">How It Works</a><i>|</i><a href="#benefits">Benefits</a><i>|</i><a href="#offer">Offer</a><i>|</i><a href="#guarantee">Guarantee</a></nav>
+  </div>
+  <div class="credit">Diseño: <a href="../../">Himmel</a></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast'), timer;
+  function say(msg){
+    toast.querySelector('span').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function(){ toast.classList.remove('show'); }, 3600);
+  }
+  // copy coupon
+  var coupon = document.getElementById('coupon'), applied = false;
+  coupon.addEventListener('click', function(){
+    var code = coupon.getAttribute('data-code');
+    applied = true;
+    function done(){ say('Coupon ' + code + ' copied — $30 off will be applied to your Mindlock.'); }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(code).then(done, done); } else { done(); }
+    coupon.querySelector('.hint').textContent = 'Copied ✓';
+  });
+  // demo add to cart (no purchase)
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click', function(){
+      say('Mindlock added to your cart at ' + (applied ? '$49.95 with coupon FOCUS30' : '$49.95') + '. (Portfolio demo — no purchase is made.)');
+    });
+  });
+  // reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>

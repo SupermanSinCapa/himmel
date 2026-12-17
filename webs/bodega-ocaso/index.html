@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodega Ocaso — Vinos de Ribera del Duero desde 1923</title>
+<meta name="description" content="Bodega Ocaso, Ribera del Duero. Cuatro generaciones vendimiando al atardecer. Descubre nuestros tintos, rosados y blancos, reserva una visita con cata y únete al Club Ocaso.">
+<meta name="theme-color" content="#4A0E1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234A0E1C'/%3E%3Cpath d='M14 40a18 18 0 0 1 36 0' fill='none' stroke='%23C9A45C' stroke-width='3'/%3E%3Cpath d='M10 40h44M18 46h28' stroke='%23C9A45C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Ornament symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 320 40">
+    <path d="M0 20 H118" stroke="currentColor" stroke-width="1"/>
+    <path d="M202 20 H320" stroke="currentColor" stroke-width="1"/>
+    <path d="M118 20 l6 -5 l6 5 l-6 5 z" fill="currentColor"/>
+    <path d="M190 20 l6 -5 l6 5 l-6 5 z" fill="currentColor"/>
+    <path d="M140 26 a20 20 0 0 1 40 0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M136 26 H184" stroke="currentColor" stroke-width="1.2"/>
+    <g stroke="currentColor" stroke-width="1" stroke-linecap="round">
+      <path d="M160 4 v6"/><path d="M146 9 l3 5"/><path d="M174 9 l-3 5"/><path d="M137 18 l5 2"/><path d="M183 18 l-5 2"/>
+    </g>
+    <path d="M148 31 H172" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="bottle" viewBox="0 0 120 360">
+    <path d="M51 6 h18 v6 h1 v92 c0 20 26 32 26 64 v172 c0 7 -5 12 -12 12 h-48 c-7 0 -12 -5 -12 -12 v-172 c0 -32 26 -44 26 -64 v-92 h1 z" fill="var(--glass)"/>
+    <path d="M51 6 h18 v74 h-18 z" fill="var(--foil)"/>
+    <path d="M51 74 h18" stroke="var(--gold)" stroke-width="2"/>
+    <rect x="30" y="196" width="60" height="100" rx="3" fill="var(--label)"/>
+    <rect x="34" y="200" width="52" height="92" rx="2" fill="none" stroke="var(--gold)" stroke-width="1"/>
+    <path d="M45 236 a15 15 0 0 1 30 0" fill="none" stroke="var(--gold)" stroke-width="1.4"/>
+    <path d="M40 236 h40 M47 242 h26" stroke="var(--gold)" stroke-width="1.4"/>
+    <path d="M33 170 c2 -14 10 -22 18 -30 v-30" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 300 v34" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- Age gate -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc" hidden>
+  <div class="gate__card">
+    <svg class="gate__orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="gate__brand">Bodega Ocaso</p>
+    <h2 id="gate-title">Antes de entrar en la bodega</h2>
+    <p id="gate-desc">Esta web contiene información sobre vino. Para continuar, confirma que tienes 18 años o más.</p>
+    <div class="gate__btns">
+      <button class="btn btn--gold" id="gateYes">Sí, soy mayor de edad</button>
+      <button class="btn btn--line" id="gateNo">No, todavía no</button>
+    </div>
+    <p class="gate__no" id="gateMsg" role="status" aria-live="polite"></p>
+    <p class="gate__fine">Al entrar aceptas nuestra política de cookies técnicas. Bebe con moderación.</p>
+  </div>
+</div>
+
+<header class="nav" id="top">
+  <nav class="nav__side nav__side--l" aria-label="Secciones">
+    <a href="#historia">Historia</a>
+    <a href="#vinos">Vinos</a>
+    <a href="#visitas">Enoturismo</a>
+  </nav>
+  <a class="logo" href="#top" aria-label="Bodega Ocaso, inicio">
+    <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M14 30a18 18 0 0 1 36 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 30h52M18 35h28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M32 3v5"/><path d="M18 8l2.5 4"/><path d="M46 8l-2.5 4"/></g></svg>
+    <span>OCASO</span>
+    <small>Ribera del Duero</small>
+  </a>
+  <nav class="nav__side nav__side--r" aria-label="Acciones">
+    <a href="#club">Club Ocaso</a>
+    <a class="nav__btn" href="#reservar">Reservar visita</a>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú"><span></span><span></span></button>
+  <div class="mmenu" id="mobileMenu">
+    <a href="#historia">Historia</a>
+    <a href="#vinos">Vinos</a>
+    <a href="#visitas">Enoturismo</a>
+    <a href="#club">Club Ocaso</a>
+    <a class="btn btn--gold" href="#reservar">Reservar visita</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true"><img src="img/hero-vinedo.jpg" alt="" width="1600" height="1067" fetchpriority="high"></div>
+    <div class="hero__inner">
+      <p class="eyebrow fade">Ribera del Duero <span>·</span> Desde 1923</p>
+      <h1 id="hero-title" class="fade">Donde el día<br><em>se vuelve vino</em></h1>
+      <p class="hero__sub fade">Cuatro generaciones de la familia Bermejo vendimiando al caer la tarde, cuando la uva llega fresca a la bodega y el páramo se tiñe de cobre.</p>
+      <div class="hero__ctas fade">
+        <a class="btn btn--gold" href="#vinos">Descubrir la colección</a>
+        <a class="btn btn--line-light" href="#reservar">Reservar una visita</a>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#intro" aria-label="Bajar a la introducción"><span></span></a>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <svg class="orn reveal" aria-hidden="true"><use href="#orn"/></svg>
+    <h2 id="intro-title" class="reveal">Vendimiamos al ocaso.<br><em>Lo demás es paciencia.</em></h2>
+    <p class="intro__text reveal">En el páramo de Valdecerro, a 850 metros de altitud, las noches de septiembre bajan de los diez grados. Recogemos la uva en las últimas horas de luz para que entre en la bodega fría, entera y sin prisas. Es nuestra manera de cuidar la fruta desde hace un siglo.</p>
+    <dl class="intro__stats">
+      <div class="reveal"><dt>Fundación</dt><dd data-count="1923" data-plain>1923</dd></div>
+      <div class="reveal"><dt>Hectáreas propias</dt><dd data-count="42">42</dd></div>
+      <div class="reveal"><dt>Generaciones</dt><dd data-count="4">4</dd></div>
+      <div class="reveal"><dt>Metros de altitud</dt><dd data-count="850">850</dd></div>
+    </dl>
+  </section>
+
+  <!-- HISTORIA -->
+  <section class="history" id="historia" aria-labelledby="history-title">
+    <div class="history__media">
+      <figure class="history__fig reveal">
+        <img src="img/vendimia-manos.jpg" alt="Manos sosteniendo un racimo de uva tinta recién cortado" width="1000" height="1500" loading="lazy">
+        <figcaption>Vendimia a mano, racimo a racimo, como en 1923.</figcaption>
+      </figure>
+    </div>
+    <div class="history__body">
+      <p class="kicker reveal">Nuestra historia</p>
+      <h2 id="history-title" class="reveal">Un siglo mirando<br><em>hacia el oeste</em></h2>
+      <ol class="timeline" id="timeline">
+        <li class="reveal"><span class="tl__year">1923</span><div><h3>Las primeras cepas</h3><p>Aurelio Bermejo planta seis hectáreas de Tinta del País en un páramo que todos daban por perdido. Las mismas cepas siguen dando uva para nuestro Hora Azul.</p></div></li>
+        <li class="reveal"><span class="tl__year">1957</span><div><h3>La cueva bajo el cerro</h3><p>Su hijo Teodoro excava a pico y pala una bodega subterránea de doce metros. Once grados constantes durante todo el año, sin un solo enchufe.</p></div></li>
+        <li class="reveal"><span class="tl__year">1982</span><div><h3>Vendimiar al atardecer</h3><p>Carmen Bermejo, primera enóloga de la familia, decide recoger la uva en las horas frescas de la tarde. La idea le da nombre a la bodega.</p></div></li>
+        <li class="reveal"><span class="tl__year">1991</span><div><h3>Nace Ocaso</h3><p>Primera añada embotellada con nuestra propia etiqueta. Mil doscientas botellas numeradas a mano que se vendieron en el pueblo.</p></div></li>
+        <li class="reveal"><span class="tl__year">2012</span><div><h3>Viñedo ecológico</h3><p>Lucía y Pablo, cuarta generación, certifican todo el viñedo en ecológico. Cubiertas vegetales, ovejas entre las filas y cero herbicidas.</p></div></li>
+        <li class="reveal"><span class="tl__year">2023</span><div><h3>Cien vendimias</h3><p>Celebramos el centenario abriendo la sala de barricas y el mirador al público. Por primera vez, cualquiera puede vendimiar con nosotros.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote" aria-label="Cita de la enóloga">
+    <div class="quote__media" aria-hidden="true"><img src="img/vinedo-ocaso.jpg" alt="" width="1600" height="1067" loading="lazy"></div>
+    <blockquote class="reveal">
+      <p>«No tenemos prisa. La tierra tampoco. El vino es solo la manera que encontró el páramo de contar cómo fue el año.»</p>
+      <footer>Carmen Bermejo <span>· Enóloga, segunda etapa de la familia</span></footer>
+    </blockquote>
+  </section>
+
+  <!-- VINOS -->
+  <section class="wines" id="vinos" aria-labelledby="wines-title">
+    <div class="wines__head">
+      <svg class="orn orn--gold reveal" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="kicker reveal">La colección</p>
+      <h2 id="wines-title" class="reveal">Ocho vinos, <em>un mismo paisaje</em></h2>
+      <div class="filters reveal" role="group" aria-label="Filtrar vinos por tipo">
+        <button class="filter is-active" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="filter" data-filter="tinto" aria-pressed="false">Tintos</button>
+        <button class="filter" data-filter="rosado" aria-pressed="false">Rosados</button>
+        <button class="filter" data-filter="blanco" aria-pressed="false">Blancos</button>
+      </div>
+      <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <ul class="wine-grid" id="wineGrid">
+      <li class="wine" data-type="tinto" style="--glass:#1A070C;--foil:#4A0E1C;--label:#F6EFE3;--tint:#5A1424">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl">Roble<br>2023</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Tinto · Tempranillo 100 % · 6 meses en roble</p>
+          <h3>Ocaso Roble 2023</h3>
+          <p class="wine__notes">Fruta roja crujiente, regaliz y un final tostado muy suave. Fácil, alegre, de diario.</p>
+          <p class="wine__pair"><span>Marida con</span> embutidos ibéricos y arroces de montaña.</p>
+          <div class="wine__foot"><p class="wine__price">13,50 €</p><button class="wine__add" data-wine="Ocaso Roble 2023">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine" data-type="tinto" style="--glass:#1A070C;--foil:#C9A45C;--label:#F6EFE3;--tint:#4A0E1C">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl">Crianza<br>2021</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Tinto · 14 meses en barrica francesa</p>
+          <h3>Ocaso Crianza 2021</h3>
+          <p class="wine__notes">Cereza madura, cacao y especias dulces. Taninos pulidos y una acidez que pide otra copa.</p>
+          <p class="wine__pair"><span>Marida con</span> lechazo asado y quesos curados de oveja.</p>
+          <div class="wine__foot"><p class="wine__price">22 €</p><button class="wine__add" data-wine="Ocaso Crianza 2021">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine" data-type="tinto" style="--glass:#12050A;--foil:#2A0A12;--label:#0E0A0B;--tint:#3A0A16">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl wine__lbl--light">Reserva<br>2019</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Tinto · 24 meses en barrica + 12 en botella</p>
+          <h3>Ocaso Reserva 2019</h3>
+          <p class="wine__notes">Ciruela negra, cuero noble y monte bajo. Profundo, largo, con muchos años por delante.</p>
+          <p class="wine__pair"><span>Marida con</span> carnes de caza y guisos de setas.</p>
+          <div class="wine__foot"><p class="wine__price">38 €</p><button class="wine__add" data-wine="Ocaso Reserva 2019">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine wine--feature" data-type="tinto" style="--glass:#0C0407;--foil:#C9A45C;--label:#4A0E1C;--tint:#240810">
+        <div class="wine__stage"><span class="wine__badge">Edición limitada</span><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl wine__lbl--light">Hora Azul<br>2020</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Tinto · Cepas de 1923 · 2.400 botellas</p>
+          <h3>Hora Azul 2020</h3>
+          <p class="wine__notes">Violeta, grafito y piedra caliza. Un vino de parcela para abrir dentro de quince años.</p>
+          <p class="wine__pair"><span>Marida con</span> solomillo con trufa negra.</p>
+          <div class="wine__foot"><p class="wine__price">64 €</p><button class="wine__add" data-wine="Hora Azul 2020">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine" data-type="rosado" style="--glass:#E9A3A0;--foil:#F6EFE3;--label:#F6EFE3;--tint:#C97F82">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl">Crepúsculo<br>2024</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Rosado · Tempranillo y Albillo Mayor</p>
+          <h3>Crepúsculo 2024</h3>
+          <p class="wine__notes">Fresa silvestre, piel de naranja y una acidez vibrante que refresca las tardes largas.</p>
+          <p class="wine__pair"><span>Marida con</span> tataki de atún rojo y ensaladas templadas.</p>
+          <div class="wine__foot"><p class="wine__price">15 €</p><button class="wine__add" data-wine="Crepúsculo 2024">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine" data-type="rosado" style="--glass:#C5585E;--foil:#4A0E1C;--label:#F6EFE3;--tint:#9C4048">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl">Tarde Lenta<br>2024</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Clarete · Sangrado tradicional de lágrima</p>
+          <h3>Tarde Lenta 2024</h3>
+          <p class="wine__notes">Granada, flor blanca y un punto salino. El clarete que bebían nuestros abuelos, hoy más fino.</p>
+          <p class="wine__pair"><span>Marida con</span> pasta fresca y cocina asiática suave.</p>
+          <div class="wine__foot"><p class="wine__price">14 €</p><button class="wine__add" data-wine="Tarde Lenta 2024">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine" data-type="blanco" style="--glass:#CFC48C;--foil:#C9A45C;--label:#F6EFE3;--tint:#A39457">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl">Luz de Cerro<br>2023</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Blanco · Albillo Mayor · Sobre lías</p>
+          <h3>Luz de Cerro 2023</h3>
+          <p class="wine__notes">Manzana verde, hinojo y un final de tiza. Tenso, limpio, de altura.</p>
+          <p class="wine__pair"><span>Marida con</span> pescado blanco a la brasa y ostras.</p>
+          <div class="wine__foot"><p class="wine__price">24 €</p><button class="wine__add" data-wine="Luz de Cerro 2023">Añadir</button></div>
+        </div>
+      </li>
+      <li class="wine" data-type="blanco" style="--glass:#B9A15E;--foil:#4A0E1C;--label:#F6EFE3;--tint:#8E7A3F">
+        <div class="wine__stage"><span class="wine__b"><svg class="wine__bottle" viewBox="0 0 120 360" aria-hidden="true"><use href="#bottle"/></svg><span aria-hidden="true" class="wine__lbl">Lumbre<br>2022</span></span></div>
+        <div class="wine__body">
+          <p class="wine__meta">Blanco · Fermentado en barrica · 8 meses</p>
+          <h3>Lumbre 2022</h3>
+          <p class="wine__notes">Melocotón de viña, brioche y avellana tostada. Untuoso, con la madera muy bien integrada.</p>
+          <p class="wine__pair"><span>Marida con</span> pularda asada y bacalao confitado.</p>
+          <div class="wine__foot"><p class="wine__price">32 €</p><button class="wine__add" data-wine="Lumbre 2022">Añadir</button></div>
+        </div>
+      </li>
+    </ul>
+    <p class="wines__note reveal">Envío gratuito a partir de 6 botellas a toda la península · Entrega en 48–72 h en caja isotérmica</p>
+  </section>
+
+  <!-- ENOTURISMO -->
+  <section class="visits" id="visitas" aria-labelledby="visits-title">
+    <div class="section-head">
+      <svg class="orn reveal" aria-hidden="true"><use href="#orn"/></svg>
+      <p class="kicker reveal">Enoturismo</p>
+      <h2 id="visits-title" class="reveal">Ven a ver <em>cómo cae la tarde</em></h2>
+      <p class="section-head__lead reveal">Grupos reducidos, guiados por la familia. Todas las experiencias incluyen la visita a la cueva de 1957.</p>
+    </div>
+    <div class="exp-grid">
+      <article class="exp reveal">
+        <div class="exp__img"><img src="img/sala-depositos.jpg" alt="Sala de elaboración de la bodega con depósitos de acero iluminados" width="1200" height="800" loading="lazy"></div>
+        <div class="exp__body">
+          <p class="exp__meta">1 h 30 min · Martes a domingo</p>
+          <h3>Visita y cata clásica</h3>
+          <p>Paseo por el viñedo, bajada a la cueva y cata comentada de tres vinos con pan de hogaza y queso de la zona.</p>
+          <p class="exp__price">25 € <span>por persona</span></p>
+        </div>
+      </article>
+      <article class="exp reveal">
+        <div class="exp__img"><img src="img/copa-uvas.jpg" alt="Copa de vino tinto junto a racimos de uva y hojas de vid" width="1000" height="1500" loading="lazy"></div>
+        <div class="exp__body">
+          <p class="exp__meta">3 h · Septiembre y octubre</p>
+          <h3>Vendimia al atardecer</h3>
+          <p>Corta tus propios racimos con la cuadrilla, pisa la uva en el lagar y termina con una cena de campo entre las cepas.</p>
+          <p class="exp__price">65 € <span>por persona</span></p>
+        </div>
+      </article>
+      <article class="exp reveal">
+        <div class="exp__img"><img src="img/copa-mesa.jpg" alt="Copa de vino tinto servida en una mesa con un plato de carne" width="1000" height="1500" loading="lazy"></div>
+        <div class="exp__body">
+          <p class="exp__meta">3 h · Viernes y sábados</p>
+          <h3>Cena entre barricas</h3>
+          <p>Menú de cinco pasos con producto del Duero, maridado con nuestras añadas de colección, a la luz de las velas.</p>
+          <p class="exp__price">95 € <span>por persona</span></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="booking" id="reservar">
+      <div class="booking__intro reveal">
+        <h3>Reserva tu experiencia</h3>
+        <p>Te confirmamos la plaza por correo en menos de 24 horas. Cancelación gratuita hasta 48 horas antes.</p>
+        <ul class="booking__list">
+          <li>Aparcamiento gratuito en la finca</li>
+          <li>Accesible para sillas de ruedas (salvo la cueva)</li>
+          <li>Idiomas: español, inglés y francés</li>
+        </ul>
+      </div>
+      <form class="booking__form reveal" id="bookingForm" novalidate>
+        <div class="field field--full">
+          <label for="b-exp">Experiencia</label>
+          <select id="b-exp" name="exp" required>
+            <option value="25">Visita y cata clásica — 25 €</option>
+            <option value="65">Vendimia al atardecer — 65 €</option>
+            <option value="95">Cena entre barricas — 95 €</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="b-date">Fecha</label>
+          <input id="b-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <span class="label" id="b-people-l">Personas</span>
+          <div class="stepper" role="group" aria-labelledby="b-people-l">
+            <button type="button" data-step="-1" aria-label="Una persona menos">−</button>
+            <output id="b-people" aria-live="polite">2</output>
+            <button type="button" data-step="1" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-name">Nombre y apellidos</label>
+          <input id="b-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="b-email">Correo electrónico</label>
+          <input id="b-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field field--full">
+          <label for="b-notes">¿Algo que debamos saber? <span>(opcional)</span></label>
+          <textarea id="b-notes" name="notes" rows="3" placeholder="Alergias, celebraciones, accesibilidad…"></textarea>
+        </div>
+        <label class="check field--full"><input type="checkbox" required> Confirmo que todas las personas asistentes son mayores de 18 años y acepto la política de privacidad.</label>
+        <div class="booking__total field--full">
+          <p>Total estimado <strong id="b-total">50 €</strong></p>
+          <button class="btn btn--wine" type="submit">Solicitar reserva</button>
+        </div>
+        <p class="form__msg field--full" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CLUB -->
+  <section class="club" id="club" aria-labelledby="club-title">
+    <div class="club__inner">
+      <div class="club__text">
+        <svg class="orn orn--gold reveal" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="kicker reveal">Club Ocaso</p>
+        <h2 id="club-title" class="reveal">La bodega,<br><em>en tu casa</em></h2>
+        <p class="reveal">Cada trimestre elegimos con Carmen y Lucía los vinos que más nos emocionan, incluidas añadas antiguas que nunca salen a la venta. Te los enviamos con una carta de cata escrita a mano.</p>
+        <ul class="club__perks reveal">
+          <li>Envío gratuito en todos los pedidos</li>
+          <li>15 % de descuento en la tienda online</li>
+          <li>Acceso a añadas de colección y ediciones numeradas</li>
+          <li>Una visita con cata para dos personas al año</li>
+          <li>Cata online trimestral con la enóloga</li>
+        </ul>
+      </div>
+      <form class="club__plans reveal" id="clubForm" novalidate>
+        <fieldset>
+          <legend class="sr">Elige tu plan</legend>
+          <label class="plan">
+            <input type="radio" name="plan" value="Cosecha" checked>
+            <span class="plan__box">
+              <span class="plan__name">Cosecha</span>
+              <span class="plan__desc">3 botellas cada trimestre</span>
+              <span class="plan__price">59 € <small>/ trimestre</small></span>
+            </span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="plan" value="Reserva">
+            <span class="plan__box">
+              <span class="plan__flag">Recomendado</span>
+              <span class="plan__name">Reserva</span>
+              <span class="plan__desc">6 botellas, una de ellas de colección</span>
+              <span class="plan__price">119 € <small>/ trimestre</small></span>
+            </span>
+          </label>
+        </fieldset>
+        <label class="sr" for="club-email">Tu correo electrónico</label>
+        <div class="club__row">
+          <input id="club-email" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
+          <button class="btn btn--gold" type="submit">Unirme al club</button>
+        </div>
+        <p class="club__fine">Sin permanencia. Puedes pausar o cancelar cuando quieras.</p>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg class="orn orn--gold" aria-hidden="true"><use href="#orn"/></svg>
+  <p class="footer__logo">OCASO</p>
+  <div class="footer__grid">
+    <div>
+      <p class="footer__title">Visítanos</p>
+      <p>Camino de Valdecerro, km 3<br>Ribera del Duero (Burgos)</p>
+    </div>
+    <div>
+      <p class="footer__title">Horario de visitas</p>
+      <p>Martes a domingo<br>10:00 — 14:00 · 17:00 — 21:00</p>
+    </div>
+    <div>
+      <p class="footer__title">Contacto</p>
+      <p><a href="mailto:hola@bodegaocaso.es">hola@bodegaocaso.es</a><br><a href="tel:+34947000000">+34 947 00 00 00</a></p>
+    </div>
+    <div>
+      <p class="footer__title">Síguenos</p>
+      <p class="footer__social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Newsletter</a></p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>© 2027 Bodega Ocaso · Marca ficticia · Bebe con moderación. Prohibida la venta a menores de 18 años.</p>
+    <p class="credit">Concepto web diseñado por <a href="../../">Himmel</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
