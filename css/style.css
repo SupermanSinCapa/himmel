@@ -1084,17 +1084,6 @@ button { font: inherit; color: inherit; }
   color: var(--gray);
 }
 
-.portfolio-badge {
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--gray-line);
-  color: var(--accent);
-}
-
-.portfolio-badge.live { color: #7BD88F; }
-
 .portfolio-name {
   font-family: var(--font-display);
   font-size: 0.98rem;

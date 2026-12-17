@@ -186,57 +186,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ========== PORTFOLIO DATA ========== */
-  // Web projects open the real, live site (webs/<slug>/) in a new tab.
+  // Web projects open a live site in a new tab: the client's official site
+  // when it is still online with Himmel's design, otherwise webs/<slug>/.
   // Branding and 3D open the image lightbox.
-  const web = (slug, name, type, desc, kind) => ({
-    name, category: 'web', type, desc, kind, url: `webs/${slug}/`, thumb: `img/web/${slug}.jpg`, slug
+  const web = (slug, name, type, desc, liveUrl) => ({
+    name, category: 'web', type, desc, url: liveUrl || `webs/${slug}/`, thumb: `img/web/${slug}.jpg`, slug
   });
 
-  // Client work (recreated as live, working websites from the original designs)
+  // Listed first
+  const webMain = [
+    web('cuanta', 'Cuanta', 'Fintech', 'App de ahorro automático con simulador de objetivos.'),
+    web('brasa-humo', 'Brasa & Humo', 'Restaurante', 'Asador de carnes a la brasa con carta y reservas.'),
+    web('galeria-umbral', 'Umbral', 'Arte', 'Galería de arte contemporáneo con arte generativo.'),
+    web('altitud', 'Altitud', 'Viajes', 'Expediciones de montaña con itinerarios y reservas.'),
+    web('lumen-dental', 'Lumen', 'Salud', 'Clínica dental con cita online y calculadora de financiación.'),
+    web('solsticio-fest', 'Solsticio Fest', 'Festival', 'Festival de música electrónica con cuenta atrás y line-up.'),
+    web('habitat-norte', 'Hábitat Norte', 'Arquitectura', 'Estudio de arquitectura sostenible de estilo nórdico.'),
+    web('forja', 'FORJA Training Club', 'Fitness', 'Gimnasio de entrenamiento funcional, estética brutalista.'),
+    web('bodega-ocaso', 'Bodega Ocaso', 'Vino', 'Bodega de Ribera del Duero con colección y enoturismo.'),
+    web('orbita-kids', 'Órbita Kids', 'Educación', 'Talleres de robótica y ciencia para niños.'),
+    web('muralla-cyber', 'Muralla', 'Ciberseguridad', 'Ciberseguridad para empresas con estética de terminal.'),
+    web('lino-co', 'Lino & Co.', 'Moda', 'Moda sostenible con carrito y lookbook editorial.'),
+    web('tueste-lento', 'Tueste Lento', 'Café', 'Café de especialidad con suscripción a medida.'),
+    web('nimbo-motors', 'Nimbo', 'Automoción', 'Movilidad eléctrica con configurador de modelos.'),
+    web('petalo-atelier', 'Pétalo Atelier', 'Bodas', 'Floristería para bodas y eventos.'),
+    web('helio-solar', 'Helio', 'Energía', 'Placas solares con calculadora de ahorro.'),
+    web('raiz-yoga', 'Raíz', 'Bienestar', 'Estudio de yoga y meditación con ejercicio de respiración.'),
+    web('panal-cowork', 'Panal', 'Coworking', 'Coworking con plano interactivo de espacios.'),
+    web('huellitas', 'Huellitas', 'Veterinaria', 'Clínica veterinaria y peluquería con calculadora de edad.'),
+    web('poliglota', 'Políglota', 'Idiomas', 'Academia de idiomas online con test de nivel.'),
+  ];
+
+  // Listed last (client work)
   const webClients = [
-    web('dm2go', 'DM2GO — App de despacho', 'SaaS · TMS', 'Software de despacho para transportistas: cargas, conductores y documentos.', 'client'),
-    web('del-rio-law', 'Del Río Law Group', 'Web corporativa', 'Web para un despacho de abogados de lesiones: áreas de práctica y consulta gratuita.', 'client'),
-    web('mindlock', 'Mindlock', 'Landing page', 'Landing de producto: un candado con temporizador contra la adicción al móvil.', 'client'),
-    web('dicom', 'Dicom — Seguimiento de envíos', 'Web · TMS', 'Portal de tracking con historial de envío por etapas.', 'client'),
-    web('beauty-store', 'Beauty Store', 'App móvil', 'Prototipo navegable de una app de compras de cosmética.', 'client'),
-    web('scrap-foam', 'Scrap Foam', 'Plataforma web', 'Web para vender espuma de desecho: registro y solicitud de cotización.', 'client'),
-    web('writing-jobs', 'Writing Jobs', 'Landing page', 'Landing de captación con oferta de prueba para redactores.', 'client'),
-    web('hq-parfums', 'HQ Parfums', 'Email marketing', 'Plantilla de email promocional para una perfumería online.', 'client'),
-    web('laptop-battery-hq', 'Laptop Battery HQ', 'eCommerce', 'Ficha de producto de una tienda online de baterías para portátiles.', 'client'),
+    web('dm2go', 'DM2GO', 'Logística · SaaS', 'Software de despacho para transportistas: cargas, conductores y documentos.', 'https://dm2gonow.com/'),
+    web('del-rio-law', 'Del Río Law Group', 'Abogados', 'Despacho de abogados de lesiones: áreas de práctica y consulta gratuita.', 'https://delriolawgroup.com/'),
+    web('dicom', 'Dicom', 'Logística · TMS', 'Portal de seguimiento de envíos con historial por etapas.'),
+    web('scrap-foam', 'Scrap Foam', 'Industria', 'Marketplace para comprar y vender espuma de desecho.'),
+    web('mindlock', 'Mindlock', 'Producto', 'Candado con temporizador contra la adicción al móvil.'),
+    web('beauty-store', 'Beauty Store', 'Cosmética · App', 'App de compras de cosmética con carrito, favoritos y cupones.'),
+    web('writing-jobs', 'Writing Jobs', 'Empleo', 'Ofertas de redacción en tu email, con prueba de 30 días.'),
+    web('hq-parfums', 'HQ Parfums', 'Perfumería · Email', 'Newsletter promocional de una perfumería online.'),
+    web('laptop-battery-hq', 'Laptop Battery HQ', 'eCommerce', 'Tienda online de baterías para portátiles.'),
   ];
 
-  // Concept landings designed by Himmel
-  const webConcepts = [
-    web('cuanta', 'Cuanta', 'Landing · Fintech', 'App de ahorro automático con simulador de objetivos.', 'concept'),
-    web('brasa-humo', 'Brasa & Humo', 'Landing · Restaurante', 'Asador de carnes a la brasa con carta y reservas.', 'concept'),
-    web('galeria-umbral', 'Umbral', 'Landing · Arte', 'Galería de arte contemporáneo con arte generativo.', 'concept'),
-    web('altitud', 'Altitud', 'Landing · Viajes', 'Expediciones de montaña con itinerarios y reservas.', 'concept'),
-    web('lumen-dental', 'Lumen', 'Landing · Salud', 'Clínica dental con cita online y calculadora de financiación.', 'concept'),
-    web('solsticio-fest', 'Solsticio Fest', 'Landing · Festival', 'Festival de música electrónica con cuenta atrás y line-up.', 'concept'),
-    web('habitat-norte', 'Hábitat Norte', 'Landing · Arquitectura', 'Estudio de arquitectura sostenible de estilo nórdico.', 'concept'),
-    web('forja', 'FORJA Training Club', 'Landing · Fitness', 'Gimnasio de entrenamiento funcional, estética brutalista.', 'concept'),
-    web('bodega-ocaso', 'Bodega Ocaso', 'Landing · Vino', 'Bodega de Ribera del Duero con colección y enoturismo.', 'concept'),
-    web('orbita-kids', 'Órbita Kids', 'Landing · Educación', 'Talleres de robótica y ciencia para niños.', 'concept'),
-    web('muralla-cyber', 'Muralla', 'Landing · Ciberseguridad', 'Ciberseguridad para empresas con estética de terminal.', 'concept'),
-    web('lino-co', 'Lino & Co.', 'Landing · Moda', 'Moda sostenible con carrito y lookbook editorial.', 'concept'),
-    web('tueste-lento', 'Tueste Lento', 'Landing · Café', 'Café de especialidad con suscripción a medida.', 'concept'),
-    web('nimbo-motors', 'Nimbo', 'Landing · Automoción', 'Movilidad eléctrica con configurador de modelos.', 'concept'),
-    web('petalo-atelier', 'Pétalo Atelier', 'Landing · Bodas', 'Floristería para bodas y eventos.', 'concept'),
-    web('helio-solar', 'Helio', 'Landing · Energía', 'Placas solares con calculadora de ahorro.', 'concept'),
-    web('raiz-yoga', 'Raíz', 'Landing · Bienestar', 'Estudio de yoga y meditación con ejercicio de respiración.', 'concept'),
-    web('panal-cowork', 'Panal', 'Landing · Coworking', 'Coworking con plano interactivo de espacios.', 'concept'),
-    web('huellitas', 'Huellitas', 'Landing · Veterinaria', 'Clínica veterinaria y peluquería con calculadora de edad.', 'concept'),
-    web('poliglota', 'Políglota', 'Landing · Idiomas', 'Academia de idiomas online con test de nivel.', 'concept'),
-  ];
-
-  // Interleave: one client project, then two concepts
-  const webProjects = [];
-  const concepts = webConcepts.slice();
-  webClients.forEach(c => {
-    webProjects.push(c);
-    webProjects.push(...concepts.splice(0, 2));
-  });
-  webProjects.push(...concepts);
+  const webProjects = [...webMain, ...webClients];
 
   const imgProject = (name, category, id, count) => {
     const ids = Array.from({ length: count }, (_, i) => `${id}-${String(i).padStart(2, '0')}`);
@@ -321,17 +315,14 @@ document.addEventListener('DOMContentLoaded', () => {
       item.rel = 'noopener';
       item.className = 'portfolio-item is-web reveal-up';
       item.setAttribute('aria-label', `${project.name} — abrir la web en una pestaña nueva`);
-      const badge = project.kind === 'concept'
-        ? '<span class="portfolio-badge">Concepto</span>'
-        : '<span class="portfolio-badge live">Proyecto real</span>';
       item.innerHTML = `
         <div class="portfolio-thumb">
-          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>himmel / ${esc(project.slug)}</span></div>
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="${project.thumb}" alt="Vista de la web ${esc(project.name)}" loading="lazy" width="800" height="600">
           <div class="portfolio-thumb-overlay"><span>Abrir web ↗</span></div>
         </div>
         <div class="portfolio-meta">
-          <span class="portfolio-cat">${esc(project.type)} ${badge}</span>
+          <span class="portfolio-cat">${esc(project.type)}</span>
           <h3 class="portfolio-name">${esc(project.name)}</h3>
           <p class="portfolio-desc">${esc(project.desc)}</p>
         </div>`;
